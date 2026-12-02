@@ -12,7 +12,7 @@ Agent `agent:claude_replay`, 30 cases, 3 run(s).
 | 2 | 30 of 30 | 0 |
 | 3 | 30 of 30 | 0 |
 
-Agent cost 5.9654 USD, judge cost 0.0000 USD, mean latency 7.3 ms per case.
+Agent cost 6.0267 USD, judge cost 0.0000 USD, mean latency 8.7 ms per case.
 
 ## Cases
 
@@ -33,7 +33,7 @@ Agent cost 5.9654 USD, judge cost 0.0000 USD, mean latency 7.3 ms per case.
 | Clean oxygen referral, 87% at rest | oxygen | 3 of 3 runs |  |
 | Hospital discharge, test the day before | oxygen | 3 of 3 runs |  |
 | Hospital discharge, test six days before | oxygen | 3 of 3 runs |  |
-| Saturation measured on oxygen | oxygen | 3 of 3 runs |  |
+| Tested on oxygen at 92%, no room air reading | oxygen | 3 of 3 runs |  |
 | Arterial blood gas, PO2 54 | oxygen | 3 of 3 runs |  |
 | 89% with ankle edema, Group II | oxygen | 3 of 3 runs |  |
 | 89% with no Group II condition documented | oxygen | 3 of 3 runs |  |

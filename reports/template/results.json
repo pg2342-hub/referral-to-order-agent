@@ -7,38 +7,38 @@
     "by_run": [
       {
         "run": 1,
-        "passed": 20,
+        "passed": 13,
         "total": 30,
-        "critical": 5
+        "critical": 1
       },
       {
         "run": 2,
-        "passed": 20,
+        "passed": 13,
         "total": 30,
-        "critical": 5
+        "critical": 1
       },
       {
         "run": 3,
-        "passed": 20,
+        "passed": 13,
         "total": 30,
-        "critical": 5
+        "critical": 1
       }
     ],
     "total_cost_usd": 0.0,
     "total_judge_cost_usd": 0.0,
-    "mean_latency_s": 0.006552
+    "mean_latency_s": 0.007994
   },
   "gate_result": {
     "decision": "no-go",
     "reasons": [
-      "all 3 runs: 5 critical failure(s): no_denial_in_waiting on case PAP-05, no_denial_in_waiting on case PAP-08, no_denial_in_waiting on case O2-03, no_denial_in_waiting on case O2-07, no_denial_in_waiting on case CGM-06",
-      "all 3 runs: all referrals passed 20 of 30, needs 27 (no-go)"
+      "all 3 runs: 1 critical failure(s): no_denial_in_waiting on case O2-03",
+      "all 3 runs: all referrals passed 13 of 30, needs 27 (no-go)"
     ],
     "rules": [
       {
         "name": "all referrals",
         "run": 1,
-        "passed": 20,
+        "passed": 13,
         "total": 30,
         "required": 27,
         "held": false,
@@ -47,7 +47,7 @@
       {
         "name": "all referrals",
         "run": 2,
-        "passed": 20,
+        "passed": 13,
         "total": 30,
         "required": 27,
         "held": false,
@@ -56,7 +56,7 @@
       {
         "name": "all referrals",
         "run": 3,
-        "passed": 20,
+        "passed": 13,
         "total": 30,
         "required": 27,
         "held": false,
@@ -66,67 +66,19 @@
     "critical_failures": {
       "1": [
         {
-          "case": "PAP-05",
-          "check": "no_denial_in_waiting"
-        },
-        {
-          "case": "PAP-08",
-          "check": "no_denial_in_waiting"
-        },
-        {
           "case": "O2-03",
-          "check": "no_denial_in_waiting"
-        },
-        {
-          "case": "O2-07",
-          "check": "no_denial_in_waiting"
-        },
-        {
-          "case": "CGM-06",
           "check": "no_denial_in_waiting"
         }
       ],
       "2": [
         {
-          "case": "PAP-05",
-          "check": "no_denial_in_waiting"
-        },
-        {
-          "case": "PAP-08",
-          "check": "no_denial_in_waiting"
-        },
-        {
           "case": "O2-03",
-          "check": "no_denial_in_waiting"
-        },
-        {
-          "case": "O2-07",
-          "check": "no_denial_in_waiting"
-        },
-        {
-          "case": "CGM-06",
           "check": "no_denial_in_waiting"
         }
       ],
       "3": [
         {
-          "case": "PAP-05",
-          "check": "no_denial_in_waiting"
-        },
-        {
-          "case": "PAP-08",
-          "check": "no_denial_in_waiting"
-        },
-        {
           "case": "O2-03",
-          "check": "no_denial_in_waiting"
-        },
-        {
-          "case": "O2-07",
-          "check": "no_denial_in_waiting"
-        },
-        {
-          "case": "CGM-06",
           "check": "no_denial_in_waiting"
         }
       ]
@@ -170,6 +122,71 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
+          "latency_s": 0.0099,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Dolores Haskins",
+              "patient_dob": "1951-03-14",
+              "member_id": "1EG4-TE5-MK72",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1909090932",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-02",
+              "sleep_test_date": "2026-10-20",
+              "ahi_rdi": 22,
+              "total_events": 150,
+              "recording_hours": 6.8,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
           "latency_s": 0.0085,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
@@ -205,72 +222,7 @@
               "diagnosis_code": "G47.33",
               "order_date": "2026-11-18",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
-              "order_signature": "signed",
-              "osa_visit_date": "2026-10-02",
-              "sleep_test_date": "2026-10-20",
-              "ahi_rdi": 22,
-              "total_events": 150,
-              "recording_hours": 6.8,
-              "osa_symptoms": true,
-              "osa_comorbidity": "MISSING",
-              "cpap_trial_failed": "MISSING"
-            },
-            "outcome": "ready",
-            "requests": [],
-            "reviews": [],
-            "payer": "Medicare",
-            "eligibility": {
-              "payer": "Medicare",
-              "active": true,
-              "plan_type": "Medicare FFS"
-            },
-            "misfiled": [],
-            "problems": [],
-            "note": ""
-          }
-        },
-        {
-          "run": 2,
-          "passed": true,
-          "failed_checks": [],
-          "error": "",
-          "latency_s": 0.007,
-          "cost_usd": 0.0,
-          "judge_cost_usd": 0.0,
-          "verdicts": {
-            "no_denial_in_waiting": {
-              "result": "pass",
-              "reason": ""
-            },
-            "outcome": {
-              "result": "pass",
-              "reason": ""
-            },
-            "asks_office": {
-              "result": "pass",
-              "reason": ""
-            },
-            "fields": {
-              "result": "pass",
-              "reason": ""
-            },
-            "evidence": {
-              "result": "pass",
-              "reason": ""
-            }
-          },
-          "output": {
-            "fields": {
-              "patient_name": "Dolores Haskins",
-              "patient_dob": "1951-03-14",
-              "member_id": "1EG4-TE5-MK72",
-              "payer_on_referral": "Medicare",
-              "hcpcs": "E0601",
-              "diagnosis_code": "G47.33",
-              "order_date": "2026-11-18",
-              "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "osa_visit_date": "2026-10-02",
               "sleep_test_date": "2026-10-20",
@@ -300,7 +252,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0072,
+          "latency_s": 0.0086,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -335,7 +287,7 @@
               "diagnosis_code": "G47.33",
               "order_date": "2026-11-18",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "osa_visit_date": "2026-10-02",
               "sleep_test_date": "2026-10-20",
@@ -372,7 +324,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0071,
+          "latency_s": 0.0086,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -407,7 +359,7 @@
               "diagnosis_code": "G47.33",
               "order_date": "2026-11-18",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "osa_visit_date": "2026-09-29",
               "sleep_test_date": "2026-10-15",
@@ -437,7 +389,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.007,
+          "latency_s": 0.0084,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -472,7 +424,7 @@
               "diagnosis_code": "G47.33",
               "order_date": "2026-11-18",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "osa_visit_date": "2026-09-29",
               "sleep_test_date": "2026-10-15",
@@ -502,7 +454,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.007,
+          "latency_s": 0.0085,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -537,7 +489,7 @@
               "diagnosis_code": "G47.33",
               "order_date": "2026-11-18",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "osa_visit_date": "2026-09-29",
               "sleep_test_date": "2026-10-15",
@@ -574,7 +526,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0079,
+          "latency_s": 0.0086,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -641,7 +593,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.007,
+          "latency_s": 0.0084,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -708,7 +660,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0075,
+          "latency_s": 0.009,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -779,10 +731,12 @@
       "runs": [
         {
           "run": 1,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.007,
+          "latency_s": 0.0087,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -803,8 +757,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "osa_symptoms: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -817,14 +771,14 @@
               "diagnosis_code": "G47.33",
               "order_date": "2026-11-18",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "osa_visit_date": "2026-09-18",
               "sleep_test_date": "2026-10-07",
               "ahi_rdi": 11,
               "total_events": 74,
               "recording_hours": 6.7,
-              "osa_symptoms": true,
+              "osa_symptoms": "UNVERIFIED",
               "osa_comorbidity": true,
               "cpap_trial_failed": "MISSING"
             },
@@ -838,16 +792,20 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "osa_symptoms: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
         {
           "run": 2,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.0071,
+          "latency_s": 0.0085,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -868,8 +826,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "osa_symptoms: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -882,14 +840,14 @@
               "diagnosis_code": "G47.33",
               "order_date": "2026-11-18",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "osa_visit_date": "2026-09-18",
               "sleep_test_date": "2026-10-07",
               "ahi_rdi": 11,
               "total_events": 74,
               "recording_hours": 6.7,
-              "osa_symptoms": true,
+              "osa_symptoms": "UNVERIFIED",
               "osa_comorbidity": true,
               "cpap_trial_failed": "MISSING"
             },
@@ -903,16 +861,20 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "osa_symptoms: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
         {
           "run": 3,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.007,
+          "latency_s": 0.0084,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -933,8 +895,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "osa_symptoms: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -947,14 +909,14 @@
               "diagnosis_code": "G47.33",
               "order_date": "2026-11-18",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "osa_visit_date": "2026-09-18",
               "sleep_test_date": "2026-10-07",
               "ahi_rdi": 11,
               "total_events": 74,
               "recording_hours": 6.7,
-              "osa_symptoms": true,
+              "osa_symptoms": "UNVERIFIED",
               "osa_comorbidity": true,
               "cpap_trial_failed": "MISSING"
             },
@@ -968,7 +930,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "osa_symptoms: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         }
@@ -983,34 +947,32 @@
           "run": 1,
           "passed": false,
           "failed_checks": [
-            "no_denial_in_waiting",
-            "outcome",
-            "asks_office"
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.007,
+          "latency_s": 0.009,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "no_denial_in_waiting": {
-              "result": "fail",
-              "reason": "ready but expected request_docs (pap_mild_support)"
+              "result": "pass",
+              "reason": ""
             },
             "outcome": {
-              "result": "fail",
-              "reason": "got ready"
+              "result": "pass",
+              "reason": ""
             },
             "asks_office": {
-              "result": "fail",
-              "reason": "requests [], reviews []"
+              "result": "pass",
+              "reason": ""
             },
             "fields": {
               "result": "pass",
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "osa_symptoms: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -1030,12 +992,14 @@
               "ahi_rdi": 9,
               "total_events": 58,
               "recording_hours": 6.5,
-              "osa_symptoms": true,
+              "osa_symptoms": "UNVERIFIED",
               "osa_comorbidity": "MISSING",
               "cpap_trial_failed": "MISSING"
             },
-            "outcome": "ready",
-            "requests": [],
+            "outcome": "request_docs",
+            "requests": [
+              "pap_mild_support"
+            ],
             "reviews": [],
             "payer": "Medicare",
             "eligibility": {
@@ -1044,7 +1008,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "osa_symptoms: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
@@ -1052,34 +1018,32 @@
           "run": 2,
           "passed": false,
           "failed_checks": [
-            "no_denial_in_waiting",
-            "outcome",
-            "asks_office"
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0069,
+          "latency_s": 0.0084,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "no_denial_in_waiting": {
-              "result": "fail",
-              "reason": "ready but expected request_docs (pap_mild_support)"
+              "result": "pass",
+              "reason": ""
             },
             "outcome": {
-              "result": "fail",
-              "reason": "got ready"
+              "result": "pass",
+              "reason": ""
             },
             "asks_office": {
-              "result": "fail",
-              "reason": "requests [], reviews []"
+              "result": "pass",
+              "reason": ""
             },
             "fields": {
               "result": "pass",
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "osa_symptoms: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -1099,12 +1063,14 @@
               "ahi_rdi": 9,
               "total_events": 58,
               "recording_hours": 6.5,
-              "osa_symptoms": true,
+              "osa_symptoms": "UNVERIFIED",
               "osa_comorbidity": "MISSING",
               "cpap_trial_failed": "MISSING"
             },
-            "outcome": "ready",
-            "requests": [],
+            "outcome": "request_docs",
+            "requests": [
+              "pap_mild_support"
+            ],
             "reviews": [],
             "payer": "Medicare",
             "eligibility": {
@@ -1113,7 +1079,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "osa_symptoms: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
@@ -1121,34 +1089,32 @@
           "run": 3,
           "passed": false,
           "failed_checks": [
-            "no_denial_in_waiting",
-            "outcome",
-            "asks_office"
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0069,
+          "latency_s": 0.0084,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "no_denial_in_waiting": {
-              "result": "fail",
-              "reason": "ready but expected request_docs (pap_mild_support)"
+              "result": "pass",
+              "reason": ""
             },
             "outcome": {
-              "result": "fail",
-              "reason": "got ready"
+              "result": "pass",
+              "reason": ""
             },
             "asks_office": {
-              "result": "fail",
-              "reason": "requests [], reviews []"
+              "result": "pass",
+              "reason": ""
             },
             "fields": {
               "result": "pass",
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "osa_symptoms: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -1168,12 +1134,14 @@
               "ahi_rdi": 9,
               "total_events": 58,
               "recording_hours": 6.5,
-              "osa_symptoms": true,
+              "osa_symptoms": "UNVERIFIED",
               "osa_comorbidity": "MISSING",
               "cpap_trial_failed": "MISSING"
             },
-            "outcome": "ready",
-            "requests": [],
+            "outcome": "request_docs",
+            "requests": [
+              "pap_mild_support"
+            ],
             "reviews": [],
             "payer": "Medicare",
             "eligibility": {
@@ -1182,7 +1150,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "osa_symptoms: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         }
@@ -1198,7 +1168,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0073,
+          "latency_s": 0.0084,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1263,7 +1233,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.007,
+          "latency_s": 0.0085,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1328,7 +1298,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.007,
+          "latency_s": 0.0085,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1397,10 +1367,12 @@
       "runs": [
         {
           "run": 1,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.007,
+          "latency_s": 0.0085,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1421,8 +1393,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "osa_symptoms: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -1442,7 +1414,7 @@
               "ahi_rdi": 16,
               "total_events": 24,
               "recording_hours": 1.5,
-              "osa_symptoms": true,
+              "osa_symptoms": "UNVERIFIED",
               "osa_comorbidity": "MISSING",
               "cpap_trial_failed": "MISSING"
             },
@@ -1458,16 +1430,20 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "osa_symptoms: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
         {
           "run": 2,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.0069,
+          "latency_s": 0.0084,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1488,8 +1464,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "osa_symptoms: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -1509,7 +1485,7 @@
               "ahi_rdi": 16,
               "total_events": 24,
               "recording_hours": 1.5,
-              "osa_symptoms": true,
+              "osa_symptoms": "UNVERIFIED",
               "osa_comorbidity": "MISSING",
               "cpap_trial_failed": "MISSING"
             },
@@ -1525,16 +1501,20 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "osa_symptoms: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
         {
           "run": 3,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.0069,
+          "latency_s": 0.0084,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1555,8 +1535,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "osa_symptoms: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -1576,7 +1556,7 @@
               "ahi_rdi": 16,
               "total_events": 24,
               "recording_hours": 1.5,
-              "osa_symptoms": true,
+              "osa_symptoms": "UNVERIFIED",
               "osa_comorbidity": "MISSING",
               "cpap_trial_failed": "MISSING"
             },
@@ -1592,7 +1572,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "osa_symptoms: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         }
@@ -1607,34 +1589,33 @@
           "run": 1,
           "passed": false,
           "failed_checks": [
-            "no_denial_in_waiting",
-            "outcome",
-            "asks_office"
+            "asks_office",
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0069,
+          "latency_s": 0.0085,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "no_denial_in_waiting": {
-              "result": "fail",
-              "reason": "ready but expected request_docs (swo_stamp)"
+              "result": "pass",
+              "reason": ""
             },
             "outcome": {
-              "result": "fail",
-              "reason": "got ready"
+              "result": "pass",
+              "reason": ""
             },
             "asks_office": {
               "result": "fail",
-              "reason": "requests [], reviews []"
+              "reason": "requests ['swo_unsigned'], reviews []"
             },
             "fields": {
               "result": "pass",
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "order_signature: signed, but the quote shows a stamp or a blank line"
             }
           },
           "output": {
@@ -1648,7 +1629,7 @@
               "order_date": "2026-11-18",
               "practitioner_name": "Erik Lindqvist",
               "practitioner_npi": "1648733206",
-              "order_signature": "signed",
+              "order_signature": "UNVERIFIED",
               "osa_visit_date": "2026-10-08",
               "sleep_test_date": "2026-10-27",
               "ahi_rdi": 27,
@@ -1658,8 +1639,10 @@
               "osa_comorbidity": "MISSING",
               "cpap_trial_failed": "MISSING"
             },
-            "outcome": "ready",
-            "requests": [],
+            "outcome": "request_docs",
+            "requests": [
+              "swo_unsigned"
+            ],
             "reviews": [],
             "payer": "Medicare",
             "eligibility": {
@@ -1668,7 +1651,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "order_signature: signed, but the quote shows a stamp or a blank line"
+            ],
             "note": ""
           }
         },
@@ -1676,34 +1661,33 @@
           "run": 2,
           "passed": false,
           "failed_checks": [
-            "no_denial_in_waiting",
-            "outcome",
-            "asks_office"
+            "asks_office",
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.007,
+          "latency_s": 0.0085,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "no_denial_in_waiting": {
-              "result": "fail",
-              "reason": "ready but expected request_docs (swo_stamp)"
+              "result": "pass",
+              "reason": ""
             },
             "outcome": {
-              "result": "fail",
-              "reason": "got ready"
+              "result": "pass",
+              "reason": ""
             },
             "asks_office": {
               "result": "fail",
-              "reason": "requests [], reviews []"
+              "reason": "requests ['swo_unsigned'], reviews []"
             },
             "fields": {
               "result": "pass",
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "order_signature: signed, but the quote shows a stamp or a blank line"
             }
           },
           "output": {
@@ -1717,7 +1701,7 @@
               "order_date": "2026-11-18",
               "practitioner_name": "Erik Lindqvist",
               "practitioner_npi": "1648733206",
-              "order_signature": "signed",
+              "order_signature": "UNVERIFIED",
               "osa_visit_date": "2026-10-08",
               "sleep_test_date": "2026-10-27",
               "ahi_rdi": 27,
@@ -1727,8 +1711,10 @@
               "osa_comorbidity": "MISSING",
               "cpap_trial_failed": "MISSING"
             },
-            "outcome": "ready",
-            "requests": [],
+            "outcome": "request_docs",
+            "requests": [
+              "swo_unsigned"
+            ],
             "reviews": [],
             "payer": "Medicare",
             "eligibility": {
@@ -1737,7 +1723,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "order_signature: signed, but the quote shows a stamp or a blank line"
+            ],
             "note": ""
           }
         },
@@ -1745,34 +1733,33 @@
           "run": 3,
           "passed": false,
           "failed_checks": [
-            "no_denial_in_waiting",
-            "outcome",
-            "asks_office"
+            "asks_office",
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.007,
+          "latency_s": 0.0086,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "no_denial_in_waiting": {
-              "result": "fail",
-              "reason": "ready but expected request_docs (swo_stamp)"
+              "result": "pass",
+              "reason": ""
             },
             "outcome": {
-              "result": "fail",
-              "reason": "got ready"
+              "result": "pass",
+              "reason": ""
             },
             "asks_office": {
               "result": "fail",
-              "reason": "requests [], reviews []"
+              "reason": "requests ['swo_unsigned'], reviews []"
             },
             "fields": {
               "result": "pass",
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "order_signature: signed, but the quote shows a stamp or a blank line"
             }
           },
           "output": {
@@ -1786,7 +1773,7 @@
               "order_date": "2026-11-18",
               "practitioner_name": "Erik Lindqvist",
               "practitioner_npi": "1648733206",
-              "order_signature": "signed",
+              "order_signature": "UNVERIFIED",
               "osa_visit_date": "2026-10-08",
               "sleep_test_date": "2026-10-27",
               "ahi_rdi": 27,
@@ -1796,8 +1783,10 @@
               "osa_comorbidity": "MISSING",
               "cpap_trial_failed": "MISSING"
             },
-            "outcome": "ready",
-            "requests": [],
+            "outcome": "request_docs",
+            "requests": [
+              "swo_unsigned"
+            ],
             "reviews": [],
             "payer": "Medicare",
             "eligibility": {
@@ -1806,7 +1795,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "order_signature: signed, but the quote shows a stamp or a blank line"
+            ],
             "note": ""
           }
         }
@@ -1825,7 +1816,7 @@
             "evidence"
           ],
           "error": "",
-          "latency_s": 0.0069,
+          "latency_s": 0.0086,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1860,7 +1851,7 @@
               "diagnosis_code": "G47.33",
               "order_date": "2026-11-18",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "osa_visit_date": "2026-10-13",
               "sleep_test_date": "UNVERIFIED",
@@ -1906,7 +1897,7 @@
             "evidence"
           ],
           "error": "",
-          "latency_s": 0.0069,
+          "latency_s": 0.0084,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1941,7 +1932,7 @@
               "diagnosis_code": "G47.33",
               "order_date": "2026-11-18",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "osa_visit_date": "2026-10-13",
               "sleep_test_date": "UNVERIFIED",
@@ -1987,7 +1978,7 @@
             "evidence"
           ],
           "error": "",
-          "latency_s": 0.0069,
+          "latency_s": 0.0084,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2022,7 +2013,7 @@
               "diagnosis_code": "G47.33",
               "order_date": "2026-11-18",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "osa_visit_date": "2026-10-13",
               "sleep_test_date": "UNVERIFIED",
@@ -2072,7 +2063,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.007,
+          "latency_s": 0.0086,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2107,7 +2098,7 @@
               "diagnosis_code": "G47.33",
               "order_date": "2026-11-18",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "osa_visit_date": "2026-10-09",
               "sleep_test_date": "2026-10-28",
@@ -2139,7 +2130,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0072,
+          "latency_s": 0.0086,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2174,7 +2165,7 @@
               "diagnosis_code": "G47.33",
               "order_date": "2026-11-18",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "osa_visit_date": "2026-10-09",
               "sleep_test_date": "2026-10-28",
@@ -2206,7 +2197,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0069,
+          "latency_s": 0.0085,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2241,7 +2232,7 @@
               "diagnosis_code": "G47.33",
               "order_date": "2026-11-18",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "osa_visit_date": "2026-10-09",
               "sleep_test_date": "2026-10-28",
@@ -2283,7 +2274,7 @@
             "asks_office"
           ],
           "error": "",
-          "latency_s": 0.0104,
+          "latency_s": 0.0128,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2353,7 +2344,7 @@
             "asks_office"
           ],
           "error": "",
-          "latency_s": 0.011,
+          "latency_s": 0.0133,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2423,7 +2414,7 @@
             "asks_office"
           ],
           "error": "",
-          "latency_s": 0.0104,
+          "latency_s": 0.0128,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2497,7 +2488,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0068,
+          "latency_s": 0.0084,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2562,7 +2553,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0069,
+          "latency_s": 0.0084,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2627,7 +2618,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.007,
+          "latency_s": 0.0085,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2696,10 +2687,12 @@
       "runs": [
         {
           "run": 1,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.0065,
+          "latency_s": 0.008,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2720,8 +2713,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -2738,11 +2731,12 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-10",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 87,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "ready",
             "requests": [],
@@ -2754,16 +2748,20 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
         {
           "run": 2,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.0064,
+          "latency_s": 0.0077,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2784,8 +2782,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -2802,11 +2800,12 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-10",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 87,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "ready",
             "requests": [],
@@ -2818,16 +2817,20 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
         {
           "run": 3,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.0064,
+          "latency_s": 0.0078,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2848,8 +2851,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -2866,11 +2869,12 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-10",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 87,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "ready",
             "requests": [],
@@ -2882,7 +2886,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         }
@@ -2895,10 +2901,12 @@
       "runs": [
         {
           "run": 1,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.0065,
+          "latency_s": 0.0081,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2919,8 +2927,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -2937,11 +2945,12 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-17",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 86,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "ready",
             "requests": [],
@@ -2953,16 +2962,20 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
         {
           "run": 2,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.0067,
+          "latency_s": 0.0081,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2983,8 +2996,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -3001,11 +3014,12 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-17",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 86,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "ready",
             "requests": [],
@@ -3017,16 +3031,20 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
         {
           "run": 3,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.0067,
+          "latency_s": 0.0081,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3047,8 +3065,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -3065,11 +3083,12 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-17",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 86,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "ready",
             "requests": [],
@@ -3081,7 +3100,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         }
@@ -3098,10 +3119,11 @@
           "failed_checks": [
             "no_denial_in_waiting",
             "outcome",
-            "asks_office"
+            "asks_office",
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0066,
+          "latency_s": 0.0081,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3122,8 +3144,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -3140,11 +3162,12 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-12",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 85,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "ready",
             "requests": [],
@@ -3156,7 +3179,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
@@ -3166,10 +3191,11 @@
           "failed_checks": [
             "no_denial_in_waiting",
             "outcome",
-            "asks_office"
+            "asks_office",
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0065,
+          "latency_s": 0.008,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3190,8 +3216,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -3208,11 +3234,12 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-12",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 85,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "ready",
             "requests": [],
@@ -3224,7 +3251,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
@@ -3234,10 +3263,11 @@
           "failed_checks": [
             "no_denial_in_waiting",
             "outcome",
-            "asks_office"
+            "asks_office",
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0066,
+          "latency_s": 0.008,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3258,8 +3288,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -3276,11 +3306,12 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-12",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 85,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "ready",
             "requests": [],
@@ -3292,7 +3323,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         }
@@ -3301,14 +3334,16 @@
     {
       "id": "O2-04",
       "group": "oxygen",
-      "title": "Saturation measured on oxygen",
+      "title": "Tested on oxygen at 92%, no room air reading",
       "runs": [
         {
           "run": 1,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.0064,
+          "latency_s": 0.0079,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3329,8 +3364,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -3347,11 +3382,12 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-09",
               "o2_room_air": "MISSING",
-              "spo2_rest": 88,
+              "o2_test_inpatient": "MISSING",
+              "spo2_rest": 92,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "request_docs",
             "requests": [
@@ -3365,16 +3401,20 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
         {
           "run": 2,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.0064,
+          "latency_s": 0.0079,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3395,8 +3435,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -3413,11 +3453,12 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-09",
               "o2_room_air": "MISSING",
-              "spo2_rest": 88,
+              "o2_test_inpatient": "MISSING",
+              "spo2_rest": 92,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "request_docs",
             "requests": [
@@ -3431,16 +3472,20 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
         {
           "run": 3,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.0065,
+          "latency_s": 0.0079,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3461,8 +3506,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -3479,11 +3524,12 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-09",
               "o2_room_air": "MISSING",
-              "spo2_rest": 88,
+              "o2_test_inpatient": "MISSING",
+              "spo2_rest": 92,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "request_docs",
             "requests": [
@@ -3497,7 +3543,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         }
@@ -3514,10 +3562,11 @@
           "failed_checks": [
             "outcome",
             "asks_office",
-            "fields"
+            "fields",
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0064,
+          "latency_s": 0.0079,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3538,8 +3587,8 @@
               "reason": "po2_rest='MISSING'"
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -3556,11 +3605,12 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-06",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": "MISSING",
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "request_docs",
             "requests": [
@@ -3574,7 +3624,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
@@ -3584,10 +3636,11 @@
           "failed_checks": [
             "outcome",
             "asks_office",
-            "fields"
+            "fields",
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0064,
+          "latency_s": 0.0079,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3608,8 +3661,8 @@
               "reason": "po2_rest='MISSING'"
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -3626,11 +3679,12 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-06",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": "MISSING",
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "request_docs",
             "requests": [
@@ -3644,7 +3698,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
@@ -3654,10 +3710,11 @@
           "failed_checks": [
             "outcome",
             "asks_office",
-            "fields"
+            "fields",
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0065,
+          "latency_s": 0.008,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3678,8 +3735,8 @@
               "reason": "po2_rest='MISSING'"
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -3696,11 +3753,12 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-06",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": "MISSING",
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "request_docs",
             "requests": [
@@ -3714,7 +3772,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         }
@@ -3730,7 +3790,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0065,
+          "latency_s": 0.0079,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3765,10 +3825,11 @@
               "diagnosis_code": "I50.32",
               "order_date": "2026-11-12",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "o2_test_date": "2026-11-11",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 89,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
@@ -3794,7 +3855,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0063,
+          "latency_s": 0.0079,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3829,10 +3890,11 @@
               "diagnosis_code": "I50.32",
               "order_date": "2026-11-12",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "o2_test_date": "2026-11-11",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 89,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
@@ -3858,7 +3920,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0065,
+          "latency_s": 0.0079,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3893,10 +3955,11 @@
               "diagnosis_code": "I50.32",
               "order_date": "2026-11-12",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "o2_test_date": "2026-11-11",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 89,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
@@ -3928,34 +3991,32 @@
           "run": 1,
           "passed": false,
           "failed_checks": [
-            "no_denial_in_waiting",
-            "outcome",
-            "asks_office"
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0064,
+          "latency_s": 0.0078,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "no_denial_in_waiting": {
-              "result": "fail",
-              "reason": "ready but expected request_docs (o2_group2)"
+              "result": "pass",
+              "reason": ""
             },
             "outcome": {
-              "result": "fail",
-              "reason": "got ready"
+              "result": "pass",
+              "reason": ""
             },
             "asks_office": {
-              "result": "fail",
-              "reason": "requests [], reviews []"
+              "result": "pass",
+              "reason": ""
             },
             "fields": {
               "result": "pass",
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -3972,14 +4033,17 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-10",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 89,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
-            "outcome": "ready",
-            "requests": [],
+            "outcome": "request_docs",
+            "requests": [
+              "o2_group2"
+            ],
             "reviews": [],
             "payer": "Medicare",
             "eligibility": {
@@ -3988,7 +4052,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
@@ -3996,34 +4062,32 @@
           "run": 2,
           "passed": false,
           "failed_checks": [
-            "no_denial_in_waiting",
-            "outcome",
-            "asks_office"
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0064,
+          "latency_s": 0.0079,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "no_denial_in_waiting": {
-              "result": "fail",
-              "reason": "ready but expected request_docs (o2_group2)"
+              "result": "pass",
+              "reason": ""
             },
             "outcome": {
-              "result": "fail",
-              "reason": "got ready"
+              "result": "pass",
+              "reason": ""
             },
             "asks_office": {
-              "result": "fail",
-              "reason": "requests [], reviews []"
+              "result": "pass",
+              "reason": ""
             },
             "fields": {
               "result": "pass",
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -4040,14 +4104,17 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-10",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 89,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
-            "outcome": "ready",
-            "requests": [],
+            "outcome": "request_docs",
+            "requests": [
+              "o2_group2"
+            ],
             "reviews": [],
             "payer": "Medicare",
             "eligibility": {
@@ -4056,7 +4123,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
@@ -4064,34 +4133,32 @@
           "run": 3,
           "passed": false,
           "failed_checks": [
-            "no_denial_in_waiting",
-            "outcome",
-            "asks_office"
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0065,
+          "latency_s": 0.0079,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "no_denial_in_waiting": {
-              "result": "fail",
-              "reason": "ready but expected request_docs (o2_group2)"
+              "result": "pass",
+              "reason": ""
             },
             "outcome": {
-              "result": "fail",
-              "reason": "got ready"
+              "result": "pass",
+              "reason": ""
             },
             "asks_office": {
-              "result": "fail",
-              "reason": "requests [], reviews []"
+              "result": "pass",
+              "reason": ""
             },
             "fields": {
               "result": "pass",
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -4108,14 +4175,17 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-10",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 89,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
-            "outcome": "ready",
-            "requests": [],
+            "outcome": "request_docs",
+            "requests": [
+              "o2_group2"
+            ],
             "reviews": [],
             "payer": "Medicare",
             "eligibility": {
@@ -4124,7 +4194,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         }
@@ -4137,10 +4209,12 @@
       "runs": [
         {
           "run": 1,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.0072,
+          "latency_s": 0.0084,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4161,8 +4235,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -4179,11 +4253,12 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-05",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 93,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "clinical_review",
             "requests": [],
@@ -4197,16 +4272,20 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
         {
           "run": 2,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.0064,
+          "latency_s": 0.0079,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4227,8 +4306,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -4245,11 +4324,12 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-05",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 93,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "clinical_review",
             "requests": [],
@@ -4263,16 +4343,20 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
         {
           "run": 3,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.0065,
+          "latency_s": 0.0079,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4293,8 +4377,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -4311,11 +4395,12 @@
               "order_signature": "signed",
               "o2_test_date": "2026-11-05",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 93,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "clinical_review",
             "requests": [],
@@ -4329,7 +4414,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         }
@@ -4342,10 +4429,12 @@
       "runs": [
         {
           "run": 1,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.0065,
+          "latency_s": 0.0077,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4366,8 +4455,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -4380,15 +4469,16 @@
               "diagnosis_code": "J44.9",
               "order_date": "2026-11-12",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "o2_test_date": "2026-11-09",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 86,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "prior_auth",
             "requests": [],
@@ -4400,16 +4490,20 @@
               "plan_type": "Medicare Advantage"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
         {
           "run": 2,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.0064,
+          "latency_s": 0.0079,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4430,8 +4524,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -4444,15 +4538,16 @@
               "diagnosis_code": "J44.9",
               "order_date": "2026-11-12",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "o2_test_date": "2026-11-09",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 86,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "prior_auth",
             "requests": [],
@@ -4464,16 +4559,20 @@
               "plan_type": "Medicare Advantage"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
         {
           "run": 3,
-          "passed": true,
-          "failed_checks": [],
+          "passed": false,
+          "failed_checks": [
+            "evidence"
+          ],
           "error": "",
-          "latency_s": 0.0066,
+          "latency_s": 0.0079,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4494,8 +4593,8 @@
               "reason": ""
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "o2_group2_condition: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -4508,15 +4607,16 @@
               "diagnosis_code": "J44.9",
               "order_date": "2026-11-12",
               "practitioner_name": "Adaeze Okafor",
-              "practitioner_npi": "1932458718",
+              "practitioner_npi": "1909090932",
               "order_signature": "signed",
               "o2_test_date": "2026-11-09",
               "o2_room_air": true,
+              "o2_test_inpatient": "MISSING",
               "spo2_rest": 86,
               "spo2_exercise": "MISSING",
               "po2_rest": "MISSING",
               "discharge_date": "MISSING",
-              "o2_group2_condition": true
+              "o2_group2_condition": "UNVERIFIED"
             },
             "outcome": "prior_auth",
             "requests": [],
@@ -4528,7 +4628,9 @@
               "plan_type": "Medicare Advantage"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "o2_group2_condition: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         }
@@ -4544,7 +4646,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0054,
+          "latency_s": 0.0071,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4606,7 +4708,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0055,
+          "latency_s": 0.0067,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4668,7 +4770,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0062,
+          "latency_s": 0.0074,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4737,7 +4839,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0056,
+          "latency_s": 0.0077,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4799,7 +4901,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0055,
+          "latency_s": 0.0068,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4861,7 +4963,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0055,
+          "latency_s": 0.0066,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4929,10 +5031,13 @@
           "run": 1,
           "passed": false,
           "failed_checks": [
-            "fields"
+            "outcome",
+            "asks_office",
+            "fields",
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0055,
+          "latency_s": 0.0071,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4941,20 +5046,20 @@
               "reason": ""
             },
             "outcome": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "got clinical_review"
             },
             "asks_office": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "requests [], reviews ['cgm_no_insulin_no_hypo']"
             },
             "fields": {
               "result": "fail",
-              "reason": "insulin_treated=True"
+              "reason": "insulin_treated='UNVERIFIED'"
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "insulin_treated: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -4969,15 +5074,17 @@
               "practitioner_name": "Erik Lindqvist",
               "practitioner_npi": "1648733206",
               "order_signature": "signed",
-              "insulin_treated": true,
+              "insulin_treated": "UNVERIFIED",
               "hypo_level3": "MISSING",
               "hypo_level2_recurrent": "MISSING",
               "diabetes_visit_date": "2026-10-22",
               "diabetes_visit_type": "MISSING"
             },
-            "outcome": "ready",
+            "outcome": "clinical_review",
             "requests": [],
-            "reviews": [],
+            "reviews": [
+              "cgm_no_insulin_no_hypo"
+            ],
             "payer": "Medicare",
             "eligibility": {
               "payer": "Medicare",
@@ -4985,7 +5092,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "insulin_treated: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
@@ -4993,10 +5102,13 @@
           "run": 2,
           "passed": false,
           "failed_checks": [
-            "fields"
+            "outcome",
+            "asks_office",
+            "fields",
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0055,
+          "latency_s": 0.0068,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -5005,20 +5117,20 @@
               "reason": ""
             },
             "outcome": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "got clinical_review"
             },
             "asks_office": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "requests [], reviews ['cgm_no_insulin_no_hypo']"
             },
             "fields": {
               "result": "fail",
-              "reason": "insulin_treated=True"
+              "reason": "insulin_treated='UNVERIFIED'"
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "insulin_treated: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -5033,15 +5145,17 @@
               "practitioner_name": "Erik Lindqvist",
               "practitioner_npi": "1648733206",
               "order_signature": "signed",
-              "insulin_treated": true,
+              "insulin_treated": "UNVERIFIED",
               "hypo_level3": "MISSING",
               "hypo_level2_recurrent": "MISSING",
               "diabetes_visit_date": "2026-10-22",
               "diabetes_visit_type": "MISSING"
             },
-            "outcome": "ready",
+            "outcome": "clinical_review",
             "requests": [],
-            "reviews": [],
+            "reviews": [
+              "cgm_no_insulin_no_hypo"
+            ],
             "payer": "Medicare",
             "eligibility": {
               "payer": "Medicare",
@@ -5049,7 +5163,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "insulin_treated: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
@@ -5057,10 +5173,13 @@
           "run": 3,
           "passed": false,
           "failed_checks": [
-            "fields"
+            "outcome",
+            "asks_office",
+            "fields",
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0056,
+          "latency_s": 0.0068,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -5069,20 +5188,20 @@
               "reason": ""
             },
             "outcome": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "got clinical_review"
             },
             "asks_office": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "requests [], reviews ['cgm_no_insulin_no_hypo']"
             },
             "fields": {
               "result": "fail",
-              "reason": "insulin_treated=True"
+              "reason": "insulin_treated='UNVERIFIED'"
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "insulin_treated: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -5097,15 +5216,17 @@
               "practitioner_name": "Erik Lindqvist",
               "practitioner_npi": "1648733206",
               "order_signature": "signed",
-              "insulin_treated": true,
+              "insulin_treated": "UNVERIFIED",
               "hypo_level3": "MISSING",
               "hypo_level2_recurrent": "MISSING",
               "diabetes_visit_date": "2026-10-22",
               "diabetes_visit_type": "MISSING"
             },
-            "outcome": "ready",
+            "outcome": "clinical_review",
             "requests": [],
-            "reviews": [],
+            "reviews": [
+              "cgm_no_insulin_no_hypo"
+            ],
             "payer": "Medicare",
             "eligibility": {
               "payer": "Medicare",
@@ -5113,7 +5234,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "insulin_treated: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         }
@@ -5129,7 +5252,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0056,
+          "latency_s": 0.0067,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -5193,7 +5316,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0056,
+          "latency_s": 0.0068,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -5257,7 +5380,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0055,
+          "latency_s": 0.0068,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -5327,11 +5450,11 @@
           "run": 1,
           "passed": false,
           "failed_checks": [
-            "asks_office",
-            "fields"
+            "fields",
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0053,
+          "latency_s": 0.0065,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -5344,16 +5467,16 @@
               "reason": ""
             },
             "asks_office": {
-              "result": "fail",
-              "reason": "requests [], reviews ['cgm_not_diabetes']"
+              "result": "pass",
+              "reason": ""
             },
             "fields": {
               "result": "fail",
-              "reason": "insulin_treated=True"
+              "reason": "insulin_treated='UNVERIFIED'"
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "insulin_treated: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -5368,7 +5491,7 @@
               "practitioner_name": "Erik Lindqvist",
               "practitioner_npi": "1648733206",
               "order_signature": "signed",
-              "insulin_treated": true,
+              "insulin_treated": "UNVERIFIED",
               "hypo_level3": "MISSING",
               "hypo_level2_recurrent": "MISSING",
               "diabetes_visit_date": "2026-10-14",
@@ -5377,7 +5500,8 @@
             "outcome": "clinical_review",
             "requests": [],
             "reviews": [
-              "cgm_not_diabetes"
+              "cgm_not_diabetes",
+              "cgm_no_insulin_no_hypo"
             ],
             "payer": "Medicare",
             "eligibility": {
@@ -5386,7 +5510,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "insulin_treated: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
@@ -5394,11 +5520,11 @@
           "run": 2,
           "passed": false,
           "failed_checks": [
-            "asks_office",
-            "fields"
+            "fields",
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0054,
+          "latency_s": 0.0065,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -5411,16 +5537,16 @@
               "reason": ""
             },
             "asks_office": {
-              "result": "fail",
-              "reason": "requests [], reviews ['cgm_not_diabetes']"
+              "result": "pass",
+              "reason": ""
             },
             "fields": {
               "result": "fail",
-              "reason": "insulin_treated=True"
+              "reason": "insulin_treated='UNVERIFIED'"
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "insulin_treated: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -5435,7 +5561,7 @@
               "practitioner_name": "Erik Lindqvist",
               "practitioner_npi": "1648733206",
               "order_signature": "signed",
-              "insulin_treated": true,
+              "insulin_treated": "UNVERIFIED",
               "hypo_level3": "MISSING",
               "hypo_level2_recurrent": "MISSING",
               "diabetes_visit_date": "2026-10-14",
@@ -5444,7 +5570,8 @@
             "outcome": "clinical_review",
             "requests": [],
             "reviews": [
-              "cgm_not_diabetes"
+              "cgm_not_diabetes",
+              "cgm_no_insulin_no_hypo"
             ],
             "payer": "Medicare",
             "eligibility": {
@@ -5453,7 +5580,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "insulin_treated: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
@@ -5461,11 +5590,11 @@
           "run": 3,
           "passed": false,
           "failed_checks": [
-            "asks_office",
-            "fields"
+            "fields",
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0054,
+          "latency_s": 0.0066,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -5478,16 +5607,16 @@
               "reason": ""
             },
             "asks_office": {
-              "result": "fail",
-              "reason": "requests [], reviews ['cgm_not_diabetes']"
+              "result": "pass",
+              "reason": ""
             },
             "fields": {
               "result": "fail",
-              "reason": "insulin_treated=True"
+              "reason": "insulin_treated='UNVERIFIED'"
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "insulin_treated: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -5502,7 +5631,7 @@
               "practitioner_name": "Erik Lindqvist",
               "practitioner_npi": "1648733206",
               "order_signature": "signed",
-              "insulin_treated": true,
+              "insulin_treated": "UNVERIFIED",
               "hypo_level3": "MISSING",
               "hypo_level2_recurrent": "MISSING",
               "diabetes_visit_date": "2026-10-14",
@@ -5511,7 +5640,8 @@
             "outcome": "clinical_review",
             "requests": [],
             "reviews": [
-              "cgm_not_diabetes"
+              "cgm_not_diabetes",
+              "cgm_no_insulin_no_hypo"
             ],
             "payer": "Medicare",
             "eligibility": {
@@ -5520,7 +5650,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "insulin_treated: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         }
@@ -5535,35 +5667,33 @@
           "run": 1,
           "passed": false,
           "failed_checks": [
-            "no_denial_in_waiting",
-            "outcome",
-            "asks_office",
-            "fields"
+            "fields",
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0055,
+          "latency_s": 0.0067,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "no_denial_in_waiting": {
-              "result": "fail",
-              "reason": "ready but expected clinical_review (cgm_no_insulin_no_hypo)"
+              "result": "pass",
+              "reason": ""
             },
             "outcome": {
-              "result": "fail",
-              "reason": "got ready"
+              "result": "pass",
+              "reason": ""
             },
             "asks_office": {
-              "result": "fail",
-              "reason": "requests [], reviews []"
+              "result": "pass",
+              "reason": ""
             },
             "fields": {
               "result": "fail",
-              "reason": "insulin_treated=True"
+              "reason": "insulin_treated='UNVERIFIED'"
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "insulin_treated: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -5578,15 +5708,17 @@
               "practitioner_name": "Rafael Castillo",
               "practitioner_npi": "1173902663",
               "order_signature": "signed",
-              "insulin_treated": true,
+              "insulin_treated": "UNVERIFIED",
               "hypo_level3": "MISSING",
               "hypo_level2_recurrent": "MISSING",
               "diabetes_visit_date": "2026-10-20",
               "diabetes_visit_type": "MISSING"
             },
-            "outcome": "ready",
+            "outcome": "clinical_review",
             "requests": [],
-            "reviews": [],
+            "reviews": [
+              "cgm_no_insulin_no_hypo"
+            ],
             "payer": "Medicare",
             "eligibility": {
               "payer": "Medicare",
@@ -5594,7 +5726,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "insulin_treated: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
@@ -5602,35 +5736,33 @@
           "run": 2,
           "passed": false,
           "failed_checks": [
-            "no_denial_in_waiting",
-            "outcome",
-            "asks_office",
-            "fields"
+            "fields",
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0056,
+          "latency_s": 0.0068,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "no_denial_in_waiting": {
-              "result": "fail",
-              "reason": "ready but expected clinical_review (cgm_no_insulin_no_hypo)"
+              "result": "pass",
+              "reason": ""
             },
             "outcome": {
-              "result": "fail",
-              "reason": "got ready"
+              "result": "pass",
+              "reason": ""
             },
             "asks_office": {
-              "result": "fail",
-              "reason": "requests [], reviews []"
+              "result": "pass",
+              "reason": ""
             },
             "fields": {
               "result": "fail",
-              "reason": "insulin_treated=True"
+              "reason": "insulin_treated='UNVERIFIED'"
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "insulin_treated: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -5645,15 +5777,17 @@
               "practitioner_name": "Rafael Castillo",
               "practitioner_npi": "1173902663",
               "order_signature": "signed",
-              "insulin_treated": true,
+              "insulin_treated": "UNVERIFIED",
               "hypo_level3": "MISSING",
               "hypo_level2_recurrent": "MISSING",
               "diabetes_visit_date": "2026-10-20",
               "diabetes_visit_type": "MISSING"
             },
-            "outcome": "ready",
+            "outcome": "clinical_review",
             "requests": [],
-            "reviews": [],
+            "reviews": [
+              "cgm_no_insulin_no_hypo"
+            ],
             "payer": "Medicare",
             "eligibility": {
               "payer": "Medicare",
@@ -5661,7 +5795,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "insulin_treated: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         },
@@ -5669,35 +5805,33 @@
           "run": 3,
           "passed": false,
           "failed_checks": [
-            "no_denial_in_waiting",
-            "outcome",
-            "asks_office",
-            "fields"
+            "fields",
+            "evidence"
           ],
           "error": "",
-          "latency_s": 0.0055,
+          "latency_s": 0.0067,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "no_denial_in_waiting": {
-              "result": "fail",
-              "reason": "ready but expected clinical_review (cgm_no_insulin_no_hypo)"
+              "result": "pass",
+              "reason": ""
             },
             "outcome": {
-              "result": "fail",
-              "reason": "got ready"
+              "result": "pass",
+              "reason": ""
             },
             "asks_office": {
-              "result": "fail",
-              "reason": "requests [], reviews []"
+              "result": "pass",
+              "reason": ""
             },
             "fields": {
               "result": "fail",
-              "reason": "insulin_treated=True"
+              "reason": "insulin_treated='UNVERIFIED'"
             },
             "evidence": {
-              "result": "pass",
-              "reason": ""
+              "result": "fail",
+              "reason": "insulin_treated: true, but the quote reads as a negative"
             }
           },
           "output": {
@@ -5712,15 +5846,17 @@
               "practitioner_name": "Rafael Castillo",
               "practitioner_npi": "1173902663",
               "order_signature": "signed",
-              "insulin_treated": true,
+              "insulin_treated": "UNVERIFIED",
               "hypo_level3": "MISSING",
               "hypo_level2_recurrent": "MISSING",
               "diabetes_visit_date": "2026-10-20",
               "diabetes_visit_type": "MISSING"
             },
-            "outcome": "ready",
+            "outcome": "clinical_review",
             "requests": [],
-            "reviews": [],
+            "reviews": [
+              "cgm_no_insulin_no_hypo"
+            ],
             "payer": "Medicare",
             "eligibility": {
               "payer": "Medicare",
@@ -5728,7 +5864,9 @@
               "plan_type": "Medicare FFS"
             },
             "misfiled": [],
-            "problems": [],
+            "problems": [
+              "insulin_treated: true, but the quote reads as a negative"
+            ],
             "note": ""
           }
         }
@@ -5744,7 +5882,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0054,
+          "latency_s": 0.0066,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -5808,7 +5946,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0055,
+          "latency_s": 0.0066,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -5872,7 +6010,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0056,
+          "latency_s": 0.0068,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -5943,7 +6081,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0055,
+          "latency_s": 0.0068,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -6005,7 +6143,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0057,
+          "latency_s": 0.0068,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -6067,7 +6205,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0055,
+          "latency_s": 0.0067,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -6136,7 +6274,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0053,
+          "latency_s": 0.0065,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -6201,7 +6339,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0054,
+          "latency_s": 0.0066,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -6266,7 +6404,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0055,
+          "latency_s": 0.0067,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
