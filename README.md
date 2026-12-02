@@ -8,7 +8,14 @@ A doctor's office faxes a referral for a CPAP, home oxygen or a glucose monitor:
 
 ## Results
 
-RESULTS_PLACEHOLDER
+30 synthetic referrals (12 CPAP or bilevel, 9 oxygen, 9 CGM), each one to five fax pages, three runs each. A referral passes when the next step is right, every question to the office is right, and the key fields carry evidence that checks out on its page. The gate is 27 of 30 on every run with no critical failure, where a critical failure is moving a referral toward an order or prior auth that its documentation would not support.
+
+| Reader | Runs passing | Critical failures | Gate |
+|---|---|---|---|
+| Template form reader (labeled boxes on the first fax, keyword checks) | 20 of 30 on each run | 5 on each run (AHI 9 with nothing else documented, a signature stamp, an oxygen test six days before discharge, 89% with no Group II condition, CGM on metformin only) | No-go |
+| Claude (claude-opus-5-5) under the same guardrails | 30 of 30 on each run | 0 | Go |
+
+Mean cost $0.066 and median 11 seconds per referral over 90 recorded reads. Reports: `reports/claude/report.md`, `reports/template/report.md`. Recorded runs replay in CI without an API key (`runs/claude/`).
 
 ## Coverage rules, as code
 
