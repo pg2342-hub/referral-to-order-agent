@@ -1,0 +1,6 @@
+golive-gate==0.1.1
+anthropic>=0.80
+pyyaml
+pypdf==6.17.0
+reportlab
+pytest

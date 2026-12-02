@@ -1,0 +1,59 @@
+payers:
+  Harbor Advantage:
+    E0470:
+      criteria: medicare_lcd
+      last_checked: '2026-10-21'
+      prior_auth: true
+      source: Harbor provider manual ch. 9 (plan portal)
+    E0601:
+      criteria: medicare_lcd
+      last_checked: '2026-10-21'
+      prior_auth: true
+      source: Harbor provider manual ch. 9 (plan portal)
+    E1390:
+      criteria: medicare_lcd
+      last_checked: '2026-10-21'
+      prior_auth: true
+      source: Harbor provider manual ch. 9 (plan portal)
+    E2103:
+      criteria: medicare_lcd
+      last_checked: '2026-10-21'
+      prior_auth: false
+      source: Harbor provider manual ch. 9 (plan portal)
+  Lakeshore Health Plan:
+    E0601:
+      criteria: medicare_lcd
+      last_checked: '2026-09-30'
+      prior_auth: false
+      source: Lakeshore DME policy DME-014
+    E1390:
+      criteria: medicare_lcd
+      last_checked: '2026-09-30'
+      prior_auth: false
+      source: Lakeshore DME policy DME-014
+    E2103:
+      criteria: medicare_lcd
+      last_checked: '2026-09-30'
+      prior_auth: true
+      source: Lakeshore DME policy DME-022
+  Medicare:
+    E0470:
+      criteria: medicare_lcd
+      last_checked: '2026-11-03'
+      prior_auth: false
+      source: LCD L33718; DMEPOS required prior authorization list
+    E0601:
+      criteria: medicare_lcd
+      last_checked: '2026-11-03'
+      prior_auth: false
+      source: LCD L33718; DMEPOS required prior authorization list
+    E1390:
+      criteria: medicare_lcd
+      last_checked: '2026-11-03'
+      prior_auth: false
+      source: LCD L33797; DMEPOS required prior authorization list
+    E2103:
+      criteria: medicare_lcd
+      last_checked: '2026-11-03'
+      prior_auth: false
+      source: LCD L33822; DMEPOS required prior authorization list

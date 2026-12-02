@@ -1,0 +1,10 @@
+name: Referral-to-order go-live gate
+cases: data/eval_cases.jsonl
+checks: checks:checks
+agent: agent:template_reader
+gate: gate.yml
+runs: 3
+max_critical_failures: 0
+rules:
+  - name: all referrals
+    min_pass: 27

@@ -1,0 +1,152 @@
+{
+ "1EG4-TE5-MK72": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "HAR-55102887": {
+  "payer": "Harbor Advantage",
+  "active": true,
+  "plan_type": "Medicare Advantage"
+ },
+ "2PK7-RW3-DD18": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "3TC1-HJ8-LN40": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "4WA9-QE2-RT63": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "5HN3-UC6-PW09": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "6RV8-PL1-XC27": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "7BX2-MN4-GT55": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "8JD6-KS9-HF31": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "9CM4-YF7-BV86": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "1QT8-AE3-ZK47": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "2LW5-HD8-MU12": {
+  "payer": "Medicare",
+  "active": false,
+  "plan_type": "Medicare FFS"
+ },
+ "3GF6-WB2-QP58": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "4KD9-TR1-SL20": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "5NB2-GH7-VC93": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "6PZ8-KD4-AW36": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "7SM1-ZN6-HE04": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "8UQ5-CV3-NJ71": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "9YC3-BL8-RF15": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "1HB7-EX2-MD62": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "2RN4-JU9-TK83": {
+  "payer": "Harbor Advantage",
+  "active": true,
+  "plan_type": "Medicare Advantage"
+ },
+ "3XP2-FA7-WG48": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "4DT6-NY3-CL25": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "5BJ9-QW1-HS70": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "6FL3-VE8-PU17": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "7MC8-RS2-BY59": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "8NE1-TC5-JA82": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "9QG5-LK1-DE36": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ },
+ "LHP-88120476": {
+  "payer": "Lakeshore Health Plan",
+  "active": true,
+  "plan_type": "Commercial"
+ },
+ "1SA6-WH4-GN91": {
+  "payer": "Medicare",
+  "active": true,
+  "plan_type": "Medicare FFS"
+ }
+}

@@ -1,0 +1,22 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m pytest -q tests
+      - name: Supplier rules kit compiles the sheet the agent runs on
+        run: python -m kit.build_rules data/supplier/rule_sheet.csv --today 2026-12-02
+      - name: Template reader (expected NO-GO)
+        run: golive run golive.yml --agent agent:template_reader --out reports/template || true
+      - name: Gate on the recorded Claude runs
+        if: hashFiles('runs/claude/eval_run3.jsonl') != ''
+        run: golive run golive.yml --agent agent:claude_replay --out reports/claude

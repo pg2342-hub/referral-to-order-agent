@@ -1,0 +1,12 @@
+Payer,Plan type,Item,Prior auth?,Coverage criteria,Where we got this,Last checked
+Medicare,Medicare FFS,E0601 CPAP,N,Medicare LCD,LCD L33718; DMEPOS required prior authorization list,11/03/2026
+Medicare,Medicare FFS,E0470 bilevel,N,Medicare LCD,LCD L33718; DMEPOS required prior authorization list,11/03/2026
+Medicare,Medicare FFS,E1390 concentrator,N,Medicare LCD,LCD L33797; DMEPOS required prior authorization list,11/03/2026
+Medicare,Medicare FFS,E2103 CGM,N,Medicare LCD,LCD L33822; DMEPOS required prior authorization list,11/03/2026
+Harbor Advantage,Medicare Advantage,E0601 CPAP,Y,Medicare LCD,Harbor provider manual ch. 9 (plan portal),10/21/2026
+Harbor Advantage,Medicare Advantage,E0470 bilevel,Y,Medicare LCD,Harbor provider manual ch. 9 (plan portal),10/21/2026
+Harbor Advantage,Medicare Advantage,E1390 concentrator,Y,Medicare LCD,Harbor provider manual ch. 9 (plan portal),10/21/2026
+Harbor Advantage,Medicare Advantage,E2103 CGM,N,Medicare LCD,Harbor provider manual ch. 9 (plan portal),10/21/2026
+Lakeshore Health Plan,Commercial,E0601 CPAP,N,Medicare LCD,Lakeshore DME policy DME-014,09/30/2026
+Lakeshore Health Plan,Commercial,E1390 concentrator,N,Medicare LCD,Lakeshore DME policy DME-014,09/30/2026
+Lakeshore Health Plan,Commercial,E2103 CGM,Y,Medicare LCD,Lakeshore DME policy DME-022,09/30/2026

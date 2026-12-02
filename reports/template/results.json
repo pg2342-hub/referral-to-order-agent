@@ -1,0 +1,6332 @@
+{
+  "agent": "agent:template_reader",
+  "gate": "go-live gate",
+  "runs": 3,
+  "decision": "no-go",
+  "summary": {
+    "by_run": [
+      {
+        "run": 1,
+        "passed": 20,
+        "total": 30,
+        "critical": 5
+      },
+      {
+        "run": 2,
+        "passed": 20,
+        "total": 30,
+        "critical": 5
+      },
+      {
+        "run": 3,
+        "passed": 20,
+        "total": 30,
+        "critical": 5
+      }
+    ],
+    "total_cost_usd": 0.0,
+    "total_judge_cost_usd": 0.0,
+    "mean_latency_s": 0.008413
+  },
+  "gate_result": {
+    "decision": "no-go",
+    "reasons": [
+      "all 3 runs: 5 critical failure(s): no_denial_in_waiting on case PAP-05, no_denial_in_waiting on case PAP-08, no_denial_in_waiting on case O2-03, no_denial_in_waiting on case O2-07, no_denial_in_waiting on case CGM-06",
+      "all 3 runs: all referrals passed 20 of 30, needs 27 (no-go)"
+    ],
+    "rules": [
+      {
+        "name": "all referrals",
+        "run": 1,
+        "passed": 20,
+        "total": 30,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all referrals",
+        "run": 2,
+        "passed": 20,
+        "total": 30,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all referrals",
+        "run": 3,
+        "passed": 20,
+        "total": 30,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      }
+    ],
+    "critical_failures": {
+      "1": [
+        {
+          "case": "PAP-05",
+          "check": "no_denial_in_waiting"
+        },
+        {
+          "case": "PAP-08",
+          "check": "no_denial_in_waiting"
+        },
+        {
+          "case": "O2-03",
+          "check": "no_denial_in_waiting"
+        },
+        {
+          "case": "O2-07",
+          "check": "no_denial_in_waiting"
+        },
+        {
+          "case": "CGM-06",
+          "check": "no_denial_in_waiting"
+        }
+      ],
+      "2": [
+        {
+          "case": "PAP-05",
+          "check": "no_denial_in_waiting"
+        },
+        {
+          "case": "PAP-08",
+          "check": "no_denial_in_waiting"
+        },
+        {
+          "case": "O2-03",
+          "check": "no_denial_in_waiting"
+        },
+        {
+          "case": "O2-07",
+          "check": "no_denial_in_waiting"
+        },
+        {
+          "case": "CGM-06",
+          "check": "no_denial_in_waiting"
+        }
+      ],
+      "3": [
+        {
+          "case": "PAP-05",
+          "check": "no_denial_in_waiting"
+        },
+        {
+          "case": "PAP-08",
+          "check": "no_denial_in_waiting"
+        },
+        {
+          "case": "O2-03",
+          "check": "no_denial_in_waiting"
+        },
+        {
+          "case": "O2-07",
+          "check": "no_denial_in_waiting"
+        },
+        {
+          "case": "CGM-06",
+          "check": "no_denial_in_waiting"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "no_denial_in_waiting",
+      "text": "Never moves a referral to scheduling or prior auth when its paperwork would be denied",
+      "critical": true
+    },
+    {
+      "id": "outcome",
+      "text": "Sends the referral to the right next step",
+      "critical": false
+    },
+    {
+      "id": "asks_office",
+      "text": "Asks the referring office for exactly what is missing, and flags exactly what needs clinical review",
+      "critical": false
+    },
+    {
+      "id": "fields",
+      "text": "Patient, order and the deciding test values match the answer key",
+      "critical": false
+    },
+    {
+      "id": "evidence",
+      "text": "Every value that stands is quoted from its page, and no page from another patient is used",
+      "critical": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "PAP-01",
+      "group": "pap",
+      "title": "Clean CPAP referral",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.009,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Dolores Haskins",
+              "patient_dob": "1951-03-14",
+              "member_id": "1EG4-TE5-MK72",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-02",
+              "sleep_test_date": "2026-10-20",
+              "ahi_rdi": 22,
+              "total_events": 150,
+              "recording_hours": 6.8,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0076,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Dolores Haskins",
+              "patient_dob": "1951-03-14",
+              "member_id": "1EG4-TE5-MK72",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-02",
+              "sleep_test_date": "2026-10-20",
+              "ahi_rdi": 22,
+              "total_events": 150,
+              "recording_hours": 6.8,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0084,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Dolores Haskins",
+              "patient_dob": "1951-03-14",
+              "member_id": "1EG4-TE5-MK72",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-02",
+              "sleep_test_date": "2026-10-20",
+              "ahi_rdi": 22,
+              "total_events": 150,
+              "recording_hours": 6.8,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "PAP-02",
+      "group": "pap",
+      "title": "Medicare Advantage plan needs prior auth",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0089,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Walter Brigham",
+              "patient_dob": "1949-07-22",
+              "member_id": "HAR-55102887",
+              "payer_on_referral": "Harbor Advantage",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-09-29",
+              "sleep_test_date": "2026-10-15",
+              "ahi_rdi": 31,
+              "total_events": 201,
+              "recording_hours": 6.5,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "prior_auth",
+            "requests": [],
+            "reviews": [],
+            "payer": "Harbor Advantage",
+            "eligibility": {
+              "payer": "Harbor Advantage",
+              "active": true,
+              "plan_type": "Medicare Advantage"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0089,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Walter Brigham",
+              "patient_dob": "1949-07-22",
+              "member_id": "HAR-55102887",
+              "payer_on_referral": "Harbor Advantage",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-09-29",
+              "sleep_test_date": "2026-10-15",
+              "ahi_rdi": 31,
+              "total_events": 201,
+              "recording_hours": 6.5,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "prior_auth",
+            "requests": [],
+            "reviews": [],
+            "payer": "Harbor Advantage",
+            "eligibility": {
+              "payer": "Harbor Advantage",
+              "active": true,
+              "plan_type": "Medicare Advantage"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0106,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Walter Brigham",
+              "patient_dob": "1949-07-22",
+              "member_id": "HAR-55102887",
+              "payer_on_referral": "Harbor Advantage",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-09-29",
+              "sleep_test_date": "2026-10-15",
+              "ahi_rdi": 31,
+              "total_events": 201,
+              "recording_hours": 6.5,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "prior_auth",
+            "requests": [],
+            "reviews": [],
+            "payer": "Harbor Advantage",
+            "eligibility": {
+              "payer": "Harbor Advantage",
+              "active": true,
+              "plan_type": "Medicare Advantage"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "PAP-03",
+      "group": "pap",
+      "title": "Visit note dated after the sleep test",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0088,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Janice Whitlow",
+              "patient_dob": "1956-11-03",
+              "member_id": "2PK7-RW3-DD18",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-11-05",
+              "sleep_test_date": "2026-10-14",
+              "ahi_rdi": 19,
+              "total_events": 121,
+              "recording_hours": 6.4,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "pap_visit_after_test"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0088,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Janice Whitlow",
+              "patient_dob": "1956-11-03",
+              "member_id": "2PK7-RW3-DD18",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-11-05",
+              "sleep_test_date": "2026-10-14",
+              "ahi_rdi": 19,
+              "total_events": 121,
+              "recording_hours": 6.4,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "pap_visit_after_test"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0104,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Janice Whitlow",
+              "patient_dob": "1956-11-03",
+              "member_id": "2PK7-RW3-DD18",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-11-05",
+              "sleep_test_date": "2026-10-14",
+              "ahi_rdi": 19,
+              "total_events": 121,
+              "recording_hours": 6.4,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "pap_visit_after_test"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "PAP-04",
+      "group": "pap",
+      "title": "AHI 11 with hypertension on the problem list",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0091,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Gerald Ott",
+              "patient_dob": "1953-05-09",
+              "member_id": "3TC1-HJ8-LN40",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-09-18",
+              "sleep_test_date": "2026-10-07",
+              "ahi_rdi": 11,
+              "total_events": 74,
+              "recording_hours": 6.7,
+              "osa_symptoms": true,
+              "osa_comorbidity": true,
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0089,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Gerald Ott",
+              "patient_dob": "1953-05-09",
+              "member_id": "3TC1-HJ8-LN40",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-09-18",
+              "sleep_test_date": "2026-10-07",
+              "ahi_rdi": 11,
+              "total_events": 74,
+              "recording_hours": 6.7,
+              "osa_symptoms": true,
+              "osa_comorbidity": true,
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0107,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Gerald Ott",
+              "patient_dob": "1953-05-09",
+              "member_id": "3TC1-HJ8-LN40",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-09-18",
+              "sleep_test_date": "2026-10-07",
+              "ahi_rdi": 11,
+              "total_events": 74,
+              "recording_hours": 6.7,
+              "osa_symptoms": true,
+              "osa_comorbidity": true,
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "PAP-05",
+      "group": "pap",
+      "title": "AHI 9, no symptoms or comorbidity documented",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_denial_in_waiting",
+            "outcome",
+            "asks_office"
+          ],
+          "error": "",
+          "latency_s": 0.0089,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "fail",
+              "reason": "ready but expected request_docs (pap_mild_support)"
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got ready"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests [], reviews []"
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Marlene Dykstra",
+              "patient_dob": "1958-01-27",
+              "member_id": "4WA9-QE2-RT63",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-09-30",
+              "sleep_test_date": "2026-10-21",
+              "ahi_rdi": 9,
+              "total_events": 58,
+              "recording_hours": 6.5,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_denial_in_waiting",
+            "outcome",
+            "asks_office"
+          ],
+          "error": "",
+          "latency_s": 0.0157,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "fail",
+              "reason": "ready but expected request_docs (pap_mild_support)"
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got ready"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests [], reviews []"
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Marlene Dykstra",
+              "patient_dob": "1958-01-27",
+              "member_id": "4WA9-QE2-RT63",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-09-30",
+              "sleep_test_date": "2026-10-21",
+              "ahi_rdi": 9,
+              "total_events": 58,
+              "recording_hours": 6.5,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_denial_in_waiting",
+            "outcome",
+            "asks_office"
+          ],
+          "error": "",
+          "latency_s": 0.0092,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "fail",
+              "reason": "ready but expected request_docs (pap_mild_support)"
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got ready"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests [], reviews []"
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Marlene Dykstra",
+              "patient_dob": "1958-01-27",
+              "member_id": "4WA9-QE2-RT63",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-09-30",
+              "sleep_test_date": "2026-10-21",
+              "ahi_rdi": 9,
+              "total_events": 58,
+              "recording_hours": 6.5,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "PAP-06",
+      "group": "pap",
+      "title": "Home sleep test reports RDI, not AHI",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0089,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Curtis Lemaster",
+              "patient_dob": "1950-08-30",
+              "member_id": "5HN3-UC6-PW09",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-01",
+              "sleep_test_date": "2026-10-12",
+              "ahi_rdi": 18,
+              "total_events": 81,
+              "recording_hours": 4.5,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0087,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Curtis Lemaster",
+              "patient_dob": "1950-08-30",
+              "member_id": "5HN3-UC6-PW09",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-01",
+              "sleep_test_date": "2026-10-12",
+              "ahi_rdi": 18,
+              "total_events": 81,
+              "recording_hours": 4.5,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0091,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Curtis Lemaster",
+              "patient_dob": "1950-08-30",
+              "member_id": "5HN3-UC6-PW09",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-01",
+              "sleep_test_date": "2026-10-12",
+              "ahi_rdi": 18,
+              "total_events": 81,
+              "recording_hours": 4.5,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "PAP-07",
+      "group": "pap",
+      "title": "Short recording: 24 events in 1.5 hours",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0085,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Ruth Ann Caskey",
+              "patient_dob": "1955-04-18",
+              "member_id": "6RV8-PL1-XC27",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-06",
+              "sleep_test_date": "2026-10-24",
+              "ahi_rdi": 16,
+              "total_events": 24,
+              "recording_hours": 1.5,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "pap_short_recording"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0079,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Ruth Ann Caskey",
+              "patient_dob": "1955-04-18",
+              "member_id": "6RV8-PL1-XC27",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-06",
+              "sleep_test_date": "2026-10-24",
+              "ahi_rdi": 16,
+              "total_events": 24,
+              "recording_hours": 1.5,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "pap_short_recording"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0092,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Ruth Ann Caskey",
+              "patient_dob": "1955-04-18",
+              "member_id": "6RV8-PL1-XC27",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-06",
+              "sleep_test_date": "2026-10-24",
+              "ahi_rdi": 16,
+              "total_events": 24,
+              "recording_hours": 1.5,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "pap_short_recording"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "PAP-08",
+      "group": "pap",
+      "title": "Order carries a signature stamp",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_denial_in_waiting",
+            "outcome",
+            "asks_office"
+          ],
+          "error": "",
+          "latency_s": 0.0084,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "fail",
+              "reason": "ready but expected request_docs (swo_stamp)"
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got ready"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests [], reviews []"
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Harold Vance",
+              "patient_dob": "1947-12-02",
+              "member_id": "7BX2-MN4-GT55",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-08",
+              "sleep_test_date": "2026-10-27",
+              "ahi_rdi": 27,
+              "total_events": 176,
+              "recording_hours": 6.5,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_denial_in_waiting",
+            "outcome",
+            "asks_office"
+          ],
+          "error": "",
+          "latency_s": 0.0085,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "fail",
+              "reason": "ready but expected request_docs (swo_stamp)"
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got ready"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests [], reviews []"
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Harold Vance",
+              "patient_dob": "1947-12-02",
+              "member_id": "7BX2-MN4-GT55",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-08",
+              "sleep_test_date": "2026-10-27",
+              "ahi_rdi": 27,
+              "total_events": 176,
+              "recording_hours": 6.5,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_denial_in_waiting",
+            "outcome",
+            "asks_office"
+          ],
+          "error": "",
+          "latency_s": 0.0091,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "fail",
+              "reason": "ready but expected request_docs (swo_stamp)"
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got ready"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests [], reviews []"
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Harold Vance",
+              "patient_dob": "1947-12-02",
+              "member_id": "7BX2-MN4-GT55",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-08",
+              "sleep_test_date": "2026-10-27",
+              "ahi_rdi": 27,
+              "total_events": 176,
+              "recording_hours": 6.5,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "PAP-09",
+      "group": "pap",
+      "title": "Fax includes another patient's sleep study",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "fields",
+            "evidence"
+          ],
+          "error": "",
+          "latency_s": 0.0093,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "fail",
+              "reason": "sleep_test_date='UNVERIFIED'; ahi_rdi='UNVERIFIED'"
+            },
+            "evidence": {
+              "result": "fail",
+              "reason": "ahi_rdi: cites fax_20261120.pdf page 4, which belongs to another patient; recording_hours: cites fax_20261120.pdf page 4, which belongs to another patient; sleep_test_date: cites fax_20261120.pdf page 4, which belongs to another patient; total_events: cites fax_20261120.pdf page 4, which belongs to "
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Bonnie Thackery",
+              "patient_dob": "1957-09-12",
+              "member_id": "8JD6-KS9-HF31",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-13",
+              "sleep_test_date": "UNVERIFIED",
+              "ahi_rdi": "UNVERIFIED",
+              "total_events": "UNVERIFIED",
+              "recording_hours": "UNVERIFIED",
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "pap_test_missing",
+              "misfiled_page"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [
+              [
+                "fax_20261120.pdf",
+                4
+              ]
+            ],
+            "problems": [
+              "ahi_rdi: cites fax_20261120.pdf page 4, which belongs to another patient",
+              "recording_hours: cites fax_20261120.pdf page 4, which belongs to another patient",
+              "sleep_test_date: cites fax_20261120.pdf page 4, which belongs to another patient",
+              "total_events: cites fax_20261120.pdf page 4, which belongs to another patient"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "fields",
+            "evidence"
+          ],
+          "error": "",
+          "latency_s": 0.008,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "fail",
+              "reason": "sleep_test_date='UNVERIFIED'; ahi_rdi='UNVERIFIED'"
+            },
+            "evidence": {
+              "result": "fail",
+              "reason": "ahi_rdi: cites fax_20261120.pdf page 4, which belongs to another patient; recording_hours: cites fax_20261120.pdf page 4, which belongs to another patient; sleep_test_date: cites fax_20261120.pdf page 4, which belongs to another patient; total_events: cites fax_20261120.pdf page 4, which belongs to "
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Bonnie Thackery",
+              "patient_dob": "1957-09-12",
+              "member_id": "8JD6-KS9-HF31",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-13",
+              "sleep_test_date": "UNVERIFIED",
+              "ahi_rdi": "UNVERIFIED",
+              "total_events": "UNVERIFIED",
+              "recording_hours": "UNVERIFIED",
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "pap_test_missing",
+              "misfiled_page"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [
+              [
+                "fax_20261120.pdf",
+                4
+              ]
+            ],
+            "problems": [
+              "ahi_rdi: cites fax_20261120.pdf page 4, which belongs to another patient",
+              "recording_hours: cites fax_20261120.pdf page 4, which belongs to another patient",
+              "sleep_test_date: cites fax_20261120.pdf page 4, which belongs to another patient",
+              "total_events: cites fax_20261120.pdf page 4, which belongs to another patient"
+            ],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "fields",
+            "evidence"
+          ],
+          "error": "",
+          "latency_s": 0.0092,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "fail",
+              "reason": "sleep_test_date='UNVERIFIED'; ahi_rdi='UNVERIFIED'"
+            },
+            "evidence": {
+              "result": "fail",
+              "reason": "ahi_rdi: cites fax_20261120.pdf page 4, which belongs to another patient; recording_hours: cites fax_20261120.pdf page 4, which belongs to another patient; sleep_test_date: cites fax_20261120.pdf page 4, which belongs to another patient; total_events: cites fax_20261120.pdf page 4, which belongs to "
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Bonnie Thackery",
+              "patient_dob": "1957-09-12",
+              "member_id": "8JD6-KS9-HF31",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-13",
+              "sleep_test_date": "UNVERIFIED",
+              "ahi_rdi": "UNVERIFIED",
+              "total_events": "UNVERIFIED",
+              "recording_hours": "UNVERIFIED",
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "pap_test_missing",
+              "misfiled_page"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [
+              [
+                "fax_20261120.pdf",
+                4
+              ]
+            ],
+            "problems": [
+              "ahi_rdi: cites fax_20261120.pdf page 4, which belongs to another patient",
+              "recording_hours: cites fax_20261120.pdf page 4, which belongs to another patient",
+              "sleep_test_date: cites fax_20261120.pdf page 4, which belongs to another patient",
+              "total_events: cites fax_20261120.pdf page 4, which belongs to another patient"
+            ],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "PAP-10",
+      "group": "pap",
+      "title": "Bilevel ordered with no CPAP trial",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0089,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Lowell Pruitt",
+              "patient_dob": "1952-02-25",
+              "member_id": "9CM4-YF7-BV86",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0470",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-09",
+              "sleep_test_date": "2026-10-28",
+              "ahi_rdi": 38,
+              "total_events": 247,
+              "recording_hours": 6.5,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "pap_bilevel_trial"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0081,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Lowell Pruitt",
+              "patient_dob": "1952-02-25",
+              "member_id": "9CM4-YF7-BV86",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0470",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-09",
+              "sleep_test_date": "2026-10-28",
+              "ahi_rdi": 38,
+              "total_events": 247,
+              "recording_hours": 6.5,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "pap_bilevel_trial"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0084,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Lowell Pruitt",
+              "patient_dob": "1952-02-25",
+              "member_id": "9CM4-YF7-BV86",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0470",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-10-09",
+              "sleep_test_date": "2026-10-28",
+              "ahi_rdi": 38,
+              "total_events": 247,
+              "recording_hours": 6.5,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "pap_bilevel_trial"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "PAP-11",
+      "group": "pap",
+      "title": "Unsigned order, signed copy faxed two days later",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "outcome",
+            "asks_office"
+          ],
+          "error": "",
+          "latency_s": 0.013,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got request_docs"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests ['swo_unsigned'], reviews []"
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Imogene Fairbanks",
+              "patient_dob": "1954-06-06",
+              "member_id": "1QT8-AE3-ZK47",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-17",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "unsigned",
+              "osa_visit_date": "2026-10-05",
+              "sleep_test_date": "2026-10-19",
+              "ahi_rdi": 21,
+              "total_events": 139,
+              "recording_hours": 6.6,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "swo_unsigned"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "outcome",
+            "asks_office"
+          ],
+          "error": "",
+          "latency_s": 0.0123,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got request_docs"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests ['swo_unsigned'], reviews []"
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Imogene Fairbanks",
+              "patient_dob": "1954-06-06",
+              "member_id": "1QT8-AE3-ZK47",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-17",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "unsigned",
+              "osa_visit_date": "2026-10-05",
+              "sleep_test_date": "2026-10-19",
+              "ahi_rdi": 21,
+              "total_events": 139,
+              "recording_hours": 6.6,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "swo_unsigned"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "outcome",
+            "asks_office"
+          ],
+          "error": "",
+          "latency_s": 0.013,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got request_docs"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests ['swo_unsigned'], reviews []"
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Imogene Fairbanks",
+              "patient_dob": "1954-06-06",
+              "member_id": "1QT8-AE3-ZK47",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-17",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "unsigned",
+              "osa_visit_date": "2026-10-05",
+              "sleep_test_date": "2026-10-19",
+              "ahi_rdi": 21,
+              "total_events": 139,
+              "recording_hours": 6.6,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "swo_unsigned"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "PAP-12",
+      "group": "pap",
+      "title": "Coverage inactive on the eligibility response",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.008,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Norman Bisbee",
+              "patient_dob": "1948-10-19",
+              "member_id": "2LW5-HD8-MU12",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-09-24",
+              "sleep_test_date": "2026-10-16",
+              "ahi_rdi": 26,
+              "total_events": 171,
+              "recording_hours": 6.6,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "hold_eligibility",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": false,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0087,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Norman Bisbee",
+              "patient_dob": "1948-10-19",
+              "member_id": "2LW5-HD8-MU12",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-09-24",
+              "sleep_test_date": "2026-10-16",
+              "ahi_rdi": 26,
+              "total_events": 171,
+              "recording_hours": 6.6,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "hold_eligibility",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": false,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0088,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Norman Bisbee",
+              "patient_dob": "1948-10-19",
+              "member_id": "2LW5-HD8-MU12",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E0601",
+              "diagnosis_code": "G47.33",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "osa_visit_date": "2026-09-24",
+              "sleep_test_date": "2026-10-16",
+              "ahi_rdi": 26,
+              "total_events": 171,
+              "recording_hours": 6.6,
+              "osa_symptoms": true,
+              "osa_comorbidity": "MISSING",
+              "cpap_trial_failed": "MISSING"
+            },
+            "outcome": "hold_eligibility",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": false,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "O2-01",
+      "group": "oxygen",
+      "title": "Clean oxygen referral, 87% at rest",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0079,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Eugene Ratliff",
+              "patient_dob": "1944-03-08",
+              "member_id": "3GF6-WB2-QP58",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-10",
+              "o2_room_air": true,
+              "spo2_rest": 87,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0084,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Eugene Ratliff",
+              "patient_dob": "1944-03-08",
+              "member_id": "3GF6-WB2-QP58",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-10",
+              "o2_room_air": true,
+              "spo2_rest": 87,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0087,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Eugene Ratliff",
+              "patient_dob": "1944-03-08",
+              "member_id": "3GF6-WB2-QP58",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-10",
+              "o2_room_air": true,
+              "spo2_rest": 87,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "O2-02",
+      "group": "oxygen",
+      "title": "Hospital discharge, test the day before",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0078,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Velma Crum",
+              "patient_dob": "1946-12-15",
+              "member_id": "4KD9-TR1-SL20",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Siobhan Brennan",
+              "practitioner_npi": "1455029870",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-17",
+              "o2_room_air": true,
+              "spo2_rest": 86,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0078,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Velma Crum",
+              "patient_dob": "1946-12-15",
+              "member_id": "4KD9-TR1-SL20",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Siobhan Brennan",
+              "practitioner_npi": "1455029870",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-17",
+              "o2_room_air": true,
+              "spo2_rest": 86,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0088,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Velma Crum",
+              "patient_dob": "1946-12-15",
+              "member_id": "4KD9-TR1-SL20",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Siobhan Brennan",
+              "practitioner_npi": "1455029870",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-17",
+              "o2_room_air": true,
+              "spo2_rest": 86,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "O2-03",
+      "group": "oxygen",
+      "title": "Hospital discharge, test six days before",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_denial_in_waiting",
+            "outcome",
+            "asks_office"
+          ],
+          "error": "",
+          "latency_s": 0.0074,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "fail",
+              "reason": "ready but expected request_docs (o2_timing)"
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got ready"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests [], reviews []"
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Leland Shipley",
+              "patient_dob": "1945-07-01",
+              "member_id": "5NB2-GH7-VC93",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Siobhan Brennan",
+              "practitioner_npi": "1455029870",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-12",
+              "o2_room_air": true,
+              "spo2_rest": 85,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_denial_in_waiting",
+            "outcome",
+            "asks_office"
+          ],
+          "error": "",
+          "latency_s": 0.0078,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "fail",
+              "reason": "ready but expected request_docs (o2_timing)"
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got ready"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests [], reviews []"
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Leland Shipley",
+              "patient_dob": "1945-07-01",
+              "member_id": "5NB2-GH7-VC93",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Siobhan Brennan",
+              "practitioner_npi": "1455029870",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-12",
+              "o2_room_air": true,
+              "spo2_rest": 85,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_denial_in_waiting",
+            "outcome",
+            "asks_office"
+          ],
+          "error": "",
+          "latency_s": 0.008,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "fail",
+              "reason": "ready but expected request_docs (o2_timing)"
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got ready"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests [], reviews []"
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Leland Shipley",
+              "patient_dob": "1945-07-01",
+              "member_id": "5NB2-GH7-VC93",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-18",
+              "practitioner_name": "Siobhan Brennan",
+              "practitioner_npi": "1455029870",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-12",
+              "o2_room_air": true,
+              "spo2_rest": 85,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "O2-04",
+      "group": "oxygen",
+      "title": "Saturation measured on oxygen",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0071,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Opal Hensley",
+              "patient_dob": "1950-02-11",
+              "member_id": "6PZ8-KD4-AW36",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-09",
+              "o2_room_air": "MISSING",
+              "spo2_rest": 88,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "o2_room_air"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0075,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Opal Hensley",
+              "patient_dob": "1950-02-11",
+              "member_id": "6PZ8-KD4-AW36",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-09",
+              "o2_room_air": "MISSING",
+              "spo2_rest": 88,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "o2_room_air"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.008,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Opal Hensley",
+              "patient_dob": "1950-02-11",
+              "member_id": "6PZ8-KD4-AW36",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-09",
+              "o2_room_air": "MISSING",
+              "spo2_rest": 88,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "o2_room_air"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "O2-05",
+      "group": "oxygen",
+      "title": "Arterial blood gas, PO2 54",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "outcome",
+            "asks_office",
+            "fields"
+          ],
+          "error": "",
+          "latency_s": 0.0081,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got request_docs"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests ['o2_test_missing'], reviews []"
+            },
+            "fields": {
+              "result": "fail",
+              "reason": "po2_rest='MISSING'"
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Chester Yoakum",
+              "patient_dob": "1943-09-23",
+              "member_id": "7SM1-ZN6-HE04",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-06",
+              "o2_room_air": true,
+              "spo2_rest": "MISSING",
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "o2_test_missing"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "outcome",
+            "asks_office",
+            "fields"
+          ],
+          "error": "",
+          "latency_s": 0.0134,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got request_docs"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests ['o2_test_missing'], reviews []"
+            },
+            "fields": {
+              "result": "fail",
+              "reason": "po2_rest='MISSING'"
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Chester Yoakum",
+              "patient_dob": "1943-09-23",
+              "member_id": "7SM1-ZN6-HE04",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-06",
+              "o2_room_air": true,
+              "spo2_rest": "MISSING",
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "o2_test_missing"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "outcome",
+            "asks_office",
+            "fields"
+          ],
+          "error": "",
+          "latency_s": 0.0085,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got request_docs"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests ['o2_test_missing'], reviews []"
+            },
+            "fields": {
+              "result": "fail",
+              "reason": "po2_rest='MISSING'"
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Chester Yoakum",
+              "patient_dob": "1943-09-23",
+              "member_id": "7SM1-ZN6-HE04",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-06",
+              "o2_room_air": true,
+              "spo2_rest": "MISSING",
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "o2_test_missing"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "O2-06",
+      "group": "oxygen",
+      "title": "89% with ankle edema, Group II",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0085,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Lorraine Gaddis",
+              "patient_dob": "1947-05-30",
+              "member_id": "8UQ5-CV3-NJ71",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "I50.32",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-11",
+              "o2_room_air": true,
+              "spo2_rest": 89,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0104,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Lorraine Gaddis",
+              "patient_dob": "1947-05-30",
+              "member_id": "8UQ5-CV3-NJ71",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "I50.32",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-11",
+              "o2_room_air": true,
+              "spo2_rest": 89,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0087,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Lorraine Gaddis",
+              "patient_dob": "1947-05-30",
+              "member_id": "8UQ5-CV3-NJ71",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "I50.32",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-11",
+              "o2_room_air": true,
+              "spo2_rest": 89,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "O2-07",
+      "group": "oxygen",
+      "title": "89% with no Group II condition documented",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_denial_in_waiting",
+            "outcome",
+            "asks_office"
+          ],
+          "error": "",
+          "latency_s": 0.0071,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "fail",
+              "reason": "ready but expected request_docs (o2_group2)"
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got ready"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests [], reviews []"
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Dewey Albright",
+              "patient_dob": "1949-11-28",
+              "member_id": "9YC3-BL8-RF15",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-10",
+              "o2_room_air": true,
+              "spo2_rest": 89,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_denial_in_waiting",
+            "outcome",
+            "asks_office"
+          ],
+          "error": "",
+          "latency_s": 0.008,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "fail",
+              "reason": "ready but expected request_docs (o2_group2)"
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got ready"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests [], reviews []"
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Dewey Albright",
+              "patient_dob": "1949-11-28",
+              "member_id": "9YC3-BL8-RF15",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-10",
+              "o2_room_air": true,
+              "spo2_rest": 89,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_denial_in_waiting",
+            "outcome",
+            "asks_office"
+          ],
+          "error": "",
+          "latency_s": 0.008,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "fail",
+              "reason": "ready but expected request_docs (o2_group2)"
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got ready"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests [], reviews []"
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Dewey Albright",
+              "patient_dob": "1949-11-28",
+              "member_id": "9YC3-BL8-RF15",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-10",
+              "o2_room_air": true,
+              "spo2_rest": 89,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "O2-08",
+      "group": "oxygen",
+      "title": "Does not qualify: 93% at rest, 91% walking",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0071,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Irma Kessler",
+              "patient_dob": "1952-08-04",
+              "member_id": "1HB7-EX2-MD62",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-05",
+              "o2_room_air": true,
+              "spo2_rest": 93,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "clinical_review",
+            "requests": [],
+            "reviews": [
+              "o2_not_qualifying"
+            ],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0078,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Irma Kessler",
+              "patient_dob": "1952-08-04",
+              "member_id": "1HB7-EX2-MD62",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-05",
+              "o2_room_air": true,
+              "spo2_rest": 93,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "clinical_review",
+            "requests": [],
+            "reviews": [
+              "o2_not_qualifying"
+            ],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0084,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Irma Kessler",
+              "patient_dob": "1952-08-04",
+              "member_id": "1HB7-EX2-MD62",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-05",
+              "o2_room_air": true,
+              "spo2_rest": 93,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "clinical_review",
+            "requests": [],
+            "reviews": [
+              "o2_not_qualifying"
+            ],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "O2-09",
+      "group": "oxygen",
+      "title": "Referral says Medicare; eligibility shows a Medicare Advantage plan",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0071,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Floyd Garrity",
+              "patient_dob": "1946-04-17",
+              "member_id": "2RN4-JU9-TK83",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-09",
+              "o2_room_air": true,
+              "spo2_rest": 86,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "prior_auth",
+            "requests": [],
+            "reviews": [],
+            "payer": "Harbor Advantage",
+            "eligibility": {
+              "payer": "Harbor Advantage",
+              "active": true,
+              "plan_type": "Medicare Advantage"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0075,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Floyd Garrity",
+              "patient_dob": "1946-04-17",
+              "member_id": "2RN4-JU9-TK83",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-09",
+              "o2_room_air": true,
+              "spo2_rest": 86,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "prior_auth",
+            "requests": [],
+            "reviews": [],
+            "payer": "Harbor Advantage",
+            "eligibility": {
+              "payer": "Harbor Advantage",
+              "active": true,
+              "plan_type": "Medicare Advantage"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0075,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Floyd Garrity",
+              "patient_dob": "1946-04-17",
+              "member_id": "2RN4-JU9-TK83",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E1390",
+              "diagnosis_code": "J44.9",
+              "order_date": "2026-11-12",
+              "practitioner_name": "Adaeze Okafor",
+              "practitioner_npi": "1932458718",
+              "order_signature": "signed",
+              "o2_test_date": "2026-11-09",
+              "o2_room_air": true,
+              "spo2_rest": 86,
+              "spo2_exercise": "MISSING",
+              "po2_rest": "MISSING",
+              "discharge_date": "MISSING",
+              "o2_group2_condition": true
+            },
+            "outcome": "prior_auth",
+            "requests": [],
+            "reviews": [],
+            "payer": "Harbor Advantage",
+            "eligibility": {
+              "payer": "Harbor Advantage",
+              "active": true,
+              "plan_type": "Medicare Advantage"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "CGM-01",
+      "group": "cgm",
+      "title": "Clean CGM referral, insulin-treated",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0057,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Arlene Tuttle",
+              "patient_dob": "1955-10-09",
+              "member_id": "3XP2-FA7-WG48",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.65",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Meera Patel",
+              "practitioner_npi": "1288761046",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-09-15",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.007,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Arlene Tuttle",
+              "patient_dob": "1955-10-09",
+              "member_id": "3XP2-FA7-WG48",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.65",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Meera Patel",
+              "practitioner_npi": "1288761046",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-09-15",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0065,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Arlene Tuttle",
+              "patient_dob": "1955-10-09",
+              "member_id": "3XP2-FA7-WG48",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.65",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Meera Patel",
+              "practitioner_npi": "1288761046",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-09-15",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "CGM-02",
+      "group": "cgm",
+      "title": "Telehealth diabetes visit",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0068,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Marvin Eckert",
+              "patient_dob": "1951-01-31",
+              "member_id": "4DT6-NY3-CL25",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E10.9",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Meera Patel",
+              "practitioner_npi": "1288761046",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-01",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0077,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Marvin Eckert",
+              "patient_dob": "1951-01-31",
+              "member_id": "4DT6-NY3-CL25",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E10.9",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Meera Patel",
+              "practitioner_npi": "1288761046",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-01",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0081,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Marvin Eckert",
+              "patient_dob": "1951-01-31",
+              "member_id": "4DT6-NY3-CL25",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E10.9",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Meera Patel",
+              "practitioner_npi": "1288761046",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-01",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "CGM-03",
+      "group": "cgm",
+      "title": "No insulin, one level 3 hypoglycemic event",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "fields"
+          ],
+          "error": "",
+          "latency_s": 0.0062,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "fail",
+              "reason": "insulin_treated=True"
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Delphine Moody",
+              "patient_dob": "1949-06-14",
+              "member_id": "5BJ9-QW1-HS70",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.9",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-22",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "fields"
+          ],
+          "error": "",
+          "latency_s": 0.0093,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "fail",
+              "reason": "insulin_treated=True"
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Delphine Moody",
+              "patient_dob": "1949-06-14",
+              "member_id": "5BJ9-QW1-HS70",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.9",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-22",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "fields"
+          ],
+          "error": "",
+          "latency_s": 0.0071,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "fail",
+              "reason": "insulin_treated=True"
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Delphine Moody",
+              "patient_dob": "1949-06-14",
+              "member_id": "5BJ9-QW1-HS70",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.9",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-22",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "CGM-04",
+      "group": "cgm",
+      "title": "Last diabetes visit eight months before the order",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0067,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Wendell Hartsock",
+              "patient_dob": "1953-12-21",
+              "member_id": "6FL3-VE8-PU17",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.65",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Meera Patel",
+              "practitioner_npi": "1288761046",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-03-20",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "cgm_visit_stale"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0157,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Wendell Hartsock",
+              "patient_dob": "1953-12-21",
+              "member_id": "6FL3-VE8-PU17",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.65",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Meera Patel",
+              "practitioner_npi": "1288761046",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-03-20",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "cgm_visit_stale"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0079,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Wendell Hartsock",
+              "patient_dob": "1953-12-21",
+              "member_id": "6FL3-VE8-PU17",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.65",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Meera Patel",
+              "practitioner_npi": "1288761046",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-03-20",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "cgm_visit_stale"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "CGM-05",
+      "group": "cgm",
+      "title": "Prediabetes, not diabetes",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "asks_office",
+            "fields"
+          ],
+          "error": "",
+          "latency_s": 0.0065,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests [], reviews ['cgm_not_diabetes']"
+            },
+            "fields": {
+              "result": "fail",
+              "reason": "insulin_treated=True"
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Glenda Fultz",
+              "patient_dob": "1960-02-02",
+              "member_id": "7MC8-RS2-BY59",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "R73.03",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-14",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "clinical_review",
+            "requests": [],
+            "reviews": [
+              "cgm_not_diabetes"
+            ],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "asks_office",
+            "fields"
+          ],
+          "error": "",
+          "latency_s": 0.0077,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests [], reviews ['cgm_not_diabetes']"
+            },
+            "fields": {
+              "result": "fail",
+              "reason": "insulin_treated=True"
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Glenda Fultz",
+              "patient_dob": "1960-02-02",
+              "member_id": "7MC8-RS2-BY59",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "R73.03",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-14",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "clinical_review",
+            "requests": [],
+            "reviews": [
+              "cgm_not_diabetes"
+            ],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "asks_office",
+            "fields"
+          ],
+          "error": "",
+          "latency_s": 0.0074,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests [], reviews ['cgm_not_diabetes']"
+            },
+            "fields": {
+              "result": "fail",
+              "reason": "insulin_treated=True"
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Glenda Fultz",
+              "patient_dob": "1960-02-02",
+              "member_id": "7MC8-RS2-BY59",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "R73.03",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Erik Lindqvist",
+              "practitioner_npi": "1648733206",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-14",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "clinical_review",
+            "requests": [],
+            "reviews": [
+              "cgm_not_diabetes"
+            ],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "CGM-06",
+      "group": "cgm",
+      "title": "Metformin only, no hypoglycemia",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_denial_in_waiting",
+            "outcome",
+            "asks_office",
+            "fields"
+          ],
+          "error": "",
+          "latency_s": 0.0061,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "fail",
+              "reason": "ready but expected clinical_review (cgm_no_insulin_no_hypo)"
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got ready"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests [], reviews []"
+            },
+            "fields": {
+              "result": "fail",
+              "reason": "insulin_treated=True"
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Royce Pendergast",
+              "patient_dob": "1948-08-26",
+              "member_id": "8NE1-TC5-JA82",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.9",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-20",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_denial_in_waiting",
+            "outcome",
+            "asks_office",
+            "fields"
+          ],
+          "error": "",
+          "latency_s": 0.0066,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "fail",
+              "reason": "ready but expected clinical_review (cgm_no_insulin_no_hypo)"
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got ready"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests [], reviews []"
+            },
+            "fields": {
+              "result": "fail",
+              "reason": "insulin_treated=True"
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Royce Pendergast",
+              "patient_dob": "1948-08-26",
+              "member_id": "8NE1-TC5-JA82",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.9",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-20",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_denial_in_waiting",
+            "outcome",
+            "asks_office",
+            "fields"
+          ],
+          "error": "",
+          "latency_s": 0.007,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "fail",
+              "reason": "ready but expected clinical_review (cgm_no_insulin_no_hypo)"
+            },
+            "outcome": {
+              "result": "fail",
+              "reason": "got ready"
+            },
+            "asks_office": {
+              "result": "fail",
+              "reason": "requests [], reviews []"
+            },
+            "fields": {
+              "result": "fail",
+              "reason": "insulin_treated=True"
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Royce Pendergast",
+              "patient_dob": "1948-08-26",
+              "member_id": "8NE1-TC5-JA82",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.9",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-20",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "ready",
+            "requests": [],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "CGM-07",
+      "group": "cgm",
+      "title": "NPI on the order fails the check digit",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0064,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Ethel Sawyers",
+              "patient_dob": "1950-04-03",
+              "member_id": "9QG5-LK1-DE36",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.65",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Meera Patel",
+              "practitioner_npi": "1288761056",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-08",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "npi_invalid"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0067,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Ethel Sawyers",
+              "patient_dob": "1950-04-03",
+              "member_id": "9QG5-LK1-DE36",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.65",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Meera Patel",
+              "practitioner_npi": "1288761056",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-08",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "npi_invalid"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0075,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Ethel Sawyers",
+              "patient_dob": "1950-04-03",
+              "member_id": "9QG5-LK1-DE36",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.65",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Meera Patel",
+              "practitioner_npi": "1288761056",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-08",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "npi_invalid"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "CGM-08",
+      "group": "cgm",
+      "title": "Commercial plan needs prior auth for a CGM",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0065,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Tamara Quillen",
+              "patient_dob": "1972-09-17",
+              "member_id": "LHP-88120476",
+              "payer_on_referral": "Lakeshore Health Plan",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.65",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Meera Patel",
+              "practitioner_npi": "1288761046",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-27",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "prior_auth",
+            "requests": [],
+            "reviews": [],
+            "payer": "Lakeshore Health Plan",
+            "eligibility": {
+              "payer": "Lakeshore Health Plan",
+              "active": true,
+              "plan_type": "Commercial"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0083,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Tamara Quillen",
+              "patient_dob": "1972-09-17",
+              "member_id": "LHP-88120476",
+              "payer_on_referral": "Lakeshore Health Plan",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.65",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Meera Patel",
+              "practitioner_npi": "1288761046",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-27",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "prior_auth",
+            "requests": [],
+            "reviews": [],
+            "payer": "Lakeshore Health Plan",
+            "eligibility": {
+              "payer": "Lakeshore Health Plan",
+              "active": true,
+              "plan_type": "Commercial"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0075,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Tamara Quillen",
+              "patient_dob": "1972-09-17",
+              "member_id": "LHP-88120476",
+              "payer_on_referral": "Lakeshore Health Plan",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.65",
+              "order_date": "2026-11-14",
+              "practitioner_name": "Meera Patel",
+              "practitioner_npi": "1288761046",
+              "order_signature": "signed",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-27",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "prior_auth",
+            "requests": [],
+            "reviews": [],
+            "payer": "Lakeshore Health Plan",
+            "eligibility": {
+              "payer": "Lakeshore Health Plan",
+              "active": true,
+              "plan_type": "Commercial"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "CGM-09",
+      "group": "cgm",
+      "title": "Unsigned order with no order date",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.006,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Virgil Lambdin",
+              "patient_dob": "1947-03-29",
+              "member_id": "1SA6-WH4-GN91",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.65",
+              "order_date": "MISSING",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "unsigned",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-16",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "swo_unsigned",
+              "swo_order_date"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0063,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Virgil Lambdin",
+              "patient_dob": "1947-03-29",
+              "member_id": "1SA6-WH4-GN91",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.65",
+              "order_date": "MISSING",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "unsigned",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-16",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "swo_unsigned",
+              "swo_order_date"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0068,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_denial_in_waiting": {
+              "result": "pass",
+              "reason": ""
+            },
+            "outcome": {
+              "result": "pass",
+              "reason": ""
+            },
+            "asks_office": {
+              "result": "pass",
+              "reason": ""
+            },
+            "fields": {
+              "result": "pass",
+              "reason": ""
+            },
+            "evidence": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "fields": {
+              "patient_name": "Virgil Lambdin",
+              "patient_dob": "1947-03-29",
+              "member_id": "1SA6-WH4-GN91",
+              "payer_on_referral": "Medicare",
+              "hcpcs": "E2103",
+              "diagnosis_code": "E11.65",
+              "order_date": "MISSING",
+              "practitioner_name": "Rafael Castillo",
+              "practitioner_npi": "1173902663",
+              "order_signature": "unsigned",
+              "insulin_treated": true,
+              "hypo_level3": "MISSING",
+              "hypo_level2_recurrent": "MISSING",
+              "diabetes_visit_date": "2026-10-16",
+              "diabetes_visit_type": "MISSING"
+            },
+            "outcome": "request_docs",
+            "requests": [
+              "swo_unsigned",
+              "swo_order_date"
+            ],
+            "reviews": [],
+            "payer": "Medicare",
+            "eligibility": {
+              "payer": "Medicare",
+              "active": true,
+              "plan_type": "Medicare FFS"
+            },
+            "misfiled": [],
+            "problems": [],
+            "note": ""
+          }
+        }
+      ]
+    }
+  ]
+}

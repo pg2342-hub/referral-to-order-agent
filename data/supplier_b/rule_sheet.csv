@@ -1,0 +1,8 @@
+Payer,Plan type,Item,Prior auth?,Coverage criteria,Where we got this,Last checked
+Medicare,Medicare FFS,CPAP,N,Medicare LCD,LCD L33718,11/10/2026
+Medicare,Medicare FFS,E1390 concentrator,no,Medicare LCD,LCD L33797,11/10/2026
+Medicare,Medicare FFS,E2103 CGM,N,Medicare LCD,,11/10/2026
+Harbor Advantage,Medicare Advantage,E0601 CPAP,Y,Medicare LCD,Harbor provider manual ch. 9,04/02/2026
+Harbor Advantage,Medicare Advantage,E0601 CPAP,N,Medicare LCD,Harbor fax 2026-05,05/14/2026
+Harbor Advantage,Medicare Advantage,E1390 concentrator,Y,Medicare LCD,Harbor provider manual ch. 9,04/02/2026
+Lakeshore Health Plan,Commercial,E2103 CGM,Y,Plan policy,Lakeshore DME policy DME-022,11/10/2026
