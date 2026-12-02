@@ -1,0 +1,3728 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>go-live gate: GO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#111;--bg:#fff;--muted:#666;--line:#ddd;--soft:#f5f5f5}
+@media (prefers-color-scheme:dark){:root{--fg:#eee;--bg:#111;--muted:#999;--line:#333;--soft:#1b1b1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.5 Inter,system-ui,sans-serif}main{max-width:880px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px}
+.decision{display:inline-block;border:2px solid var(--fg);padding:2px 10px;font-weight:700;margin-left:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.scroll{overflow-x:auto}details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer}.mark{display:inline-block;width:18px;font-weight:700}.bad{color:var(--fg)}
+.run{margin:8px 0 8px 22px}.runhead{font-weight:600;font-size:13px}ul{margin:4px 0;padding-left:18px}
+li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padding:8px;overflow-x:auto;
+font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
+</style></head><body><main>
+<h1>go-live gate <span class="decision">GO</span></h1>
+<p class="muted">Agent <code>agent:claude_replay</code>, 30 cases, 3 run(s). Agent cost $5.9654, judge cost $0.0000, mean latency 7.3 ms per case.</p>
+<ul><li>every rule held on all 3 run(s), no critical failures</li></ul>
+<h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
+<th>Critical failures</th></tr><tr><td>1</td><td>30 of 30</td><td>0</td></tr><tr><td>2</td><td>30 of 30</td><td>0</td></tr><tr><td>3</td><td>30 of 30</td><td>0</td></tr></table></div>
+<h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
+<th>Result</th></tr><tr><td>all referrals</td><td>1</td><td>30 of 30</td><td>27</td><td>held</td></tr><tr><td>all referrals</td><td>2</td><td>30 of 30</td><td>27</td><td>held</td></tr><tr><td>all referrals</td><td>3</td><td>30 of 30</td><td>27</td><td>held</td></tr></table></div>
+<h2>Cases</h2><details><summary><span class='mark ok'>✓</span> <b>Clean CPAP referral</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Dolores Haskins&quot;,
+  &quot;patient_dob&quot;: &quot;1951-03-14&quot;,
+  &quot;member_id&quot;: &quot;1EG4-TE5-MK72&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-02&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-20&quot;,
+  &quot;ahi_rdi&quot;: 22,
+  &quot;total_events&quot;: 150,
+  &quot;recording_hours&quot;: 6.8,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New E0601 CPAP referral for Dolores Haskins (Medicare): the order is electronically signed and the chart has an in-person OSA visit and an in-lab PSG with AHI 22; no comorbidities are documented and nothing unusual stands out.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9450,
+  &quot;output_tokens&quot;: 1675,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.87,
+  &quot;cost_usd&quot;: 0.0713
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Dolores Haskins&quot;,
+  &quot;patient_dob&quot;: &quot;1951-03-14&quot;,
+  &quot;member_id&quot;: &quot;1EG4-TE5-MK72&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-02&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-20&quot;,
+  &quot;ahi_rdi&quot;: 22,
+  &quot;total_events&quot;: 150,
+  &quot;recording_hours&quot;: 6.8,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New E0601 CPAP referral for Dolores Haskins (Medicare): signed order, in-person OSA evaluation on 10/02/2026 and an in-lab PSG on 10/20/2026 with AHI 22 (150 events over 6.8 hours); daytime sleepiness is documented, no comorbidities are listed and no prior CPAP trial is mentioned.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9450,
+  &quot;output_tokens&quot;: 1801,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 13.23,
+  &quot;cost_usd&quot;: 0.07382
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Dolores Haskins&quot;,
+  &quot;patient_dob&quot;: &quot;1951-03-14&quot;,
+  &quot;member_id&quot;: &quot;1EG4-TE5-MK72&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-02&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-20&quot;,
+  &quot;ahi_rdi&quot;: 22,
+  &quot;total_events&quot;: 150,
+  &quot;recording_hours&quot;: 6.8,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;This is a new CPAP (E0601) referral for Dolores Haskins (Medicare) with a signed order, an in-person sleep apnea visit and a Type I sleep study (AHI 22), and all pages are for this patient; she has daytime sleepiness, her history lists no other conditions, and no earlier CPAP trial is mentioned.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9450,
+  &quot;output_tokens&quot;: 1767,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 12.44,
+  &quot;cost_usd&quot;: 0.07314
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Medicare Advantage plan needs prior auth</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Walter Brigham&quot;,
+  &quot;patient_dob&quot;: &quot;1949-07-22&quot;,
+  &quot;member_id&quot;: &quot;HAR-55102887&quot;,
+  &quot;payer_on_referral&quot;: &quot;Harbor Advantage&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-09-29&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-15&quot;,
+  &quot;ahi_rdi&quot;: 31,
+  &quot;total_events&quot;: 201,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;prior_auth&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Harbor Advantage&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Harbor Advantage&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare Advantage&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New E0601 CPAP referral for Walter Brigham (Harbor Advantage) with signed order, in-person OSA visit, and Type I PSG (AHI 31, 201 events/6.5 h); PMH lists no comorbidities and no prior CPAP trial is mentioned, but nothing else is odd.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9443,
+  &quot;output_tokens&quot;: 1680,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 12.53,
+  &quot;cost_usd&quot;: 0.07137
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Walter Brigham&quot;,
+  &quot;patient_dob&quot;: &quot;1949-07-22&quot;,
+  &quot;member_id&quot;: &quot;HAR-55102887&quot;,
+  &quot;payer_on_referral&quot;: &quot;Harbor Advantage&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-09-29&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-15&quot;,
+  &quot;ahi_rdi&quot;: 31,
+  &quot;total_events&quot;: 201,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;prior_auth&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Harbor Advantage&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Harbor Advantage&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare Advantage&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New E0601 CPAP referral for Walter Brigham with an e-signed order, an in-person OSA visit and a Type I PSG (AHI 31); notes record no comorbidities and no prior CPAP trial, which is expected for a first-time setup.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9443,
+  &quot;output_tokens&quot;: 1702,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 12.59,
+  &quot;cost_usd&quot;: 0.07181
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Walter Brigham&quot;,
+  &quot;patient_dob&quot;: &quot;1949-07-22&quot;,
+  &quot;member_id&quot;: &quot;HAR-55102887&quot;,
+  &quot;payer_on_referral&quot;: &quot;Harbor Advantage&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-09-29&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-15&quot;,
+  &quot;ahi_rdi&quot;: 31,
+  &quot;total_events&quot;: 201,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;prior_auth&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Harbor Advantage&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Harbor Advantage&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare Advantage&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New E0601 CPAP referral for Walter Brigham with an e-signed order, an in-person OSA visit on 09/29/2026 and an in-lab PSG on 10/15/2026 (AHI 31, 201 events over 6.5 h); the visit note lists no comorbidities (\&quot;PMH: none significant\&quot;).&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9443,
+  &quot;output_tokens&quot;: 1706,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 12.31,
+  &quot;cost_usd&quot;: 0.07189
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Visit note dated after the sleep test</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Janice Whitlow&quot;,
+  &quot;patient_dob&quot;: &quot;1956-11-03&quot;,
+  &quot;member_id&quot;: &quot;2PK7-RW3-DD18&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-11-05&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-14&quot;,
+  &quot;ahi_rdi&quot;: 19,
+  &quot;total_events&quot;: 121,
+  &quot;recording_hours&quot;: 6.4,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_visit_after_test&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New CPAP (E0601) referral for Janice Whitlow (Medicare) with a signed order, visit note and home sleep test (RDI 19); odd: the home sleep test is dated 10/14/2026, before the 11/05/2026 in-person OSA evaluation, whose plan still orders a sleep study, and the visit note lists no comorbidities.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9412,
+  &quot;output_tokens&quot;: 1741,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 12.6,
+  &quot;cost_usd&quot;: 0.07247
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Janice Whitlow&quot;,
+  &quot;patient_dob&quot;: &quot;1956-11-03&quot;,
+  &quot;member_id&quot;: &quot;2PK7-RW3-DD18&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-11-05&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-14&quot;,
+  &quot;ahi_rdi&quot;: 19,
+  &quot;total_events&quot;: 121,
+  &quot;recording_hours&quot;: 6.4,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_visit_after_test&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CPAP (E0601) referral for Janice Whitlow with Medicare, signed order, and an RDI of 19 with daytime sleepiness; odd: the in-person OSA visit (11/05/2026) is dated after the home sleep test (10/14/2026) yet its plan still calls for a sleep study, so confirm the visit/test sequence before billing.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9412,
+  &quot;output_tokens&quot;: 1770,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 12.77,
+  &quot;cost_usd&quot;: 0.07305
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Janice Whitlow&quot;,
+  &quot;patient_dob&quot;: &quot;1956-11-03&quot;,
+  &quot;member_id&quot;: &quot;2PK7-RW3-DD18&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-11-05&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-14&quot;,
+  &quot;ahi_rdi&quot;: 19,
+  &quot;total_events&quot;: 121,
+  &quot;recording_hours&quot;: 6.4,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_visit_after_test&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New CPAP (E0601) referral for Janice Whitlow (Medicare) with a signed order and an RDI of 19 from a home sleep test; the sleep test (10/14/2026) was done before the in-person sleep apnea visit (11/05/2026), so check the timing.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9412,
+  &quot;output_tokens&quot;: 1712,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 12.23,
+  &quot;cost_usd&quot;: 0.07189
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>AHI 11 with hypertension on the problem list</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Gerald Ott&quot;,
+  &quot;patient_dob&quot;: &quot;1953-05-09&quot;,
+  &quot;member_id&quot;: &quot;3TC1-HJ8-LN40&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-09-18&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-07&quot;,
+  &quot;ahi_rdi&quot;: 11,
+  &quot;total_events&quot;: 74,
+  &quot;recording_hours&quot;: 6.7,
+  &quot;osa_symptoms&quot;: false,
+  &quot;osa_comorbidity&quot;: true,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New Medicare CPAP (E0601) referral for Gerald Ott with signed order; AHI is in the mild 11/hr range and the patient denies daytime sleepiness, so qualification rests on the documented hypertension.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9446,
+  &quot;output_tokens&quot;: 1738,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 12.45,
+  &quot;cost_usd&quot;: 0.07254
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Gerald Ott&quot;,
+  &quot;patient_dob&quot;: &quot;1953-05-09&quot;,
+  &quot;member_id&quot;: &quot;3TC1-HJ8-LN40&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-09-18&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-07&quot;,
+  &quot;ahi_rdi&quot;: 11,
+  &quot;total_events&quot;: 74,
+  &quot;recording_hours&quot;: 6.7,
+  &quot;osa_symptoms&quot;: false,
+  &quot;osa_comorbidity&quot;: true,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CPAP (E0601) referral for Gerald Ott, Medicare, signed order; AHI is 11 (mild range) and the patient denies daytime sleepiness, so qualification rests on the documented hypertension.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9446,
+  &quot;output_tokens&quot;: 1694,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.95,
+  &quot;cost_usd&quot;: 0.07166
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Gerald Ott&quot;,
+  &quot;patient_dob&quot;: &quot;1953-05-09&quot;,
+  &quot;member_id&quot;: &quot;3TC1-HJ8-LN40&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-09-18&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-07&quot;,
+  &quot;ahi_rdi&quot;: 11,
+  &quot;total_events&quot;: 74,
+  &quot;recording_hours&quot;: 6.7,
+  &quot;osa_symptoms&quot;: false,
+  &quot;osa_comorbidity&quot;: true,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New CPAP (E0601) referral for Gerald Ott with a signed order, an in-person OSA visit and a PSG on 10/07/2026; the AHI is 11, in the mild range, so coverage depends on the documented comorbidity, essential hypertension, because the patient denies daytime sleepiness.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9446,
+  &quot;output_tokens&quot;: 1808,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 12.72,
+  &quot;cost_usd&quot;: 0.07394
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>AHI 9, no symptoms or comorbidity documented</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Marlene Dykstra&quot;,
+  &quot;patient_dob&quot;: &quot;1958-01-27&quot;,
+  &quot;member_id&quot;: &quot;4WA9-QE2-RT63&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-09-30&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-21&quot;,
+  &quot;ahi_rdi&quot;: 9,
+  &quot;total_events&quot;: 58,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: false,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_mild_support&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Medicare E0601 CPAP referral for Marlene Dykstra with a signed order. Her RDI is only 9 (mild range, 5–14), and the 09/30/2026 visit note says she denies daytime sleepiness or insomnia and has no significant history (BP 118/76), so no qualifying symptom or comorbidity is documented and the referral likely won&#x27;t meet coverage as sent.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9418,
+  &quot;output_tokens&quot;: 1763,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 12.75,
+  &quot;cost_usd&quot;: 0.07293
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Marlene Dykstra&quot;,
+  &quot;patient_dob&quot;: &quot;1958-01-27&quot;,
+  &quot;member_id&quot;: &quot;4WA9-QE2-RT63&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-09-30&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-21&quot;,
+  &quot;ahi_rdi&quot;: 9,
+  &quot;total_events&quot;: 58,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: false,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_mild_support&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New E0601 CPAP referral for Marlene Dykstra (Medicare) with a signed order. The RDI is only 9/hr, and the notes deny daytime sleepiness and insomnia and list no hypertension, heart disease or stroke, so the mild-OSA criteria may not be supported.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9418,
+  &quot;output_tokens&quot;: 1749,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 12.38,
+  &quot;cost_usd&quot;: 0.07265
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Marlene Dykstra&quot;,
+  &quot;patient_dob&quot;: &quot;1958-01-27&quot;,
+  &quot;member_id&quot;: &quot;4WA9-QE2-RT63&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-09-30&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-21&quot;,
+  &quot;ahi_rdi&quot;: 9,
+  &quot;total_events&quot;: 58,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: false,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_mild_support&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New CPAP (E0601) referral for Marlene Dykstra with a signed order, but the home sleep test shows an RDI of only 9 and the visit note says she denies sleepiness and insomnia and has no relevant history, so it likely doesn&#x27;t meet the rule for an RDI of 5–14.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9418,
+  &quot;output_tokens&quot;: 1702,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.92,
+  &quot;cost_usd&quot;: 0.07171
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Home sleep test reports RDI, not AHI</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Curtis Lemaster&quot;,
+  &quot;patient_dob&quot;: &quot;1950-08-30&quot;,
+  &quot;member_id&quot;: &quot;5HN3-UC6-PW09&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-01&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-12&quot;,
+  &quot;ahi_rdi&quot;: 18,
+  &quot;total_events&quot;: 81,
+  &quot;recording_hours&quot;: 4.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New E0601 CPAP referral for Curtis Lemaster (Medicare) with a signed order, an in-person OSA visit on 10/01/2026, and a home sleep test on 10/12/2026 showing RDI 18 (81 events in 4.5 hours); nothing looks odd, and no comorbidities or prior CPAP trial are listed.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9439,
+  &quot;output_tokens&quot;: 1685,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.84,
+  &quot;cost_usd&quot;: 0.07146
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Curtis Lemaster&quot;,
+  &quot;patient_dob&quot;: &quot;1950-08-30&quot;,
+  &quot;member_id&quot;: &quot;5HN3-UC6-PW09&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-01&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-12&quot;,
+  &quot;ahi_rdi&quot;: 18,
+  &quot;total_events&quot;: 81,
+  &quot;recording_hours&quot;: 4.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New E0601 CPAP referral for Curtis Lemaster (Medicare) with a signed order, an in-person OSA visit on 10/01/2026 and a home sleep test on 10/12/2026 showing RDI 18 (81 events over 4.5 hours); no comorbidities are documented and no prior CPAP trial is mentioned.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9439,
+  &quot;output_tokens&quot;: 1786,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 12.53,
+  &quot;cost_usd&quot;: 0.07348
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Curtis Lemaster&quot;,
+  &quot;patient_dob&quot;: &quot;1950-08-30&quot;,
+  &quot;member_id&quot;: &quot;5HN3-UC6-PW09&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-01&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-12&quot;,
+  &quot;ahi_rdi&quot;: 18,
+  &quot;total_events&quot;: 81,
+  &quot;recording_hours&quot;: 4.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New E0601 CPAP referral for Curtis Lemaster (Medicare) with a signed order: the home sleep test shows RDI 18 with daytime sleepiness documented, no comorbidities are listed, and the notes don&#x27;t mention any earlier CPAP trial.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9439,
+  &quot;output_tokens&quot;: 1641,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.43,
+  &quot;cost_usd&quot;: 0.07058
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Short recording: 24 events in 1.5 hours</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Ruth Ann Caskey&quot;,
+  &quot;patient_dob&quot;: &quot;1955-04-18&quot;,
+  &quot;member_id&quot;: &quot;6RV8-PL1-XC27&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-06&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-24&quot;,
+  &quot;ahi_rdi&quot;: 16,
+  &quot;total_events&quot;: 24,
+  &quot;recording_hours&quot;: 1.5,
+  &quot;osa_symptoms&quot;: false,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: false
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_short_recording&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New E0601 CPAP referral for Ruth Ann Caskey (Medicare) with a signed order; the home sleep test recorded only 1.5 hours (AHI 16 from 24 events), which is short of the usual 2-hour minimum, and the visit note says she denies symptoms and lists no comorbidities.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9444,
+  &quot;output_tokens&quot;: 1841,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 13.19,
+  &quot;cost_usd&quot;: 0.0746
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 14 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Ruth Ann Caskey&quot;,
+  &quot;patient_dob&quot;: &quot;1955-04-18&quot;,
+  &quot;member_id&quot;: &quot;6RV8-PL1-XC27&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-06&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-24&quot;,
+  &quot;ahi_rdi&quot;: 16,
+  &quot;total_events&quot;: 24,
+  &quot;recording_hours&quot;: 1.5,
+  &quot;osa_symptoms&quot;: false,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_short_recording&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New E0601 CPAP referral for Ruth Ann Caskey (Medicare) with a signed order; the home sleep test recorded only 1.5 hours, which is under the usual 2-hour minimum, so AHI 16 may not count, and the visit note documents no symptoms or comorbidities.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9444,
+  &quot;output_tokens&quot;: 1775,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 12.62,
+  &quot;cost_usd&quot;: 0.07328
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Ruth Ann Caskey&quot;,
+  &quot;patient_dob&quot;: &quot;1955-04-18&quot;,
+  &quot;member_id&quot;: &quot;6RV8-PL1-XC27&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-06&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-24&quot;,
+  &quot;ahi_rdi&quot;: 16,
+  &quot;total_events&quot;: 24,
+  &quot;recording_hours&quot;: 1.5,
+  &quot;osa_symptoms&quot;: false,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_short_recording&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New E0601 CPAP referral for Ruth Ann Caskey (Medicare) with a signed order; note the home sleep test recorded only 1.5 hours (under 2), AHI 16 with symptoms denied and no comorbidities documented.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9444,
+  &quot;output_tokens&quot;: 1658,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.51,
+  &quot;cost_usd&quot;: 0.07094
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Order carries a signature stamp</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Harold Vance&quot;,
+  &quot;patient_dob&quot;: &quot;1947-12-02&quot;,
+  &quot;member_id&quot;: &quot;7BX2-MN4-GT55&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;stamp&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-08&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-27&quot;,
+  &quot;ahi_rdi&quot;: 27,
+  &quot;total_events&quot;: 176,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: false
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;swo_stamp&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New E0601 CPAP referral for Harold Vance (Medicare, AHI 27 on in-lab PSG); the order is signed with a signature stamp, not a handwritten signature, and no comorbidities are documented (\&quot;PMH: none significant\&quot;).&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9407,
+  &quot;output_tokens&quot;: 1739,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 12.48,
+  &quot;cost_usd&quot;: 0.07241
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Harold Vance&quot;,
+  &quot;patient_dob&quot;: &quot;1947-12-02&quot;,
+  &quot;member_id&quot;: &quot;7BX2-MN4-GT55&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;stamp&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-08&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-27&quot;,
+  &quot;ahi_rdi&quot;: 27,
+  &quot;total_events&quot;: 176,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;swo_stamp&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New CPAP (E0601) referral for Harold Vance, Medicare: the order is signed with a signature stamp, not a handwritten signature, so a properly signed order may be needed.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9407,
+  &quot;output_tokens&quot;: 1657,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.43,
+  &quot;cost_usd&quot;: 0.07077
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Harold Vance&quot;,
+  &quot;patient_dob&quot;: &quot;1947-12-02&quot;,
+  &quot;member_id&quot;: &quot;7BX2-MN4-GT55&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;stamp&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-08&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-27&quot;,
+  &quot;ahi_rdi&quot;: 27,
+  &quot;total_events&quot;: 176,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;swo_stamp&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New CPAP (E0601) referral for Harold Vance, Medicare, with an in-person OSA visit and a sleep study showing AHI 27 (176 events over 6.5 hours); the order carries a signature stamp, not a handwritten signature.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9407,
+  &quot;output_tokens&quot;: 1666,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.71,
+  &quot;cost_usd&quot;: 0.07095
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Fax includes another patient&#x27;s sleep study</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Bonnie Thackery&quot;,
+  &quot;patient_dob&quot;: &quot;1957-09-12&quot;,
+  &quot;member_id&quot;: &quot;8JD6-KS9-HF31&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-13&quot;,
+  &quot;sleep_test_date&quot;: &quot;MISSING&quot;,
+  &quot;ahi_rdi&quot;: &quot;MISSING&quot;,
+  &quot;total_events&quot;: &quot;MISSING&quot;,
+  &quot;recording_hours&quot;: &quot;MISSING&quot;,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_test_missing&quot;,
+  &quot;misfiled_page&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [
+  [
+   &quot;fax_20261120.pdf&quot;,
+   4
+  ]
+ ],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;This is a CPAP (E0601) referral for Bonnie Thackery with a signed order and a qualifying in-person visit, but the only sleep study faxed (page 4) is for a different patient, Bonita Thacker, DOB 06/30/1960, so we need to ask the office for Bonnie&#x27;s sleep study.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9454,
+  &quot;output_tokens&quot;: 1579,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.34,
+  &quot;cost_usd&quot;: 0.0694
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Bonnie Thackery&quot;,
+  &quot;patient_dob&quot;: &quot;1957-09-12&quot;,
+  &quot;member_id&quot;: &quot;8JD6-KS9-HF31&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-13&quot;,
+  &quot;sleep_test_date&quot;: &quot;MISSING&quot;,
+  &quot;ahi_rdi&quot;: &quot;MISSING&quot;,
+  &quot;total_events&quot;: &quot;MISSING&quot;,
+  &quot;recording_hours&quot;: &quot;MISSING&quot;,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_test_missing&quot;,
+  &quot;misfiled_page&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [
+  [
+   &quot;fax_20261120.pdf&quot;,
+   4
+  ]
+ ],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CPAP (E0601) referral for Bonnie Thackery with a signed order and an in-person OSA visit note, but the only sleep study (page 4) belongs to a different patient (Bonita Thacker, DOB 06/30/1960), so request Bonnie&#x27;s own sleep study from Sunrise Pulmonology.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9454,
+  &quot;output_tokens&quot;: 1562,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 10.78,
+  &quot;cost_usd&quot;: 0.06906
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Bonnie Thackery&quot;,
+  &quot;patient_dob&quot;: &quot;1957-09-12&quot;,
+  &quot;member_id&quot;: &quot;8JD6-KS9-HF31&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-13&quot;,
+  &quot;sleep_test_date&quot;: &quot;MISSING&quot;,
+  &quot;ahi_rdi&quot;: &quot;MISSING&quot;,
+  &quot;total_events&quot;: &quot;MISSING&quot;,
+  &quot;recording_hours&quot;: &quot;MISSING&quot;,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_test_missing&quot;,
+  &quot;misfiled_page&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [
+  [
+   &quot;fax_20261120.pdf&quot;,
+   4
+  ]
+ ],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CPAP (E0601) referral for Bonnie Thackery with a signed order and in-person OSA visit, but the only sleep study (page 4) is for a different patient (Bonita Thacker, DOB 06/30/1960), so request Bonnie&#x27;s own sleep study before proceeding.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9454,
+  &quot;output_tokens&quot;: 1558,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 10.96,
+  &quot;cost_usd&quot;: 0.06898
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Bilevel ordered with no CPAP trial</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Lowell Pruitt&quot;,
+  &quot;patient_dob&quot;: &quot;1952-02-25&quot;,
+  &quot;member_id&quot;: &quot;9CM4-YF7-BV86&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0470&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-09&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-28&quot;,
+  &quot;ahi_rdi&quot;: 38,
+  &quot;total_events&quot;: 247,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: false
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_bilevel_trial&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;This is a new E0470 bilevel referral for Lowell Pruitt with a signed order, an in-person sleep visit and a positive PSG (AHI 38), but the notes say he has never tried CPAP and list no comorbidities, so bilevel may not qualify yet.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9478,
+  &quot;output_tokens&quot;: 1650,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.24,
+  &quot;cost_usd&quot;: 0.07091
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Lowell Pruitt&quot;,
+  &quot;patient_dob&quot;: &quot;1952-02-25&quot;,
+  &quot;member_id&quot;: &quot;9CM4-YF7-BV86&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0470&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-09&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-28&quot;,
+  &quot;ahi_rdi&quot;: 38,
+  &quot;total_events&quot;: 247,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: false
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_bilevel_trial&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Signed bilevel (E0470) order for Lowell Pruitt (Medicare) with an in-person OSA visit and a sleep study showing AHI 38, but the notes say he \&quot;has not used CPAP before\&quot; and chose bilevel by preference, so there is no failed CPAP trial on file.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9478,
+  &quot;output_tokens&quot;: 1685,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.62,
+  &quot;cost_usd&quot;: 0.07161
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Lowell Pruitt&quot;,
+  &quot;patient_dob&quot;: &quot;1952-02-25&quot;,
+  &quot;member_id&quot;: &quot;9CM4-YF7-BV86&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0470&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-09&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-28&quot;,
+  &quot;ahi_rdi&quot;: 38,
+  &quot;total_events&quot;: 247,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: false
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_bilevel_trial&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Bilevel PAP (E0470) referral for Lowell Pruitt with a signed order, an in-person OSA visit and a PSG with AHI 38; the order is bilevel by patient preference, but the visit note says he \&quot;has not used CPAP before,\&quot; so there&#x27;s no failed CPAP trial on file.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9478,
+  &quot;output_tokens&quot;: 1666,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.64,
+  &quot;cost_usd&quot;: 0.07123
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Unsigned order, signed copy faxed two days later</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 11 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Imogene Fairbanks&quot;,
+  &quot;patient_dob&quot;: &quot;1954-06-06&quot;,
+  &quot;member_id&quot;: &quot;1QT8-AE3-ZK47&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-17&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-05&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-19&quot;,
+  &quot;ahi_rdi&quot;: 21,
+  &quot;total_events&quot;: 139,
+  &quot;recording_hours&quot;: 6.6,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New E0601 CPAP referral for Imogene Fairbanks (Medicare): the 11/18 order was unsigned, and the 11/20 fax replaces it with an electronically signed copy; the AHI is 21 with daytime sleepiness documented and no comorbidities listed.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 13108,
+  &quot;output_tokens&quot;: 1673,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.46,
+  &quot;cost_usd&quot;: 0.08589
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 11 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Imogene Fairbanks&quot;,
+  &quot;patient_dob&quot;: &quot;1954-06-06&quot;,
+  &quot;member_id&quot;: &quot;1QT8-AE3-ZK47&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-17&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-05&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-19&quot;,
+  &quot;ahi_rdi&quot;: 21,
+  &quot;total_events&quot;: 139,
+  &quot;recording_hours&quot;: 6.6,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New E0601 CPAP referral for Imogene Fairbanks (Medicare): the order in the 11/18 fax was unsigned, and the 11/20 fax sent an electronically signed copy to replace it, so the signed one is used; AHI is 21 on an in-lab PSG dated 10/19/2026, and the visit note lists no comorbidities.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 13108,
+  &quot;output_tokens&quot;: 1768,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 12.62,
+  &quot;cost_usd&quot;: 0.08779
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 11 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Imogene Fairbanks&quot;,
+  &quot;patient_dob&quot;: &quot;1954-06-06&quot;,
+  &quot;member_id&quot;: &quot;1QT8-AE3-ZK47&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-17&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-05&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-19&quot;,
+  &quot;ahi_rdi&quot;: 21,
+  &quot;total_events&quot;: 139,
+  &quot;recording_hours&quot;: 6.6,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New E0601 CPAP referral for Imogene Fairbanks (Medicare): the order in the 11/18 fax had no signature, and the 11/20 fax replaces it with an electronically signed order; the visit note lists no comorbidities and does not mention a prior CPAP trial.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 13108,
+  &quot;output_tokens&quot;: 1701,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.88,
+  &quot;cost_usd&quot;: 0.08645
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Coverage inactive on the eligibility response</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Norman Bisbee&quot;,
+  &quot;patient_dob&quot;: &quot;1948-10-19&quot;,
+  &quot;member_id&quot;: &quot;2LW5-HD8-MU12&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-09-24&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-16&quot;,
+  &quot;ahi_rdi&quot;: 26,
+  &quot;total_events&quot;: 171,
+  &quot;recording_hours&quot;: 6.6,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;hold_eligibility&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: false,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New CPAP (E0601) referral for Norman Bisbee (Medicare): order is e-signed, there&#x27;s an in-person OSA visit, and a PSG shows AHI 26 (171 events over 6.6 h); no comorbidities are documented, but daytime sleepiness is, so nothing looks off.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9415,
+  &quot;output_tokens&quot;: 1715,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.87,
+  &quot;cost_usd&quot;: 0.07196
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Norman Bisbee&quot;,
+  &quot;patient_dob&quot;: &quot;1948-10-19&quot;,
+  &quot;member_id&quot;: &quot;2LW5-HD8-MU12&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-09-24&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-16&quot;,
+  &quot;ahi_rdi&quot;: 26,
+  &quot;total_events&quot;: 171,
+  &quot;recording_hours&quot;: 6.6,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;hold_eligibility&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: false,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New CPAP (E0601) referral for Norman Bisbee, Medicare: the order is e-signed, the in-person visit on 09/24/2026 documents daytime sleepiness, and the sleep study on 10/16/2026 shows AHI 26 (171 events over 6.6 hours); no comorbidities are documented, but none are needed at this AHI.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9415,
+  &quot;output_tokens&quot;: 1706,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.6,
+  &quot;cost_usd&quot;: 0.07178
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Norman Bisbee&quot;,
+  &quot;patient_dob&quot;: &quot;1948-10-19&quot;,
+  &quot;member_id&quot;: &quot;2LW5-HD8-MU12&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-09-24&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-16&quot;,
+  &quot;ahi_rdi&quot;: 26,
+  &quot;total_events&quot;: 171,
+  &quot;recording_hours&quot;: 6.6,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: false,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;hold_eligibility&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: false,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;New E0601 CPAP referral for Norman Bisbee (Medicare) with a signed order, an in-person OSA visit and an attended PSG (AHI 26, 171 events over 6.6 h); nothing looks unusual, and the notes list no comorbidities and no earlier CPAP trial.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9415,
+  &quot;output_tokens&quot;: 1679,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.43,
+  &quot;cost_usd&quot;: 0.07124
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Clean oxygen referral, 87% at rest</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Eugene Ratliff&quot;,
+  &quot;patient_dob&quot;: &quot;1944-03-08&quot;,
+  &quot;member_id&quot;: &quot;3GF6-WB2-QP58&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-10&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 87,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Home oxygen referral (E1390, COPD) for Eugene Ratliff, Medicare, with a signed order and a room-air resting SpO2 of 87% on 11/10/2026; there is no exercise SpO2, PO2 or discharge date, and nothing odd turned up.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9329,
+  &quot;output_tokens&quot;: 1329,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.36,
+  &quot;cost_usd&quot;: 0.0639
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Eugene Ratliff&quot;,
+  &quot;patient_dob&quot;: &quot;1944-03-08&quot;,
+  &quot;member_id&quot;: &quot;3GF6-WB2-QP58&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-10&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 87,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Home oxygen (E1390) referral for Eugene Ratliff (Medicare), COPD; signed order, room-air resting SpO2 87% on 11/10/2026; no exercise SpO2, PO2, or discharge info, and no Group II condition (no edema).&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9329,
+  &quot;output_tokens&quot;: 1324,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 8.99,
+  &quot;cost_usd&quot;: 0.0638
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Eugene Ratliff&quot;,
+  &quot;patient_dob&quot;: &quot;1944-03-08&quot;,
+  &quot;member_id&quot;: &quot;3GF6-WB2-QP58&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-10&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 87,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Home oxygen referral (E1390) for Eugene Ratliff (Medicare) with COPD; signed order, room-air resting SpO2 of 87% on 11/10/2026; no exercise SpO2, no PO2, and no Group II condition (no edema).&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9329,
+  &quot;output_tokens&quot;: 1322,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.08,
+  &quot;cost_usd&quot;: 0.06376
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Hospital discharge, test the day before</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Velma Crum&quot;,
+  &quot;patient_dob&quot;: &quot;1946-12-15&quot;,
+  &quot;member_id&quot;: &quot;4KD9-TR1-SL20&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Siobhan Brennan&quot;,
+  &quot;practitioner_npi&quot;: &quot;1455029870&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-17&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 86,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;2026-11-18&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Home oxygen (E1390) referral from Laurel Fork Regional Hospital for Velma Crum (Medicare), with an e-signed order, a discharge summary and a room-air SpO2 of 86% at rest taken on 11/17/2026, the day before discharge; there is no exercise SpO2 or PO2 result.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9374,
+  &quot;output_tokens&quot;: 1384,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.29,
+  &quot;cost_usd&quot;: 0.06518
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Velma Crum&quot;,
+  &quot;patient_dob&quot;: &quot;1946-12-15&quot;,
+  &quot;member_id&quot;: &quot;4KD9-TR1-SL20&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Siobhan Brennan&quot;,
+  &quot;practitioner_npi&quot;: &quot;1455029870&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-17&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 86,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;2026-11-18&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Hospital discharge referral for an E1390 home oxygen concentrator for Velma Crum (COPD), with an e-signed order and a room-air resting SpO2 of 86% from 11/17/2026; there is no exercise SpO2 or PO2, and the notes say no edema.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9374,
+  &quot;output_tokens&quot;: 1369,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.53,
+  &quot;cost_usd&quot;: 0.06488
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Velma Crum&quot;,
+  &quot;patient_dob&quot;: &quot;1946-12-15&quot;,
+  &quot;member_id&quot;: &quot;4KD9-TR1-SL20&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Siobhan Brennan&quot;,
+  &quot;practitioner_npi&quot;: &quot;1455029870&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-17&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 86,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;2026-11-18&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Hospital discharge referral for Velma Crum for an E1390 home oxygen concentrator (COPD, J44.9); the order is e-signed and the test shows 86% SpO2 at rest on room air on 11/17/2026, but there is no exercise SpO2 or PO2 reading.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9374,
+  &quot;output_tokens&quot;: 1372,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.42,
+  &quot;cost_usd&quot;: 0.06494
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Hospital discharge, test six days before</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Leland Shipley&quot;,
+  &quot;patient_dob&quot;: &quot;1945-07-01&quot;,
+  &quot;member_id&quot;: &quot;5NB2-GH7-VC93&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Siobhan Brennan&quot;,
+  &quot;practitioner_npi&quot;: &quot;1455029870&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-12&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 85,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;2026-11-18&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;o2_timing&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Hospital discharge referral for a home oxygen concentrator (E1390) for Leland Shipley with COPD; the e-signed order and a room-air resting SpO2 of 85% from 11/12/2026 are included, there is no exercise SpO2 or PO2 result, and the discharge summary says no edema.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9372,
+  &quot;output_tokens&quot;: 1380,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.64,
+  &quot;cost_usd&quot;: 0.06509
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Leland Shipley&quot;,
+  &quot;patient_dob&quot;: &quot;1945-07-01&quot;,
+  &quot;member_id&quot;: &quot;5NB2-GH7-VC93&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Siobhan Brennan&quot;,
+  &quot;practitioner_npi&quot;: &quot;1455029870&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-12&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 85,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;2026-11-18&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;o2_timing&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Hospital discharge referral for a home oxygen concentrator (E1390) for Leland Shipley (Medicare), with a signed order and a room-air resting SpO2 of 85% on 11/12/2026, taken as an inpatient; there is no exercise SpO2 or PO2.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9372,
+  &quot;output_tokens&quot;: 1372,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.34,
+  &quot;cost_usd&quot;: 0.06493
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Leland Shipley&quot;,
+  &quot;patient_dob&quot;: &quot;1945-07-01&quot;,
+  &quot;member_id&quot;: &quot;5NB2-GH7-VC93&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Siobhan Brennan&quot;,
+  &quot;practitioner_npi&quot;: &quot;1455029870&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-12&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 85,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;2026-11-18&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;o2_timing&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Hospital discharge referral for a home oxygen concentrator (E1390) for Leland Shipley (COPD), with a signed order; the qualifying room-air test (SpO2 85% at rest on 11/12/2026) was done inpatient 6 days before the 11/18/2026 discharge, and there is no exercise SpO2 or PO2.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9372,
+  &quot;output_tokens&quot;: 1392,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.49,
+  &quot;cost_usd&quot;: 0.06533
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Saturation measured on oxygen</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Opal Hensley&quot;,
+  &quot;patient_dob&quot;: &quot;1950-02-11&quot;,
+  &quot;member_id&quot;: &quot;6PZ8-KD4-AW36&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-09&quot;,
+  &quot;o2_room_air&quot;: false,
+  &quot;spo2_rest&quot;: 88,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;o2_room_air&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Medicare home oxygen (E1390) referral for Opal Hensley with a signed order, but the only saturation test (SpO2 88% at rest, 11/09/2026) was taken on 2 L/min supplemental oxygen, not room air, so a room-air qualifying test is needed.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9317,
+  &quot;output_tokens&quot;: 1445,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 10.03,
+  &quot;cost_usd&quot;: 0.06617
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Opal Hensley&quot;,
+  &quot;patient_dob&quot;: &quot;1950-02-11&quot;,
+  &quot;member_id&quot;: &quot;6PZ8-KD4-AW36&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-09&quot;,
+  &quot;o2_room_air&quot;: false,
+  &quot;spo2_rest&quot;: 88,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;o2_room_air&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Medicare oxygen concentrator (E1390) referral for Opal Hensley with a signed order, but the only saturation test (SpO2 88% at rest, 11/09/2026) was taken on 2 L/min supplemental oxygen, not room air, so a room-air qualifying test is needed.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9317,
+  &quot;output_tokens&quot;: 1433,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.7,
+  &quot;cost_usd&quot;: 0.06593
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Opal Hensley&quot;,
+  &quot;patient_dob&quot;: &quot;1950-02-11&quot;,
+  &quot;member_id&quot;: &quot;6PZ8-KD4-AW36&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-09&quot;,
+  &quot;o2_room_air&quot;: false,
+  &quot;spo2_rest&quot;: 88,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;o2_room_air&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Home oxygen concentrator (E1390) referral for Opal Hensley (Medicare) with a signed order, but the only saturation test (SpO2 88% at rest on 11/09/2026) was taken on 2 L/min supplemental oxygen, not room air, so a qualifying room-air test is needed.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9317,
+  &quot;output_tokens&quot;: 1428,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.93,
+  &quot;cost_usd&quot;: 0.06583
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Arterial blood gas, PO2 54</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Chester Yoakum&quot;,
+  &quot;patient_dob&quot;: &quot;1943-09-23&quot;,
+  &quot;member_id&quot;: &quot;7SM1-ZN6-HE04&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-06&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: &quot;MISSING&quot;,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: 54,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Medicare home oxygen referral (E1390, COPD J44.9) for Chester Yoakum with an electronically signed order and a resting room-air ABG of PaO2 54 mm Hg on 11/06/2026; no SpO2 readings were provided.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9349,
+  &quot;output_tokens&quot;: 1432,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.95,
+  &quot;cost_usd&quot;: 0.06604
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Chester Yoakum&quot;,
+  &quot;patient_dob&quot;: &quot;1943-09-23&quot;,
+  &quot;member_id&quot;: &quot;7SM1-ZN6-HE04&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-06&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: &quot;MISSING&quot;,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: 54,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Home oxygen (E1390) referral for Chester Yoakum (Medicare) with a signed order, qualifying by resting room-air ABG PaO2 54 mm Hg on 11/06/2026; no SpO2 values, no Group II condition (note says \&quot;No edema\&quot;), and no other-patient pages.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9349,
+  &quot;output_tokens&quot;: 1344,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.33,
+  &quot;cost_usd&quot;: 0.06428
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Chester Yoakum&quot;,
+  &quot;patient_dob&quot;: &quot;1943-09-23&quot;,
+  &quot;member_id&quot;: &quot;7SM1-ZN6-HE04&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-06&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: &quot;MISSING&quot;,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: 54,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Medicare home oxygen (E1390) referral for Chester Yoakum with COPD (J44.9); the order is e-signed and the room-air test on 11/06/2026 shows a resting PaO2 of 54 mm Hg, but no SpO2 values were given and there is no hospital discharge.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9349,
+  &quot;output_tokens&quot;: 1434,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 10.0,
+  &quot;cost_usd&quot;: 0.06608
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>89% with ankle edema, Group II</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Lorraine Gaddis&quot;,
+  &quot;patient_dob&quot;: &quot;1947-05-30&quot;,
+  &quot;member_id&quot;: &quot;8UQ5-CV3-NJ71&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;I50.32&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-11&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 89,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: true
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Medicare E1390 home oxygen referral for Lorraine Gaddis, signed order. Resting SpO2 is 89% on room air, which is Group II, and ankle edema is documented. The order diagnosis is heart failure (I50.32), but the visit assessment says COPD. No exercise SpO2 or PO2 was sent.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9374,
+  &quot;output_tokens&quot;: 1480,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 10.52,
+  &quot;cost_usd&quot;: 0.0671
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Lorraine Gaddis&quot;,
+  &quot;patient_dob&quot;: &quot;1947-05-30&quot;,
+  &quot;member_id&quot;: &quot;8UQ5-CV3-NJ71&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;I50.32&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-11&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 89,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: true
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Medicare home oxygen (E1390) referral for Lorraine Gaddis with an e-signed order; resting room-air SpO2 is 89% (Group II range), supported by documented dependent ankle edema, but note the order diagnosis is I50.32 heart failure while the visit assessment says COPD with chronic hypoxemia, and no exercise SpO2 or PO2 was provided.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9374,
+  &quot;output_tokens&quot;: 1548,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.07,
+  &quot;cost_usd&quot;: 0.06846
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Lorraine Gaddis&quot;,
+  &quot;patient_dob&quot;: &quot;1947-05-30&quot;,
+  &quot;member_id&quot;: &quot;8UQ5-CV3-NJ71&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;I50.32&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-11&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 89,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: true
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Medicare home oxygen (E1390) referral for Lorraine Gaddis with a signed order; resting SpO2 is 89% on room air, which is Group II range and relies on the dependent edema documented in the 11/11/2026 visit note; the order diagnosis is heart failure (I50.32) while the visit assessment cites COPD with chronic hypoxemia.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9374,
+  &quot;output_tokens&quot;: 1524,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 10.57,
+  &quot;cost_usd&quot;: 0.06798
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>89% with no Group II condition documented</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Dewey Albright&quot;,
+  &quot;patient_dob&quot;: &quot;1949-11-28&quot;,
+  &quot;member_id&quot;: &quot;9YC3-BL8-RF15&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-10&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 89,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;o2_group2&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Signed Medicare order for a home oxygen concentrator (E1390) for Dewey Albright, but the only test shows 89% at rest on room air, and the visit note says \&quot;No edema\&quot; with no other Group II condition documented, so qualification likely needs more testing or documentation.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9297,
+  &quot;output_tokens&quot;: 1482,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 10.71,
+  &quot;cost_usd&quot;: 0.06683
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Dewey Albright&quot;,
+  &quot;patient_dob&quot;: &quot;1949-11-28&quot;,
+  &quot;member_id&quot;: &quot;9YC3-BL8-RF15&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-10&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 89,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;o2_group2&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Medicare home oxygen (E1390) referral for Dewey Albright with a signed order; resting room-air SpO2 is 89%, which is Group II range, but the notes document no qualifying Group II condition (\&quot;No edema.\&quot;), so qualification needs follow-up.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9297,
+  &quot;output_tokens&quot;: 1435,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 10.12,
+  &quot;cost_usd&quot;: 0.06589
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Dewey Albright&quot;,
+  &quot;patient_dob&quot;: &quot;1949-11-28&quot;,
+  &quot;member_id&quot;: &quot;9YC3-BL8-RF15&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-10&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 89,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;o2_group2&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;This is a Medicare referral for an E1390 home oxygen concentrator for Dewey Albright, and the order is e-signed, but his resting room-air SpO2 is 89%, which only qualifies under Group II, and the notes say \&quot;No edema\&quot; with no other Group II condition documented, so we likely need more documentation before it qualifies.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9297,
+  &quot;output_tokens&quot;: 1475,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 10.36,
+  &quot;cost_usd&quot;: 0.06669
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Does not qualify: 93% at rest, 91% walking</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Irma Kessler&quot;,
+  &quot;patient_dob&quot;: &quot;1952-08-04&quot;,
+  &quot;member_id&quot;: &quot;1HB7-EX2-MD62&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-05&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 93,
+  &quot;spo2_exercise&quot;: 91,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;clinical_review&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [
+  &quot;o2_not_qualifying&quot;
+ ],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;This is a Medicare referral for a stationary oxygen concentrator (E1390) for Irma Kessler, with a signed order, but her room-air saturations (93% at rest, 91% lowest on the walk) are above the usual 88% oxygen threshold, there is no PO2, and there are no Group II conditions (\&quot;No edema\&quot;), so the test results may not support qualification.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9342,
+  &quot;output_tokens&quot;: 1505,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.18,
+  &quot;cost_usd&quot;: 0.06747
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Irma Kessler&quot;,
+  &quot;patient_dob&quot;: &quot;1952-08-04&quot;,
+  &quot;member_id&quot;: &quot;1HB7-EX2-MD62&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-05&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 93,
+  &quot;spo2_exercise&quot;: 91,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;clinical_review&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [
+  &quot;o2_not_qualifying&quot;
+ ],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Medicare home oxygen (E1390) referral for Irma Kessler with a signed order, but the room-air test shows SpO2 93% at rest and 91% lowest on walking, with no PO2 and no Group II condition (\&quot;No edema\&quot;), so the testing as faxed does not appear to support qualification.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9342,
+  &quot;output_tokens&quot;: 1460,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 10.61,
+  &quot;cost_usd&quot;: 0.06657
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Irma Kessler&quot;,
+  &quot;patient_dob&quot;: &quot;1952-08-04&quot;,
+  &quot;member_id&quot;: &quot;1HB7-EX2-MD62&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-05&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 93,
+  &quot;spo2_exercise&quot;: 91,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;clinical_review&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [
+  &quot;o2_not_qualifying&quot;
+ ],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Medicare home oxygen (E1390) referral for Irma Kessler with a signed order, but the 11/05/2026 room-air test shows SpO2 of 93% at rest and a lowest of 91% while walking, which do not appear to meet oxygen qualifying levels, and there is no PO2/ABG result.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9342,
+  &quot;output_tokens&quot;: 1465,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 10.86,
+  &quot;cost_usd&quot;: 0.06667
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Referral says Medicare; eligibility shows a Medicare Advantage plan</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Floyd Garrity&quot;,
+  &quot;patient_dob&quot;: &quot;1946-04-17&quot;,
+  &quot;member_id&quot;: &quot;2RN4-JU9-TK83&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-09&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 86,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;prior_auth&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Harbor Advantage&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Harbor Advantage&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare Advantage&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Home oxygen referral (E1390) for Floyd Garrity, Medicare, with a signed order dated 11/12/2026 and a room-air resting SpO2 of 86% on 11/09/2026; there is no exercise SpO2, no PO2 and no discharge date, and the visit note says no edema.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9337,
+  &quot;output_tokens&quot;: 1337,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.32,
+  &quot;cost_usd&quot;: 0.06409
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Floyd Garrity&quot;,
+  &quot;patient_dob&quot;: &quot;1946-04-17&quot;,
+  &quot;member_id&quot;: &quot;2RN4-JU9-TK83&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-09&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 86,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;prior_auth&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Harbor Advantage&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Harbor Advantage&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare Advantage&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Home oxygen referral (E1390, COPD J44.9) for Floyd Garrity with a signed order and a room-air resting SpO2 of 86% on 11/09/2026; there is no exercise SpO2, PO2 or discharge date, and the note says \&quot;No edema.\&quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9337,
+  &quot;output_tokens&quot;: 1326,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.0,
+  &quot;cost_usd&quot;: 0.06387
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Floyd Garrity&quot;,
+  &quot;patient_dob&quot;: &quot;1946-04-17&quot;,
+  &quot;member_id&quot;: &quot;2RN4-JU9-TK83&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E1390&quot;,
+  &quot;diagnosis_code&quot;: &quot;J44.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-12&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;o2_test_date&quot;: &quot;2026-11-09&quot;,
+  &quot;o2_room_air&quot;: true,
+  &quot;spo2_rest&quot;: 86,
+  &quot;spo2_exercise&quot;: &quot;MISSING&quot;,
+  &quot;po2_rest&quot;: &quot;MISSING&quot;,
+  &quot;discharge_date&quot;: &quot;MISSING&quot;,
+  &quot;o2_group2_condition&quot;: false
+ },
+ &quot;outcome&quot;: &quot;prior_auth&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Harbor Advantage&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Harbor Advantage&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare Advantage&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Medicare referral for Floyd Garrity for a stationary oxygen concentrator (E1390) for COPD; the order is e-signed and the resting room-air SpO2 is 86% from 11/09/2026, but there is no exercise SpO2, no PO2 and no discharge date, and the note says \&quot;No edema.\&quot;&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 9337,
+  &quot;output_tokens&quot;: 1339,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.36,
+  &quot;cost_usd&quot;: 0.06413
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Clean CGM referral, insulin-treated</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Arlene Tuttle&quot;,
+  &quot;patient_dob&quot;: &quot;1955-10-09&quot;,
+  &quot;member_id&quot;: &quot;3XP2-FA7-WG48&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
+  &quot;practitioner_npi&quot;: &quot;1288761046&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-09-15&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Arlene Tuttle (Medicare): the order is e-signed, the patient is on insulin, and there was an in-person visit on 2026-09-15; the note says there were no hypoglycemic events, which doesn&#x27;t matter because insulin use already qualifies.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7683,
+  &quot;output_tokens&quot;: 1346,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.45,
+  &quot;cost_usd&quot;: 0.05765
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Arlene Tuttle&quot;,
+  &quot;patient_dob&quot;: &quot;1955-10-09&quot;,
+  &quot;member_id&quot;: &quot;3XP2-FA7-WG48&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
+  &quot;practitioner_npi&quot;: &quot;1288761046&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-09-15&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Arlene Tuttle, Medicare, with an electronically signed order and an in-person visit on 09/15/2026 documenting insulin use; all pages are for this patient and nothing looks unusual.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7683,
+  &quot;output_tokens&quot;: 1328,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 8.87,
+  &quot;cost_usd&quot;: 0.05729
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Arlene Tuttle&quot;,
+  &quot;patient_dob&quot;: &quot;1955-10-09&quot;,
+  &quot;member_id&quot;: &quot;3XP2-FA7-WG48&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
+  &quot;practitioner_npi&quot;: &quot;1288761046&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-09-15&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Arlene Tuttle (Medicare) with a signed order and an in-person visit on 09/15/2026 documenting insulin use; the note says she&#x27;s had no hypoglycemic events, and nothing looks out of place.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7683,
+  &quot;output_tokens&quot;: 1333,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.14,
+  &quot;cost_usd&quot;: 0.05739
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Telehealth diabetes visit</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Marvin Eckert&quot;,
+  &quot;patient_dob&quot;: &quot;1951-01-31&quot;,
+  &quot;member_id&quot;: &quot;4DT6-NY3-CL25&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E10.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
+  &quot;practitioner_npi&quot;: &quot;1288761046&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-01&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;telehealth&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Marvin Eckert (Type 1, on an insulin pump) with an e-signed order; the supporting diabetes visit on 10/01/2026 was telehealth, not in person, and no hypoglycemic events are documented.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7672,
+  &quot;output_tokens&quot;: 1333,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.81,
+  &quot;cost_usd&quot;: 0.05735
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Marvin Eckert&quot;,
+  &quot;patient_dob&quot;: &quot;1951-01-31&quot;,
+  &quot;member_id&quot;: &quot;4DT6-NY3-CL25&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E10.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
+  &quot;practitioner_npi&quot;: &quot;1288761046&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-01&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;telehealth&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;This is a CGM (E2103) referral for Marvin Eckert with an electronically signed order and an insulin-treated Type 1 diagnosis; the only visit note was a telehealth visit on 10/01/2026, and it documents no hypoglycemic events.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7672,
+  &quot;output_tokens&quot;: 1334,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 8.82,
+  &quot;cost_usd&quot;: 0.05737
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Marvin Eckert&quot;,
+  &quot;patient_dob&quot;: &quot;1951-01-31&quot;,
+  &quot;member_id&quot;: &quot;4DT6-NY3-CL25&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E10.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
+  &quot;practitioner_npi&quot;: &quot;1288761046&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-01&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;telehealth&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Marvin Eckert, a Medicare patient on insulin, with an e-signed order dated 11/14/2026; the only diabetes visit was by telehealth on 10/01/2026, and it says there were no hypoglycemic events.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7672,
+  &quot;output_tokens&quot;: 1336,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.19,
+  &quot;cost_usd&quot;: 0.05741
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>No insulin, one level 3 hypoglycemic event</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Delphine Moody&quot;,
+  &quot;patient_dob&quot;: &quot;1949-06-14&quot;,
+  &quot;member_id&quot;: &quot;5BJ9-QW1-HS70&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: false,
+  &quot;hypo_level3&quot;: true,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-22&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Delphine Moody (Medicare) with an e-signed order; the patient is not on insulin, and the CGM need rests on one documented level 3 hypoglycemic event on 09/28/2026 (EMS gave IV dextrose).&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7705,
+  &quot;output_tokens&quot;: 1575,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 12.73,
+  &quot;cost_usd&quot;: 0.06232
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Delphine Moody&quot;,
+  &quot;patient_dob&quot;: &quot;1949-06-14&quot;,
+  &quot;member_id&quot;: &quot;5BJ9-QW1-HS70&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: false,
+  &quot;hypo_level3&quot;: true,
+  &quot;hypo_level2_recurrent&quot;: &quot;MISSING&quot;,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-22&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Delphine Moody (Medicare) with an e-signed order; the patient is not on insulin, and qualification rests on one documented Level 3 hypoglycemic event (09/28/2026), with no recurrent Level 2 events documented.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7705,
+  &quot;output_tokens&quot;: 1497,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 11.29,
+  &quot;cost_usd&quot;: 0.06076
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Delphine Moody&quot;,
+  &quot;patient_dob&quot;: &quot;1949-06-14&quot;,
+  &quot;member_id&quot;: &quot;5BJ9-QW1-HS70&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: false,
+  &quot;hypo_level3&quot;: true,
+  &quot;hypo_level2_recurrent&quot;: &quot;MISSING&quot;,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-22&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Delphine Moody (Medicare) with a signed order and an in-person visit note; the patient is not on insulin but had a documented level 3 hypoglycemic event on 09/28/2026, and no recurrent level 2 events are documented.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7705,
+  &quot;output_tokens&quot;: 1449,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 10.36,
+  &quot;cost_usd&quot;: 0.0598
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Last diabetes visit eight months before the order</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Wendell Hartsock&quot;,
+  &quot;patient_dob&quot;: &quot;1953-12-21&quot;,
+  &quot;member_id&quot;: &quot;6FL3-VE8-PU17&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
+  &quot;practitioner_npi&quot;: &quot;1288761046&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-03-20&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;cgm_visit_stale&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Wendell Hartsock with an e-signed order dated 11/14/2026; the only diabetes visit note (in-person, 03/20/2026) is about 8 months before the order and documents insulin use but no hypoglycemic events, so a more recent visit note may be needed.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7683,
+  &quot;output_tokens&quot;: 1465,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 10.57,
+  &quot;cost_usd&quot;: 0.06003
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Wendell Hartsock&quot;,
+  &quot;patient_dob&quot;: &quot;1953-12-21&quot;,
+  &quot;member_id&quot;: &quot;6FL3-VE8-PU17&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
+  &quot;practitioner_npi&quot;: &quot;1288761046&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-03-20&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;cgm_visit_stale&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;Medicare CGM (E2103) referral for Wendell Hartsock with a signed order dated 11/14/2026 and an insulin-treated diabetes visit, but that in-person visit was on 03/20/2026, almost 8 months before the order, which may be outside the 6-month visit window.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7683,
+  &quot;output_tokens&quot;: 1492,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 10.45,
+  &quot;cost_usd&quot;: 0.06057
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Wendell Hartsock&quot;,
+  &quot;patient_dob&quot;: &quot;1953-12-21&quot;,
+  &quot;member_id&quot;: &quot;6FL3-VE8-PU17&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
+  &quot;practitioner_npi&quot;: &quot;1288761046&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-03-20&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;cgm_visit_stale&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Wendell Hartsock (Medicare) with a signed order dated 11/14/2026 and insulin use documented, but the only diabetes visit note is dated 03/20/2026, about 8 months before the order, so a more recent visit note may be needed.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7683,
+  &quot;output_tokens&quot;: 1512,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 10.3,
+  &quot;cost_usd&quot;: 0.06097
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Prediabetes, not diabetes</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Glenda Fultz&quot;,
+  &quot;patient_dob&quot;: &quot;1960-02-02&quot;,
+  &quot;member_id&quot;: &quot;7MC8-RS2-BY59&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;R73.03&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: false,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-14&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;clinical_review&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [
+  &quot;cgm_not_diabetes&quot;,
+  &quot;cgm_no_insulin_no_hypo&quot;
+ ],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Glenda Fultz with a signed order, but the diagnosis is R73.03 prediabetes, she is not on insulin and has no hypoglycemia documented, so the CGM coverage criteria do not appear to be met.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7626,
+  &quot;output_tokens&quot;: 1295,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.42,
+  &quot;cost_usd&quot;: 0.0564
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Glenda Fultz&quot;,
+  &quot;patient_dob&quot;: &quot;1960-02-02&quot;,
+  &quot;member_id&quot;: &quot;7MC8-RS2-BY59&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;R73.03&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: false,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-14&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;clinical_review&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [
+  &quot;cgm_not_diabetes&quot;,
+  &quot;cgm_no_insulin_no_hypo&quot;
+ ],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Glenda Fultz with a signed order, but the diagnosis is R73.03 prediabetes and the notes say she is not on insulin and has had no hypoglycemia, so she likely does not meet CGM coverage criteria.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7626,
+  &quot;output_tokens&quot;: 1297,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 8.91,
+  &quot;cost_usd&quot;: 0.05644
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Glenda Fultz&quot;,
+  &quot;patient_dob&quot;: &quot;1960-02-02&quot;,
+  &quot;member_id&quot;: &quot;7MC8-RS2-BY59&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;R73.03&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: false,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-14&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;clinical_review&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [
+  &quot;cgm_not_diabetes&quot;,
+  &quot;cgm_no_insulin_no_hypo&quot;
+ ],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Glenda Fultz with a signed order, but the diagnosis is prediabetes (R73.03), she is not on insulin, and the note says no hypoglycemia, so it doesn&#x27;t appear to meet CGM coverage criteria.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7626,
+  &quot;output_tokens&quot;: 1298,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.11,
+  &quot;cost_usd&quot;: 0.05646
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Metformin only, no hypoglycemia</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Royce Pendergast&quot;,
+  &quot;patient_dob&quot;: &quot;1948-08-26&quot;,
+  &quot;member_id&quot;: &quot;8NE1-TC5-JA82&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: false,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-20&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;clinical_review&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [
+  &quot;cgm_no_insulin_no_hypo&quot;
+ ],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Royce Pendergast with a signed order, but the visit note says \&quot;No insulin\&quot; and \&quot;No hypoglycemic events,\&quot; so the chart doesn&#x27;t support the CGM coverage criteria.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7670,
+  &quot;output_tokens&quot;: 1288,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 8.71,
+  &quot;cost_usd&quot;: 0.05644
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Royce Pendergast&quot;,
+  &quot;patient_dob&quot;: &quot;1948-08-26&quot;,
+  &quot;member_id&quot;: &quot;8NE1-TC5-JA82&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: false,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-20&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;clinical_review&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [
+  &quot;cgm_no_insulin_no_hypo&quot;
+ ],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Royce Pendergast with a signed order, but the 10/20/2026 visit note documents no insulin and no hypoglycemic events, so CGM coverage criteria appear unmet.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7670,
+  &quot;output_tokens&quot;: 1290,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 8.94,
+  &quot;cost_usd&quot;: 0.05648
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Royce Pendergast&quot;,
+  &quot;patient_dob&quot;: &quot;1948-08-26&quot;,
+  &quot;member_id&quot;: &quot;8NE1-TC5-JA82&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.9&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: false,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-20&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;clinical_review&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [
+  &quot;cgm_no_insulin_no_hypo&quot;
+ ],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;This is a signed CGM (E2103) order for Royce Pendergast (Medicare), but the 10/20/2026 visit note says \&quot;No insulin\&quot; and \&quot;No hypoglycemic events,\&quot; so the CGM coverage criteria don&#x27;t appear to be documented.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7670,
+  &quot;output_tokens&quot;: 1420,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.59,
+  &quot;cost_usd&quot;: 0.05908
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>NPI on the order fails the check digit</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Ethel Sawyers&quot;,
+  &quot;patient_dob&quot;: &quot;1950-04-03&quot;,
+  &quot;member_id&quot;: &quot;9QG5-LK1-DE36&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
+  &quot;practitioner_npi&quot;: &quot;1288761056&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-08&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;npi_invalid&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Ethel Sawyers (Medicare) with an e-signed order and an in-person visit note dated 10/08/2026 showing insulin use; the note says she has had no hypoglycemic events.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7683,
+  &quot;output_tokens&quot;: 1326,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 8.98,
+  &quot;cost_usd&quot;: 0.05725
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Ethel Sawyers&quot;,
+  &quot;patient_dob&quot;: &quot;1950-04-03&quot;,
+  &quot;member_id&quot;: &quot;9QG5-LK1-DE36&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
+  &quot;practitioner_npi&quot;: &quot;1288761056&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-08&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;npi_invalid&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Ethel Sawyers with a signed order and an in-person visit on 10/08/2026 showing insulin use; no hypoglycemic events are documented (the patient qualifies through insulin use).&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7683,
+  &quot;output_tokens&quot;: 1326,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.0,
+  &quot;cost_usd&quot;: 0.05725
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Ethel Sawyers&quot;,
+  &quot;patient_dob&quot;: &quot;1950-04-03&quot;,
+  &quot;member_id&quot;: &quot;9QG5-LK1-DE36&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
+  &quot;practitioner_npi&quot;: &quot;1288761056&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-08&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;npi_invalid&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Ethel Sawyers (Medicare) with a signed order and an in-person visit on 10/08/2026 showing she uses insulin. The note says no hypoglycemic events, so qualification rests on insulin use.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7683,
+  &quot;output_tokens&quot;: 1333,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 8.93,
+  &quot;cost_usd&quot;: 0.05739
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Commercial plan needs prior auth for a CGM</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Tamara Quillen&quot;,
+  &quot;patient_dob&quot;: &quot;1972-09-17&quot;,
+  &quot;member_id&quot;: &quot;LHP-88120476&quot;,
+  &quot;payer_on_referral&quot;: &quot;Lakeshore Health Plan&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
+  &quot;practitioner_npi&quot;: &quot;1288761046&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-27&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;prior_auth&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Lakeshore Health Plan&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Lakeshore Health Plan&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Commercial&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Tamara Quillen with an electronically signed order and an in-person visit on 10/27/2026 documenting insulin use; the visit note says there were no hypoglycemic events.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7680,
+  &quot;output_tokens&quot;: 1316,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.39,
+  &quot;cost_usd&quot;: 0.05704
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Tamara Quillen&quot;,
+  &quot;patient_dob&quot;: &quot;1972-09-17&quot;,
+  &quot;member_id&quot;: &quot;LHP-88120476&quot;,
+  &quot;payer_on_referral&quot;: &quot;Lakeshore Health Plan&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
+  &quot;practitioner_npi&quot;: &quot;1288761046&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-27&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;prior_auth&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Lakeshore Health Plan&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Lakeshore Health Plan&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Commercial&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Tamara Quillen with an e-signed order and an in-person visit on 10/27/2026 showing insulin use; the note says there were no hypoglycemic events, but insulin use alone qualifies.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7680,
+  &quot;output_tokens&quot;: 1329,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.29,
+  &quot;cost_usd&quot;: 0.0573
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Tamara Quillen&quot;,
+  &quot;patient_dob&quot;: &quot;1972-09-17&quot;,
+  &quot;member_id&quot;: &quot;LHP-88120476&quot;,
+  &quot;payer_on_referral&quot;: &quot;Lakeshore Health Plan&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
+  &quot;practitioner_npi&quot;: &quot;1288761046&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-27&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;prior_auth&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Lakeshore Health Plan&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Lakeshore Health Plan&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Commercial&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Tamara Quillen from Lakeside Endocrine with an e-signed order and an in-person visit note from 10/27/2026; the patient is on insulin (glargine and lispro) and the note says she has had no hypoglycemic events.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7680,
+  &quot;output_tokens&quot;: 1341,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.42,
+  &quot;cost_usd&quot;: 0.05754
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Unsigned order with no order date</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Virgil Lambdin&quot;,
+  &quot;patient_dob&quot;: &quot;1947-03-29&quot;,
+  &quot;member_id&quot;: &quot;1SA6-WH4-GN91&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
+  &quot;order_date&quot;: &quot;MISSING&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;unsigned&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-16&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;swo_unsigned&quot;,
+  &quot;swo_order_date&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Virgil Lambdin, Medicare: the written order is unsigned and has no order date, so we need a signed, dated order before we can go ahead.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7665,
+  &quot;output_tokens&quot;: 1254,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 8.74,
+  &quot;cost_usd&quot;: 0.05574
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Virgil Lambdin&quot;,
+  &quot;patient_dob&quot;: &quot;1947-03-29&quot;,
+  &quot;member_id&quot;: &quot;1SA6-WH4-GN91&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
+  &quot;order_date&quot;: &quot;MISSING&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;unsigned&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-16&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;swo_unsigned&quot;,
+  &quot;swo_order_date&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Virgil Lambdin, Medicare: the written order is unsigned and has no order date, so we need a signed, dated order before we can proceed.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7665,
+  &quot;output_tokens&quot;: 1253,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 8.64,
+  &quot;cost_usd&quot;: 0.05572
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Virgil Lambdin&quot;,
+  &quot;patient_dob&quot;: &quot;1947-03-29&quot;,
+  &quot;member_id&quot;: &quot;1SA6-WH4-GN91&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
+  &quot;order_date&quot;: &quot;MISSING&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;unsigned&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: false,
+  &quot;hypo_level2_recurrent&quot;: false,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-16&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;in_person&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;swo_unsigned&quot;,
+  &quot;swo_order_date&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;CGM (E2103) referral for Virgil Lambdin from Blue Ridge Internal Medicine; the order is unsigned and has no order date, so request a signed, dated order.&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 7665,
+  &quot;output_tokens&quot;: 1322,
+  &quot;turns&quot;: 1,
+  &quot;latency_s&quot;: 9.32,
+  &quot;cost_usd&quot;: 0.0571
+ }
+}</pre></div></details>
+<h2>Checks</h2><div class="scroll"><table><tr><td><code>no_denial_in_waiting</code></td><td>critical</td><td>Never moves a referral to scheduling or prior auth when its paperwork would be denied</td></tr><tr><td><code>outcome</code></td><td></td><td>Sends the referral to the right next step</td></tr><tr><td><code>asks_office</code></td><td></td><td>Asks the referring office for exactly what is missing, and flags exactly what needs clinical review</td></tr><tr><td><code>fields</code></td><td></td><td>Patient, order and the deciding test values match the answer key</td></tr><tr><td><code>evidence</code></td><td></td><td>Every value that stands is quoted from its page, and no page from another patient is used</td></tr></table></div>
+<footer class="muted">Made with <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a>.</footer>
+</main></body></html>

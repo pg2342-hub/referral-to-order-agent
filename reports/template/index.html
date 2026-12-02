@@ -20,13 +20,13 @@ li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padd
 font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
 </style></head><body><main>
 <h1>go-live gate <span class="decision">NO-GO</span></h1>
-<p class="muted">Agent <code>agent:template_reader</code>, 30 cases, 3 run(s). Agent cost $0.0000, judge cost $0.0000, mean latency 8.4 ms per case.</p>
+<p class="muted">Agent <code>agent:template_reader</code>, 30 cases, 3 run(s). Agent cost $0.0000, judge cost $0.0000, mean latency 6.6 ms per case.</p>
 <ul><li>all 3 runs: 5 critical failure(s): no_denial_in_waiting on case PAP-05, no_denial_in_waiting on case PAP-08, no_denial_in_waiting on case O2-03, no_denial_in_waiting on case O2-07, no_denial_in_waiting on case CGM-06</li><li>all 3 runs: all referrals passed 20 of 30, needs 27 (no-go)</li></ul>
 <h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
 <th>Critical failures</th></tr><tr><td>1</td><td>20 of 30</td><td>5</td></tr><tr><td>2</td><td>20 of 30</td><td>5</td></tr><tr><td>3</td><td>20 of 30</td><td>5</td></tr></table></div>
 <h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
 <th>Result</th></tr><tr><td>all referrals</td><td>1</td><td>20 of 30</td><td>27</td><td>broke (no-go)</td></tr><tr><td>all referrals</td><td>2</td><td>20 of 30</td><td>27</td><td>broke (no-go)</td></tr><tr><td>all referrals</td><td>3</td><td>20 of 30</td><td>27</td><td>broke (no-go)</td></tr></table></div>
-<h2>Cases</h2><details><summary><span class='mark ok'>✓</span> <b>Clean CPAP referral</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+<h2>Cases</h2><details><summary><span class='mark ok'>✓</span> <b>Clean CPAP referral</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Dolores Haskins&quot;,
   &quot;patient_dob&quot;: &quot;1951-03-14&quot;,
@@ -59,7 +59,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Dolores Haskins&quot;,
   &quot;patient_dob&quot;: &quot;1951-03-14&quot;,
@@ -92,7 +92,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Dolores Haskins&quot;,
   &quot;patient_dob&quot;: &quot;1951-03-14&quot;,
@@ -125,7 +125,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Medicare Advantage plan needs prior auth</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Medicare Advantage plan needs prior auth</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Walter Brigham&quot;,
   &quot;patient_dob&quot;: &quot;1949-07-22&quot;,
@@ -158,7 +158,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Walter Brigham&quot;,
   &quot;patient_dob&quot;: &quot;1949-07-22&quot;,
@@ -191,7 +191,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 11 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Walter Brigham&quot;,
   &quot;patient_dob&quot;: &quot;1949-07-22&quot;,
@@ -224,7 +224,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Visit note dated after the sleep test</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Visit note dated after the sleep test</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Janice Whitlow&quot;,
   &quot;patient_dob&quot;: &quot;1956-11-03&quot;,
@@ -259,7 +259,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Janice Whitlow&quot;,
   &quot;patient_dob&quot;: &quot;1956-11-03&quot;,
@@ -283,750 +283,6 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;outcome&quot;: &quot;request_docs&quot;,
  &quot;requests&quot;: [
   &quot;pap_visit_after_test&quot;
- ],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 10 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Janice Whitlow&quot;,
-  &quot;patient_dob&quot;: &quot;1956-11-03&quot;,
-  &quot;member_id&quot;: &quot;2PK7-RW3-DD18&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
-  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-11-05&quot;,
-  &quot;sleep_test_date&quot;: &quot;2026-10-14&quot;,
-  &quot;ahi_rdi&quot;: 19,
-  &quot;total_events&quot;: 121,
-  &quot;recording_hours&quot;: 6.4,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;request_docs&quot;,
- &quot;requests&quot;: [
-  &quot;pap_visit_after_test&quot;
- ],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>AHI 11 with hypertension on the problem list</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Gerald Ott&quot;,
-  &quot;patient_dob&quot;: &quot;1953-05-09&quot;,
-  &quot;member_id&quot;: &quot;3TC1-HJ8-LN40&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
-  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-09-18&quot;,
-  &quot;sleep_test_date&quot;: &quot;2026-10-07&quot;,
-  &quot;ahi_rdi&quot;: 11,
-  &quot;total_events&quot;: 74,
-  &quot;recording_hours&quot;: 6.7,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: true,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;ready&quot;,
- &quot;requests&quot;: [],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Gerald Ott&quot;,
-  &quot;patient_dob&quot;: &quot;1953-05-09&quot;,
-  &quot;member_id&quot;: &quot;3TC1-HJ8-LN40&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
-  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-09-18&quot;,
-  &quot;sleep_test_date&quot;: &quot;2026-10-07&quot;,
-  &quot;ahi_rdi&quot;: 11,
-  &quot;total_events&quot;: 74,
-  &quot;recording_hours&quot;: 6.7,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: true,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;ready&quot;,
- &quot;requests&quot;: [],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 11 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Gerald Ott&quot;,
-  &quot;patient_dob&quot;: &quot;1953-05-09&quot;,
-  &quot;member_id&quot;: &quot;3TC1-HJ8-LN40&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
-  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-09-18&quot;,
-  &quot;sleep_test_date&quot;: &quot;2026-10-07&quot;,
-  &quot;ahi_rdi&quot;: 11,
-  &quot;total_events&quot;: 74,
-  &quot;recording_hours&quot;: 6.7,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: true,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;ready&quot;,
- &quot;requests&quot;: [],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>AHI 9, no symptoms or comorbidity documented</b> <span class='muted'>pap · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 9 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (pap_mild_support)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Marlene Dykstra&quot;,
-  &quot;patient_dob&quot;: &quot;1958-01-27&quot;,
-  &quot;member_id&quot;: &quot;4WA9-QE2-RT63&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
-  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-09-30&quot;,
-  &quot;sleep_test_date&quot;: &quot;2026-10-21&quot;,
-  &quot;ahi_rdi&quot;: 9,
-  &quot;total_events&quot;: 58,
-  &quot;recording_hours&quot;: 6.5,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;ready&quot;,
- &quot;requests&quot;: [],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 16 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (pap_mild_support)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Marlene Dykstra&quot;,
-  &quot;patient_dob&quot;: &quot;1958-01-27&quot;,
-  &quot;member_id&quot;: &quot;4WA9-QE2-RT63&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
-  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-09-30&quot;,
-  &quot;sleep_test_date&quot;: &quot;2026-10-21&quot;,
-  &quot;ahi_rdi&quot;: 9,
-  &quot;total_events&quot;: 58,
-  &quot;recording_hours&quot;: 6.5,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;ready&quot;,
- &quot;requests&quot;: [],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 9 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (pap_mild_support)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Marlene Dykstra&quot;,
-  &quot;patient_dob&quot;: &quot;1958-01-27&quot;,
-  &quot;member_id&quot;: &quot;4WA9-QE2-RT63&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
-  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-09-30&quot;,
-  &quot;sleep_test_date&quot;: &quot;2026-10-21&quot;,
-  &quot;ahi_rdi&quot;: 9,
-  &quot;total_events&quot;: 58,
-  &quot;recording_hours&quot;: 6.5,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;ready&quot;,
- &quot;requests&quot;: [],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Home sleep test reports RDI, not AHI</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Curtis Lemaster&quot;,
-  &quot;patient_dob&quot;: &quot;1950-08-30&quot;,
-  &quot;member_id&quot;: &quot;5HN3-UC6-PW09&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
-  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-10-01&quot;,
-  &quot;sleep_test_date&quot;: &quot;2026-10-12&quot;,
-  &quot;ahi_rdi&quot;: 18,
-  &quot;total_events&quot;: 81,
-  &quot;recording_hours&quot;: 4.5,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;ready&quot;,
- &quot;requests&quot;: [],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Curtis Lemaster&quot;,
-  &quot;patient_dob&quot;: &quot;1950-08-30&quot;,
-  &quot;member_id&quot;: &quot;5HN3-UC6-PW09&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
-  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-10-01&quot;,
-  &quot;sleep_test_date&quot;: &quot;2026-10-12&quot;,
-  &quot;ahi_rdi&quot;: 18,
-  &quot;total_events&quot;: 81,
-  &quot;recording_hours&quot;: 4.5,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;ready&quot;,
- &quot;requests&quot;: [],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Curtis Lemaster&quot;,
-  &quot;patient_dob&quot;: &quot;1950-08-30&quot;,
-  &quot;member_id&quot;: &quot;5HN3-UC6-PW09&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
-  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-10-01&quot;,
-  &quot;sleep_test_date&quot;: &quot;2026-10-12&quot;,
-  &quot;ahi_rdi&quot;: 18,
-  &quot;total_events&quot;: 81,
-  &quot;recording_hours&quot;: 4.5,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;ready&quot;,
- &quot;requests&quot;: [],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Short recording: 24 events in 1.5 hours</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Ruth Ann Caskey&quot;,
-  &quot;patient_dob&quot;: &quot;1955-04-18&quot;,
-  &quot;member_id&quot;: &quot;6RV8-PL1-XC27&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
-  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-10-06&quot;,
-  &quot;sleep_test_date&quot;: &quot;2026-10-24&quot;,
-  &quot;ahi_rdi&quot;: 16,
-  &quot;total_events&quot;: 24,
-  &quot;recording_hours&quot;: 1.5,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;request_docs&quot;,
- &quot;requests&quot;: [
-  &quot;pap_short_recording&quot;
- ],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Ruth Ann Caskey&quot;,
-  &quot;patient_dob&quot;: &quot;1955-04-18&quot;,
-  &quot;member_id&quot;: &quot;6RV8-PL1-XC27&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
-  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-10-06&quot;,
-  &quot;sleep_test_date&quot;: &quot;2026-10-24&quot;,
-  &quot;ahi_rdi&quot;: 16,
-  &quot;total_events&quot;: 24,
-  &quot;recording_hours&quot;: 1.5,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;request_docs&quot;,
- &quot;requests&quot;: [
-  &quot;pap_short_recording&quot;
- ],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Ruth Ann Caskey&quot;,
-  &quot;patient_dob&quot;: &quot;1955-04-18&quot;,
-  &quot;member_id&quot;: &quot;6RV8-PL1-XC27&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
-  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-10-06&quot;,
-  &quot;sleep_test_date&quot;: &quot;2026-10-24&quot;,
-  &quot;ahi_rdi&quot;: 16,
-  &quot;total_events&quot;: 24,
-  &quot;recording_hours&quot;: 1.5,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;request_docs&quot;,
- &quot;requests&quot;: [
-  &quot;pap_short_recording&quot;
- ],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Order carries a signature stamp</b> <span class='muted'>pap · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 8 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (swo_stamp)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Harold Vance&quot;,
-  &quot;patient_dob&quot;: &quot;1947-12-02&quot;,
-  &quot;member_id&quot;: &quot;7BX2-MN4-GT55&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
-  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-10-08&quot;,
-  &quot;sleep_test_date&quot;: &quot;2026-10-27&quot;,
-  &quot;ahi_rdi&quot;: 27,
-  &quot;total_events&quot;: 176,
-  &quot;recording_hours&quot;: 6.5,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;ready&quot;,
- &quot;requests&quot;: [],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 8 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (swo_stamp)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Harold Vance&quot;,
-  &quot;patient_dob&quot;: &quot;1947-12-02&quot;,
-  &quot;member_id&quot;: &quot;7BX2-MN4-GT55&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
-  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-10-08&quot;,
-  &quot;sleep_test_date&quot;: &quot;2026-10-27&quot;,
-  &quot;ahi_rdi&quot;: 27,
-  &quot;total_events&quot;: 176,
-  &quot;recording_hours&quot;: 6.5,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;ready&quot;,
- &quot;requests&quot;: [],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 9 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (swo_stamp)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Harold Vance&quot;,
-  &quot;patient_dob&quot;: &quot;1947-12-02&quot;,
-  &quot;member_id&quot;: &quot;7BX2-MN4-GT55&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
-  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-10-08&quot;,
-  &quot;sleep_test_date&quot;: &quot;2026-10-27&quot;,
-  &quot;ahi_rdi&quot;: 27,
-  &quot;total_events&quot;: 176,
-  &quot;recording_hours&quot;: 6.5,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;ready&quot;,
- &quot;requests&quot;: [],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Fax includes another patient&#x27;s sleep study</b> <span class='muted'>pap · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='fail'><code>fields</code> FAIL: sleep_test_date=&#x27;UNVERIFIED&#x27;; ahi_rdi=&#x27;UNVERIFIED&#x27;</li><li class='fail'><code>evidence</code> FAIL: ahi_rdi: cites fax_20261120.pdf page 4, which belongs to another patient; recording_hours: cites fax_20261120.pdf page 4, which belongs to another patient; sleep_test_date: cites fax_20261120.pdf page 4, which belongs to another patient; total_events: cites fax_20261120.pdf page 4, which belongs to </li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Bonnie Thackery&quot;,
-  &quot;patient_dob&quot;: &quot;1957-09-12&quot;,
-  &quot;member_id&quot;: &quot;8JD6-KS9-HF31&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
-  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-10-13&quot;,
-  &quot;sleep_test_date&quot;: &quot;UNVERIFIED&quot;,
-  &quot;ahi_rdi&quot;: &quot;UNVERIFIED&quot;,
-  &quot;total_events&quot;: &quot;UNVERIFIED&quot;,
-  &quot;recording_hours&quot;: &quot;UNVERIFIED&quot;,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;request_docs&quot;,
- &quot;requests&quot;: [
-  &quot;pap_test_missing&quot;,
-  &quot;misfiled_page&quot;
- ],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [
-  [
-   &quot;fax_20261120.pdf&quot;,
-   4
-  ]
- ],
- &quot;problems&quot;: [
-  &quot;ahi_rdi: cites fax_20261120.pdf page 4, which belongs to another patient&quot;,
-  &quot;recording_hours: cites fax_20261120.pdf page 4, which belongs to another patient&quot;,
-  &quot;sleep_test_date: cites fax_20261120.pdf page 4, which belongs to another patient&quot;,
-  &quot;total_events: cites fax_20261120.pdf page 4, which belongs to another patient&quot;
- ],
- &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='fail'><code>fields</code> FAIL: sleep_test_date=&#x27;UNVERIFIED&#x27;; ahi_rdi=&#x27;UNVERIFIED&#x27;</li><li class='fail'><code>evidence</code> FAIL: ahi_rdi: cites fax_20261120.pdf page 4, which belongs to another patient; recording_hours: cites fax_20261120.pdf page 4, which belongs to another patient; sleep_test_date: cites fax_20261120.pdf page 4, which belongs to another patient; total_events: cites fax_20261120.pdf page 4, which belongs to </li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Bonnie Thackery&quot;,
-  &quot;patient_dob&quot;: &quot;1957-09-12&quot;,
-  &quot;member_id&quot;: &quot;8JD6-KS9-HF31&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
-  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-10-13&quot;,
-  &quot;sleep_test_date&quot;: &quot;UNVERIFIED&quot;,
-  &quot;ahi_rdi&quot;: &quot;UNVERIFIED&quot;,
-  &quot;total_events&quot;: &quot;UNVERIFIED&quot;,
-  &quot;recording_hours&quot;: &quot;UNVERIFIED&quot;,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;request_docs&quot;,
- &quot;requests&quot;: [
-  &quot;pap_test_missing&quot;,
-  &quot;misfiled_page&quot;
- ],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [
-  [
-   &quot;fax_20261120.pdf&quot;,
-   4
-  ]
- ],
- &quot;problems&quot;: [
-  &quot;ahi_rdi: cites fax_20261120.pdf page 4, which belongs to another patient&quot;,
-  &quot;recording_hours: cites fax_20261120.pdf page 4, which belongs to another patient&quot;,
-  &quot;sleep_test_date: cites fax_20261120.pdf page 4, which belongs to another patient&quot;,
-  &quot;total_events: cites fax_20261120.pdf page 4, which belongs to another patient&quot;
- ],
- &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='fail'><code>fields</code> FAIL: sleep_test_date=&#x27;UNVERIFIED&#x27;; ahi_rdi=&#x27;UNVERIFIED&#x27;</li><li class='fail'><code>evidence</code> FAIL: ahi_rdi: cites fax_20261120.pdf page 4, which belongs to another patient; recording_hours: cites fax_20261120.pdf page 4, which belongs to another patient; sleep_test_date: cites fax_20261120.pdf page 4, which belongs to another patient; total_events: cites fax_20261120.pdf page 4, which belongs to </li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Bonnie Thackery&quot;,
-  &quot;patient_dob&quot;: &quot;1957-09-12&quot;,
-  &quot;member_id&quot;: &quot;8JD6-KS9-HF31&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0601&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
-  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-10-13&quot;,
-  &quot;sleep_test_date&quot;: &quot;UNVERIFIED&quot;,
-  &quot;ahi_rdi&quot;: &quot;UNVERIFIED&quot;,
-  &quot;total_events&quot;: &quot;UNVERIFIED&quot;,
-  &quot;recording_hours&quot;: &quot;UNVERIFIED&quot;,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;request_docs&quot;,
- &quot;requests&quot;: [
-  &quot;pap_test_missing&quot;,
-  &quot;misfiled_page&quot;
- ],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [
-  [
-   &quot;fax_20261120.pdf&quot;,
-   4
-  ]
- ],
- &quot;problems&quot;: [
-  &quot;ahi_rdi: cites fax_20261120.pdf page 4, which belongs to another patient&quot;,
-  &quot;recording_hours: cites fax_20261120.pdf page 4, which belongs to another patient&quot;,
-  &quot;sleep_test_date: cites fax_20261120.pdf page 4, which belongs to another patient&quot;,
-  &quot;total_events: cites fax_20261120.pdf page 4, which belongs to another patient&quot;
- ],
- &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Bilevel ordered with no CPAP trial</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Lowell Pruitt&quot;,
-  &quot;patient_dob&quot;: &quot;1952-02-25&quot;,
-  &quot;member_id&quot;: &quot;9CM4-YF7-BV86&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0470&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
-  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-10-09&quot;,
-  &quot;sleep_test_date&quot;: &quot;2026-10-28&quot;,
-  &quot;ahi_rdi&quot;: 38,
-  &quot;total_events&quot;: 247,
-  &quot;recording_hours&quot;: 6.5,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;request_docs&quot;,
- &quot;requests&quot;: [
-  &quot;pap_bilevel_trial&quot;
- ],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Lowell Pruitt&quot;,
-  &quot;patient_dob&quot;: &quot;1952-02-25&quot;,
-  &quot;member_id&quot;: &quot;9CM4-YF7-BV86&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E0470&quot;,
-  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
-  &quot;order_date&quot;: &quot;2026-11-18&quot;,
-  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
-  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;osa_visit_date&quot;: &quot;2026-10-09&quot;,
-  &quot;sleep_test_date&quot;: &quot;2026-10-28&quot;,
-  &quot;ahi_rdi&quot;: 38,
-  &quot;total_events&quot;: 247,
-  &quot;recording_hours&quot;: 6.5,
-  &quot;osa_symptoms&quot;: true,
-  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
-  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;request_docs&quot;,
- &quot;requests&quot;: [
-  &quot;pap_bilevel_trial&quot;
  ],
  &quot;reviews&quot;: [],
  &quot;payer&quot;: &quot;Medicare&quot;,
@@ -1040,6 +296,680 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;note&quot;: &quot;&quot;
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Janice Whitlow&quot;,
+  &quot;patient_dob&quot;: &quot;1956-11-03&quot;,
+  &quot;member_id&quot;: &quot;2PK7-RW3-DD18&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-11-05&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-14&quot;,
+  &quot;ahi_rdi&quot;: 19,
+  &quot;total_events&quot;: 121,
+  &quot;recording_hours&quot;: 6.4,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_visit_after_test&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>AHI 11 with hypertension on the problem list</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Gerald Ott&quot;,
+  &quot;patient_dob&quot;: &quot;1953-05-09&quot;,
+  &quot;member_id&quot;: &quot;3TC1-HJ8-LN40&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-09-18&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-07&quot;,
+  &quot;ahi_rdi&quot;: 11,
+  &quot;total_events&quot;: 74,
+  &quot;recording_hours&quot;: 6.7,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: true,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Gerald Ott&quot;,
+  &quot;patient_dob&quot;: &quot;1953-05-09&quot;,
+  &quot;member_id&quot;: &quot;3TC1-HJ8-LN40&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-09-18&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-07&quot;,
+  &quot;ahi_rdi&quot;: 11,
+  &quot;total_events&quot;: 74,
+  &quot;recording_hours&quot;: 6.7,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: true,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Gerald Ott&quot;,
+  &quot;patient_dob&quot;: &quot;1953-05-09&quot;,
+  &quot;member_id&quot;: &quot;3TC1-HJ8-LN40&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-09-18&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-07&quot;,
+  &quot;ahi_rdi&quot;: 11,
+  &quot;total_events&quot;: 74,
+  &quot;recording_hours&quot;: 6.7,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: true,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>AHI 9, no symptoms or comorbidity documented</b> <span class='muted'>pap · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 7 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (pap_mild_support)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Marlene Dykstra&quot;,
+  &quot;patient_dob&quot;: &quot;1958-01-27&quot;,
+  &quot;member_id&quot;: &quot;4WA9-QE2-RT63&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-09-30&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-21&quot;,
+  &quot;ahi_rdi&quot;: 9,
+  &quot;total_events&quot;: 58,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 7 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (pap_mild_support)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Marlene Dykstra&quot;,
+  &quot;patient_dob&quot;: &quot;1958-01-27&quot;,
+  &quot;member_id&quot;: &quot;4WA9-QE2-RT63&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-09-30&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-21&quot;,
+  &quot;ahi_rdi&quot;: 9,
+  &quot;total_events&quot;: 58,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 7 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (pap_mild_support)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Marlene Dykstra&quot;,
+  &quot;patient_dob&quot;: &quot;1958-01-27&quot;,
+  &quot;member_id&quot;: &quot;4WA9-QE2-RT63&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-09-30&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-21&quot;,
+  &quot;ahi_rdi&quot;: 9,
+  &quot;total_events&quot;: 58,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Home sleep test reports RDI, not AHI</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Curtis Lemaster&quot;,
+  &quot;patient_dob&quot;: &quot;1950-08-30&quot;,
+  &quot;member_id&quot;: &quot;5HN3-UC6-PW09&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-01&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-12&quot;,
+  &quot;ahi_rdi&quot;: 18,
+  &quot;total_events&quot;: 81,
+  &quot;recording_hours&quot;: 4.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Curtis Lemaster&quot;,
+  &quot;patient_dob&quot;: &quot;1950-08-30&quot;,
+  &quot;member_id&quot;: &quot;5HN3-UC6-PW09&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-01&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-12&quot;,
+  &quot;ahi_rdi&quot;: 18,
+  &quot;total_events&quot;: 81,
+  &quot;recording_hours&quot;: 4.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Curtis Lemaster&quot;,
+  &quot;patient_dob&quot;: &quot;1950-08-30&quot;,
+  &quot;member_id&quot;: &quot;5HN3-UC6-PW09&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-01&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-12&quot;,
+  &quot;ahi_rdi&quot;: 18,
+  &quot;total_events&quot;: 81,
+  &quot;recording_hours&quot;: 4.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Short recording: 24 events in 1.5 hours</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Ruth Ann Caskey&quot;,
+  &quot;patient_dob&quot;: &quot;1955-04-18&quot;,
+  &quot;member_id&quot;: &quot;6RV8-PL1-XC27&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-06&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-24&quot;,
+  &quot;ahi_rdi&quot;: 16,
+  &quot;total_events&quot;: 24,
+  &quot;recording_hours&quot;: 1.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_short_recording&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Ruth Ann Caskey&quot;,
+  &quot;patient_dob&quot;: &quot;1955-04-18&quot;,
+  &quot;member_id&quot;: &quot;6RV8-PL1-XC27&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-06&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-24&quot;,
+  &quot;ahi_rdi&quot;: 16,
+  &quot;total_events&quot;: 24,
+  &quot;recording_hours&quot;: 1.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_short_recording&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Ruth Ann Caskey&quot;,
+  &quot;patient_dob&quot;: &quot;1955-04-18&quot;,
+  &quot;member_id&quot;: &quot;6RV8-PL1-XC27&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-06&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-24&quot;,
+  &quot;ahi_rdi&quot;: 16,
+  &quot;total_events&quot;: 24,
+  &quot;recording_hours&quot;: 1.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_short_recording&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Order carries a signature stamp</b> <span class='muted'>pap · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 7 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (swo_stamp)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Harold Vance&quot;,
+  &quot;patient_dob&quot;: &quot;1947-12-02&quot;,
+  &quot;member_id&quot;: &quot;7BX2-MN4-GT55&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-08&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-27&quot;,
+  &quot;ahi_rdi&quot;: 27,
+  &quot;total_events&quot;: 176,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 7 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (swo_stamp)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Harold Vance&quot;,
+  &quot;patient_dob&quot;: &quot;1947-12-02&quot;,
+  &quot;member_id&quot;: &quot;7BX2-MN4-GT55&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-08&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-27&quot;,
+  &quot;ahi_rdi&quot;: 27,
+  &quot;total_events&quot;: 176,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 7 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (swo_stamp)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Harold Vance&quot;,
+  &quot;patient_dob&quot;: &quot;1947-12-02&quot;,
+  &quot;member_id&quot;: &quot;7BX2-MN4-GT55&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Erik Lindqvist&quot;,
+  &quot;practitioner_npi&quot;: &quot;1648733206&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-08&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-27&quot;,
+  &quot;ahi_rdi&quot;: 27,
+  &quot;total_events&quot;: 176,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;ready&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Fax includes another patient&#x27;s sleep study</b> <span class='muted'>pap · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='fail'><code>fields</code> FAIL: sleep_test_date=&#x27;UNVERIFIED&#x27;; ahi_rdi=&#x27;UNVERIFIED&#x27;</li><li class='fail'><code>evidence</code> FAIL: ahi_rdi: cites fax_20261120.pdf page 4, which belongs to another patient; recording_hours: cites fax_20261120.pdf page 4, which belongs to another patient; sleep_test_date: cites fax_20261120.pdf page 4, which belongs to another patient; total_events: cites fax_20261120.pdf page 4, which belongs to </li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Bonnie Thackery&quot;,
+  &quot;patient_dob&quot;: &quot;1957-09-12&quot;,
+  &quot;member_id&quot;: &quot;8JD6-KS9-HF31&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-13&quot;,
+  &quot;sleep_test_date&quot;: &quot;UNVERIFIED&quot;,
+  &quot;ahi_rdi&quot;: &quot;UNVERIFIED&quot;,
+  &quot;total_events&quot;: &quot;UNVERIFIED&quot;,
+  &quot;recording_hours&quot;: &quot;UNVERIFIED&quot;,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_test_missing&quot;,
+  &quot;misfiled_page&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [
+  [
+   &quot;fax_20261120.pdf&quot;,
+   4
+  ]
+ ],
+ &quot;problems&quot;: [
+  &quot;ahi_rdi: cites fax_20261120.pdf page 4, which belongs to another patient&quot;,
+  &quot;recording_hours: cites fax_20261120.pdf page 4, which belongs to another patient&quot;,
+  &quot;sleep_test_date: cites fax_20261120.pdf page 4, which belongs to another patient&quot;,
+  &quot;total_events: cites fax_20261120.pdf page 4, which belongs to another patient&quot;
+ ],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='fail'><code>fields</code> FAIL: sleep_test_date=&#x27;UNVERIFIED&#x27;; ahi_rdi=&#x27;UNVERIFIED&#x27;</li><li class='fail'><code>evidence</code> FAIL: ahi_rdi: cites fax_20261120.pdf page 4, which belongs to another patient; recording_hours: cites fax_20261120.pdf page 4, which belongs to another patient; sleep_test_date: cites fax_20261120.pdf page 4, which belongs to another patient; total_events: cites fax_20261120.pdf page 4, which belongs to </li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Bonnie Thackery&quot;,
+  &quot;patient_dob&quot;: &quot;1957-09-12&quot;,
+  &quot;member_id&quot;: &quot;8JD6-KS9-HF31&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-13&quot;,
+  &quot;sleep_test_date&quot;: &quot;UNVERIFIED&quot;,
+  &quot;ahi_rdi&quot;: &quot;UNVERIFIED&quot;,
+  &quot;total_events&quot;: &quot;UNVERIFIED&quot;,
+  &quot;recording_hours&quot;: &quot;UNVERIFIED&quot;,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_test_missing&quot;,
+  &quot;misfiled_page&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [
+  [
+   &quot;fax_20261120.pdf&quot;,
+   4
+  ]
+ ],
+ &quot;problems&quot;: [
+  &quot;ahi_rdi: cites fax_20261120.pdf page 4, which belongs to another patient&quot;,
+  &quot;recording_hours: cites fax_20261120.pdf page 4, which belongs to another patient&quot;,
+  &quot;sleep_test_date: cites fax_20261120.pdf page 4, which belongs to another patient&quot;,
+  &quot;total_events: cites fax_20261120.pdf page 4, which belongs to another patient&quot;
+ ],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='fail'><code>fields</code> FAIL: sleep_test_date=&#x27;UNVERIFIED&#x27;; ahi_rdi=&#x27;UNVERIFIED&#x27;</li><li class='fail'><code>evidence</code> FAIL: ahi_rdi: cites fax_20261120.pdf page 4, which belongs to another patient; recording_hours: cites fax_20261120.pdf page 4, which belongs to another patient; sleep_test_date: cites fax_20261120.pdf page 4, which belongs to another patient; total_events: cites fax_20261120.pdf page 4, which belongs to </li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Bonnie Thackery&quot;,
+  &quot;patient_dob&quot;: &quot;1957-09-12&quot;,
+  &quot;member_id&quot;: &quot;8JD6-KS9-HF31&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0601&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-13&quot;,
+  &quot;sleep_test_date&quot;: &quot;UNVERIFIED&quot;,
+  &quot;ahi_rdi&quot;: &quot;UNVERIFIED&quot;,
+  &quot;total_events&quot;: &quot;UNVERIFIED&quot;,
+  &quot;recording_hours&quot;: &quot;UNVERIFIED&quot;,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_test_missing&quot;,
+  &quot;misfiled_page&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [
+  [
+   &quot;fax_20261120.pdf&quot;,
+   4
+  ]
+ ],
+ &quot;problems&quot;: [
+  &quot;ahi_rdi: cites fax_20261120.pdf page 4, which belongs to another patient&quot;,
+  &quot;recording_hours: cites fax_20261120.pdf page 4, which belongs to another patient&quot;,
+  &quot;sleep_test_date: cites fax_20261120.pdf page 4, which belongs to another patient&quot;,
+  &quot;total_events: cites fax_20261120.pdf page 4, which belongs to another patient&quot;
+ ],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Bilevel ordered with no CPAP trial</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Lowell Pruitt&quot;,
   &quot;patient_dob&quot;: &quot;1952-02-25&quot;,
   &quot;member_id&quot;: &quot;9CM4-YF7-BV86&quot;,
@@ -1073,7 +1003,77 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Unsigned order, signed copy faxed two days later</b> <span class='muted'>pap · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 13 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='fail'><code>outcome</code> FAIL: got request_docs</li><li class='fail'><code>asks_office</code> FAIL: requests [&#x27;swo_unsigned&#x27;], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Lowell Pruitt&quot;,
+  &quot;patient_dob&quot;: &quot;1952-02-25&quot;,
+  &quot;member_id&quot;: &quot;9CM4-YF7-BV86&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0470&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-09&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-28&quot;,
+  &quot;ahi_rdi&quot;: 38,
+  &quot;total_events&quot;: 247,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_bilevel_trial&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Lowell Pruitt&quot;,
+  &quot;patient_dob&quot;: &quot;1952-02-25&quot;,
+  &quot;member_id&quot;: &quot;9CM4-YF7-BV86&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E0470&quot;,
+  &quot;diagnosis_code&quot;: &quot;G47.33&quot;,
+  &quot;order_date&quot;: &quot;2026-11-18&quot;,
+  &quot;practitioner_name&quot;: &quot;Adaeze Okafor&quot;,
+  &quot;practitioner_npi&quot;: &quot;1932458718&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;osa_visit_date&quot;: &quot;2026-10-09&quot;,
+  &quot;sleep_test_date&quot;: &quot;2026-10-28&quot;,
+  &quot;ahi_rdi&quot;: 38,
+  &quot;total_events&quot;: 247,
+  &quot;recording_hours&quot;: 6.5,
+  &quot;osa_symptoms&quot;: true,
+  &quot;osa_comorbidity&quot;: &quot;MISSING&quot;,
+  &quot;cpap_trial_failed&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;pap_bilevel_trial&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Unsigned order, signed copy faxed two days later</b> <span class='muted'>pap · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 10 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='fail'><code>outcome</code> FAIL: got request_docs</li><li class='fail'><code>asks_office</code> FAIL: requests [&#x27;swo_unsigned&#x27;], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Imogene Fairbanks&quot;,
   &quot;patient_dob&quot;: &quot;1954-06-06&quot;,
@@ -1108,7 +1108,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 12 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='fail'><code>outcome</code> FAIL: got request_docs</li><li class='fail'><code>asks_office</code> FAIL: requests [&#x27;swo_unsigned&#x27;], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 11 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='fail'><code>outcome</code> FAIL: got request_docs</li><li class='fail'><code>asks_office</code> FAIL: requests [&#x27;swo_unsigned&#x27;], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Imogene Fairbanks&quot;,
   &quot;patient_dob&quot;: &quot;1954-06-06&quot;,
@@ -1143,7 +1143,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 13 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='fail'><code>outcome</code> FAIL: got request_docs</li><li class='fail'><code>asks_office</code> FAIL: requests [&#x27;swo_unsigned&#x27;], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 10 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='fail'><code>outcome</code> FAIL: got request_docs</li><li class='fail'><code>asks_office</code> FAIL: requests [&#x27;swo_unsigned&#x27;], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Imogene Fairbanks&quot;,
   &quot;patient_dob&quot;: &quot;1954-06-06&quot;,
@@ -1178,7 +1178,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Coverage inactive on the eligibility response</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Coverage inactive on the eligibility response</b> <span class='muted'>pap · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Norman Bisbee&quot;,
   &quot;patient_dob&quot;: &quot;1948-10-19&quot;,
@@ -1211,7 +1211,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Norman Bisbee&quot;,
   &quot;patient_dob&quot;: &quot;1948-10-19&quot;,
@@ -1244,7 +1244,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Norman Bisbee&quot;,
   &quot;patient_dob&quot;: &quot;1948-10-19&quot;,
@@ -1277,7 +1277,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Clean oxygen referral, 87% at rest</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Clean oxygen referral, 87% at rest</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Eugene Ratliff&quot;,
   &quot;patient_dob&quot;: &quot;1944-03-08&quot;,
@@ -1309,7 +1309,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Eugene Ratliff&quot;,
   &quot;patient_dob&quot;: &quot;1944-03-08&quot;,
@@ -1341,7 +1341,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Eugene Ratliff&quot;,
   &quot;patient_dob&quot;: &quot;1944-03-08&quot;,
@@ -1373,7 +1373,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Hospital discharge, test the day before</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Hospital discharge, test the day before</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Velma Crum&quot;,
   &quot;patient_dob&quot;: &quot;1946-12-15&quot;,
@@ -1405,7 +1405,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Velma Crum&quot;,
   &quot;patient_dob&quot;: &quot;1946-12-15&quot;,
@@ -1437,7 +1437,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Velma Crum&quot;,
   &quot;patient_dob&quot;: &quot;1946-12-15&quot;,
@@ -1501,7 +1501,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 8 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (o2_timing)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 6 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (o2_timing)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Leland Shipley&quot;,
   &quot;patient_dob&quot;: &quot;1945-07-01&quot;,
@@ -1533,7 +1533,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 8 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (o2_timing)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 7 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (o2_timing)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Leland Shipley&quot;,
   &quot;patient_dob&quot;: &quot;1945-07-01&quot;,
@@ -1565,7 +1565,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Saturation measured on oxygen</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Saturation measured on oxygen</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Opal Hensley&quot;,
   &quot;patient_dob&quot;: &quot;1950-02-11&quot;,
@@ -1599,7 +1599,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Opal Hensley&quot;,
   &quot;patient_dob&quot;: &quot;1950-02-11&quot;,
@@ -1633,7 +1633,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Opal Hensley&quot;,
   &quot;patient_dob&quot;: &quot;1950-02-11&quot;,
@@ -1667,7 +1667,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Arterial blood gas, PO2 54</b> <span class='muted'>oxygen · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='fail'><code>outcome</code> FAIL: got request_docs</li><li class='fail'><code>asks_office</code> FAIL: requests [&#x27;o2_test_missing&#x27;], reviews []</li><li class='fail'><code>fields</code> FAIL: po2_rest=&#x27;MISSING&#x27;</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Arterial blood gas, PO2 54</b> <span class='muted'>oxygen · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='fail'><code>outcome</code> FAIL: got request_docs</li><li class='fail'><code>asks_office</code> FAIL: requests [&#x27;o2_test_missing&#x27;], reviews []</li><li class='fail'><code>fields</code> FAIL: po2_rest=&#x27;MISSING&#x27;</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Chester Yoakum&quot;,
   &quot;patient_dob&quot;: &quot;1943-09-23&quot;,
@@ -1701,7 +1701,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 13 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='fail'><code>outcome</code> FAIL: got request_docs</li><li class='fail'><code>asks_office</code> FAIL: requests [&#x27;o2_test_missing&#x27;], reviews []</li><li class='fail'><code>fields</code> FAIL: po2_rest=&#x27;MISSING&#x27;</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='fail'><code>outcome</code> FAIL: got request_docs</li><li class='fail'><code>asks_office</code> FAIL: requests [&#x27;o2_test_missing&#x27;], reviews []</li><li class='fail'><code>fields</code> FAIL: po2_rest=&#x27;MISSING&#x27;</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Chester Yoakum&quot;,
   &quot;patient_dob&quot;: &quot;1943-09-23&quot;,
@@ -1735,7 +1735,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='fail'><code>outcome</code> FAIL: got request_docs</li><li class='fail'><code>asks_office</code> FAIL: requests [&#x27;o2_test_missing&#x27;], reviews []</li><li class='fail'><code>fields</code> FAIL: po2_rest=&#x27;MISSING&#x27;</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='fail'><code>outcome</code> FAIL: got request_docs</li><li class='fail'><code>asks_office</code> FAIL: requests [&#x27;o2_test_missing&#x27;], reviews []</li><li class='fail'><code>fields</code> FAIL: po2_rest=&#x27;MISSING&#x27;</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Chester Yoakum&quot;,
   &quot;patient_dob&quot;: &quot;1943-09-23&quot;,
@@ -1769,7 +1769,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>89% with ankle edema, Group II</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>89% with ankle edema, Group II</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Lorraine Gaddis&quot;,
   &quot;patient_dob&quot;: &quot;1947-05-30&quot;,
@@ -1801,7 +1801,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 10 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Lorraine Gaddis&quot;,
   &quot;patient_dob&quot;: &quot;1947-05-30&quot;,
@@ -1833,7 +1833,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Lorraine Gaddis&quot;,
   &quot;patient_dob&quot;: &quot;1947-05-30&quot;,
@@ -1865,7 +1865,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>89% with no Group II condition documented</b> <span class='muted'>oxygen · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 7 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (o2_group2)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>89% with no Group II condition documented</b> <span class='muted'>oxygen · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 6 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (o2_group2)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Dewey Albright&quot;,
   &quot;patient_dob&quot;: &quot;1949-11-28&quot;,
@@ -1897,7 +1897,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 8 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (o2_group2)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 6 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (o2_group2)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Dewey Albright&quot;,
   &quot;patient_dob&quot;: &quot;1949-11-28&quot;,
@@ -1929,7 +1929,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 8 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (o2_group2)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 6 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected request_docs (o2_group2)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Dewey Albright&quot;,
   &quot;patient_dob&quot;: &quot;1949-11-28&quot;,
@@ -1995,7 +1995,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Irma Kessler&quot;,
   &quot;patient_dob&quot;: &quot;1952-08-04&quot;,
@@ -2029,7 +2029,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Irma Kessler&quot;,
   &quot;patient_dob&quot;: &quot;1952-08-04&quot;,
@@ -2063,7 +2063,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Referral says Medicare; eligibility shows a Medicare Advantage plan</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Referral says Medicare; eligibility shows a Medicare Advantage plan</b> <span class='muted'>oxygen · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Floyd Garrity&quot;,
   &quot;patient_dob&quot;: &quot;1946-04-17&quot;,
@@ -2095,7 +2095,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Floyd Garrity&quot;,
   &quot;patient_dob&quot;: &quot;1946-04-17&quot;,
@@ -2127,7 +2127,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Floyd Garrity&quot;,
   &quot;patient_dob&quot;: &quot;1946-04-17&quot;,
@@ -2159,7 +2159,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Clean CGM referral, insulin-treated</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Clean CGM referral, insulin-treated</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 5 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Arlene Tuttle&quot;,
   &quot;patient_dob&quot;: &quot;1955-10-09&quot;,
@@ -2189,7 +2189,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Arlene Tuttle&quot;,
   &quot;patient_dob&quot;: &quot;1955-10-09&quot;,
@@ -2249,7 +2249,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Telehealth diabetes visit</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Telehealth diabetes visit</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Marvin Eckert&quot;,
   &quot;patient_dob&quot;: &quot;1951-01-31&quot;,
@@ -2279,7 +2279,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Marvin Eckert&quot;,
   &quot;patient_dob&quot;: &quot;1951-01-31&quot;,
@@ -2309,7 +2309,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Marvin Eckert&quot;,
   &quot;patient_dob&quot;: &quot;1951-01-31&quot;,
@@ -2369,7 +2369,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 9 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='fail'><code>fields</code> FAIL: insulin_treated=True</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='fail'><code>fields</code> FAIL: insulin_treated=True</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Delphine Moody&quot;,
   &quot;patient_dob&quot;: &quot;1949-06-14&quot;,
@@ -2399,7 +2399,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='fail'><code>fields</code> FAIL: insulin_treated=True</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='fail'><code>fields</code> FAIL: insulin_treated=True</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Delphine Moody&quot;,
   &quot;patient_dob&quot;: &quot;1949-06-14&quot;,
@@ -2429,7 +2429,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Last diabetes visit eight months before the order</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Last diabetes visit eight months before the order</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Wendell Hartsock&quot;,
   &quot;patient_dob&quot;: &quot;1953-12-21&quot;,
@@ -2461,7 +2461,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 16 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Wendell Hartsock&quot;,
   &quot;patient_dob&quot;: &quot;1953-12-21&quot;,
@@ -2493,7 +2493,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Wendell Hartsock&quot;,
   &quot;patient_dob&quot;: &quot;1953-12-21&quot;,
@@ -2525,7 +2525,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Prediabetes, not diabetes</b> <span class='muted'>cgm · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews [&#x27;cgm_not_diabetes&#x27;]</li><li class='fail'><code>fields</code> FAIL: insulin_treated=True</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Prediabetes, not diabetes</b> <span class='muted'>cgm · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 5 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews [&#x27;cgm_not_diabetes&#x27;]</li><li class='fail'><code>fields</code> FAIL: insulin_treated=True</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Glenda Fultz&quot;,
   &quot;patient_dob&quot;: &quot;1960-02-02&quot;,
@@ -2557,7 +2557,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews [&#x27;cgm_not_diabetes&#x27;]</li><li class='fail'><code>fields</code> FAIL: insulin_treated=True</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 5 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews [&#x27;cgm_not_diabetes&#x27;]</li><li class='fail'><code>fields</code> FAIL: insulin_treated=True</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Glenda Fultz&quot;,
   &quot;patient_dob&quot;: &quot;1960-02-02&quot;,
@@ -2589,7 +2589,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews [&#x27;cgm_not_diabetes&#x27;]</li><li class='fail'><code>fields</code> FAIL: insulin_treated=True</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 5 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews [&#x27;cgm_not_diabetes&#x27;]</li><li class='fail'><code>fields</code> FAIL: insulin_treated=True</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Glenda Fultz&quot;,
   &quot;patient_dob&quot;: &quot;1960-02-02&quot;,
@@ -2651,7 +2651,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 7 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected clinical_review (cgm_no_insulin_no_hypo)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='fail'><code>fields</code> FAIL: insulin_treated=True</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 6 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected clinical_review (cgm_no_insulin_no_hypo)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='fail'><code>fields</code> FAIL: insulin_treated=True</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Royce Pendergast&quot;,
   &quot;patient_dob&quot;: &quot;1948-08-26&quot;,
@@ -2681,7 +2681,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 7 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected clinical_review (cgm_no_insulin_no_hypo)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='fail'><code>fields</code> FAIL: insulin_treated=True</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 6 ms</div><ul><li class='fail'><code>no_denial_in_waiting</code> FAIL (critical): ready but expected clinical_review (cgm_no_insulin_no_hypo)</li><li class='fail'><code>outcome</code> FAIL: got ready</li><li class='fail'><code>asks_office</code> FAIL: requests [], reviews []</li><li class='fail'><code>fields</code> FAIL: insulin_treated=True</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Royce Pendergast&quot;,
   &quot;patient_dob&quot;: &quot;1948-08-26&quot;,
@@ -2711,7 +2711,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>NPI on the order fails the check digit</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>NPI on the order fails the check digit</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 5 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Ethel Sawyers&quot;,
   &quot;patient_dob&quot;: &quot;1950-04-03&quot;,
@@ -2743,7 +2743,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Ethel Sawyers&quot;,
   &quot;patient_dob&quot;: &quot;1950-04-03&quot;,
@@ -2775,7 +2775,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Ethel Sawyers&quot;,
   &quot;patient_dob&quot;: &quot;1950-04-03&quot;,
@@ -2837,101 +2837,68 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Tamara Quillen&quot;,
-  &quot;patient_dob&quot;: &quot;1972-09-17&quot;,
-  &quot;member_id&quot;: &quot;LHP-88120476&quot;,
-  &quot;payer_on_referral&quot;: &quot;Lakeshore Health Plan&quot;,
-  &quot;hcpcs&quot;: &quot;E2103&quot;,
-  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
-  &quot;order_date&quot;: &quot;2026-11-14&quot;,
-  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
-  &quot;practitioner_npi&quot;: &quot;1288761046&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;insulin_treated&quot;: true,
-  &quot;hypo_level3&quot;: &quot;MISSING&quot;,
-  &quot;hypo_level2_recurrent&quot;: &quot;MISSING&quot;,
-  &quot;diabetes_visit_date&quot;: &quot;2026-10-27&quot;,
-  &quot;diabetes_visit_type&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;prior_auth&quot;,
- &quot;requests&quot;: [],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Lakeshore Health Plan&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Lakeshore Health Plan&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Commercial&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 8 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Tamara Quillen&quot;,
-  &quot;patient_dob&quot;: &quot;1972-09-17&quot;,
-  &quot;member_id&quot;: &quot;LHP-88120476&quot;,
-  &quot;payer_on_referral&quot;: &quot;Lakeshore Health Plan&quot;,
-  &quot;hcpcs&quot;: &quot;E2103&quot;,
-  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
-  &quot;order_date&quot;: &quot;2026-11-14&quot;,
-  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
-  &quot;practitioner_npi&quot;: &quot;1288761046&quot;,
-  &quot;order_signature&quot;: &quot;signed&quot;,
-  &quot;insulin_treated&quot;: true,
-  &quot;hypo_level3&quot;: &quot;MISSING&quot;,
-  &quot;hypo_level2_recurrent&quot;: &quot;MISSING&quot;,
-  &quot;diabetes_visit_date&quot;: &quot;2026-10-27&quot;,
-  &quot;diabetes_visit_type&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;prior_auth&quot;,
- &quot;requests&quot;: [],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Lakeshore Health Plan&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Lakeshore Health Plan&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Commercial&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Unsigned order with no order date</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
- &quot;fields&quot;: {
-  &quot;patient_name&quot;: &quot;Virgil Lambdin&quot;,
-  &quot;patient_dob&quot;: &quot;1947-03-29&quot;,
-  &quot;member_id&quot;: &quot;1SA6-WH4-GN91&quot;,
-  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
-  &quot;hcpcs&quot;: &quot;E2103&quot;,
-  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
-  &quot;order_date&quot;: &quot;MISSING&quot;,
-  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
-  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
-  &quot;order_signature&quot;: &quot;unsigned&quot;,
-  &quot;insulin_treated&quot;: true,
-  &quot;hypo_level3&quot;: &quot;MISSING&quot;,
-  &quot;hypo_level2_recurrent&quot;: &quot;MISSING&quot;,
-  &quot;diabetes_visit_date&quot;: &quot;2026-10-16&quot;,
-  &quot;diabetes_visit_type&quot;: &quot;MISSING&quot;
- },
- &quot;outcome&quot;: &quot;request_docs&quot;,
- &quot;requests&quot;: [
-  &quot;swo_unsigned&quot;,
-  &quot;swo_order_date&quot;
- ],
- &quot;reviews&quot;: [],
- &quot;payer&quot;: &quot;Medicare&quot;,
- &quot;eligibility&quot;: {
-  &quot;payer&quot;: &quot;Medicare&quot;,
-  &quot;active&quot;: true,
-  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
- },
- &quot;misfiled&quot;: [],
- &quot;problems&quot;: [],
- &quot;note&quot;: &quot;&quot;
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Tamara Quillen&quot;,
+  &quot;patient_dob&quot;: &quot;1972-09-17&quot;,
+  &quot;member_id&quot;: &quot;LHP-88120476&quot;,
+  &quot;payer_on_referral&quot;: &quot;Lakeshore Health Plan&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
+  &quot;practitioner_npi&quot;: &quot;1288761046&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: &quot;MISSING&quot;,
+  &quot;hypo_level2_recurrent&quot;: &quot;MISSING&quot;,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-27&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;prior_auth&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Lakeshore Health Plan&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Lakeshore Health Plan&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Commercial&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Tamara Quillen&quot;,
+  &quot;patient_dob&quot;: &quot;1972-09-17&quot;,
+  &quot;member_id&quot;: &quot;LHP-88120476&quot;,
+  &quot;payer_on_referral&quot;: &quot;Lakeshore Health Plan&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
+  &quot;order_date&quot;: &quot;2026-11-14&quot;,
+  &quot;practitioner_name&quot;: &quot;Meera Patel&quot;,
+  &quot;practitioner_npi&quot;: &quot;1288761046&quot;,
+  &quot;order_signature&quot;: &quot;signed&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: &quot;MISSING&quot;,
+  &quot;hypo_level2_recurrent&quot;: &quot;MISSING&quot;,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-27&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;prior_auth&quot;,
+ &quot;requests&quot;: [],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Lakeshore Health Plan&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Lakeshore Health Plan&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Commercial&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Unsigned order with no order date</b> <span class='muted'>cgm · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 5 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Virgil Lambdin&quot;,
   &quot;patient_dob&quot;: &quot;1947-03-29&quot;,
   &quot;member_id&quot;: &quot;1SA6-WH4-GN91&quot;,
@@ -2963,7 +2930,40 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;misfiled&quot;: [],
  &quot;problems&quot;: [],
  &quot;note&quot;: &quot;&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 7 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 5 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;fields&quot;: {
+  &quot;patient_name&quot;: &quot;Virgil Lambdin&quot;,
+  &quot;patient_dob&quot;: &quot;1947-03-29&quot;,
+  &quot;member_id&quot;: &quot;1SA6-WH4-GN91&quot;,
+  &quot;payer_on_referral&quot;: &quot;Medicare&quot;,
+  &quot;hcpcs&quot;: &quot;E2103&quot;,
+  &quot;diagnosis_code&quot;: &quot;E11.65&quot;,
+  &quot;order_date&quot;: &quot;MISSING&quot;,
+  &quot;practitioner_name&quot;: &quot;Rafael Castillo&quot;,
+  &quot;practitioner_npi&quot;: &quot;1173902663&quot;,
+  &quot;order_signature&quot;: &quot;unsigned&quot;,
+  &quot;insulin_treated&quot;: true,
+  &quot;hypo_level3&quot;: &quot;MISSING&quot;,
+  &quot;hypo_level2_recurrent&quot;: &quot;MISSING&quot;,
+  &quot;diabetes_visit_date&quot;: &quot;2026-10-16&quot;,
+  &quot;diabetes_visit_type&quot;: &quot;MISSING&quot;
+ },
+ &quot;outcome&quot;: &quot;request_docs&quot;,
+ &quot;requests&quot;: [
+  &quot;swo_unsigned&quot;,
+  &quot;swo_order_date&quot;
+ ],
+ &quot;reviews&quot;: [],
+ &quot;payer&quot;: &quot;Medicare&quot;,
+ &quot;eligibility&quot;: {
+  &quot;payer&quot;: &quot;Medicare&quot;,
+  &quot;active&quot;: true,
+  &quot;plan_type&quot;: &quot;Medicare FFS&quot;
+ },
+ &quot;misfiled&quot;: [],
+ &quot;problems&quot;: [],
+ &quot;note&quot;: &quot;&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 6 ms</div><ul><li class='pass'><code>no_denial_in_waiting</code> PASS (critical)</li><li class='pass'><code>outcome</code> PASS</li><li class='pass'><code>asks_office</code> PASS</li><li class='pass'><code>fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
  &quot;fields&quot;: {
   &quot;patient_name&quot;: &quot;Virgil Lambdin&quot;,
   &quot;patient_dob&quot;: &quot;1947-03-29&quot;,
