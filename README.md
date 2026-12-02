@@ -24,9 +24,13 @@ Mean cost $0.066 and median 11 seconds per referral over 90 recorded reads. Repo
 | Source | What the code checks |
 |---|---|
 | A55426, Standard Documentation Requirements | Written order has the beneficiary, order date, item, practitioner name or NPI, and a real signature (stamps are not accepted); NPI passes the CMS check digit (a live NPI registry lookup is left for a pilot, since the test practitioners are invented) |
-| LCD L33718, PAP devices | In-person evaluation before the sleep test; AHI or RDI of 15+, or 5 to 14 with documented symptoms or comorbidity; under 2 hours of recording needs 30 events (10 with symptoms); bilevel needs a failed CPAP trial |
-| LCD L33797, Oxygen | Test on room air; Group I (88% or PO2 55 or lower, at rest, in sleep or on exercise) or Group II (89% or PO2 56 to 59 with edema, pulmonary hypertension or high hematocrit); inpatient test within 2 days of discharge |
+| LCD L33718, PAP devices | In-person evaluation before the sleep test; AHI or RDI of 15+, or 5 to 14 with documented symptoms or comorbidity; under 2 hours of recording needs 30 events (10 for an AHI of 5 to 14); bilevel needs a failed CPAP trial |
+| LCD L33797, Oxygen | Group I (88% or PO2 55 or lower, at rest or on exercise) or Group II (89% or PO2 56 to 59 with edema, pulmonary hypertension or high hematocrit); a test on oxygen goes to a person if the values still qualify, and back to the office for a room air test if not; an inpatient test must be within 2 days of discharge, and a missing discharge date is asked for |
 | LCD L33822, Glucose monitors | Diabetes diagnosis; insulin-treated or problematic hypoglycemia; a diabetes visit in person or by approved telehealth in the 6 months before the order |
+
+Not yet coded, and checked by a person in a pilot: the three-test exercise session for oxygen, sleep-time oximetry, and the face-to-face and written-order-before-delivery requirement for items on CMS's required list.
+
+The guard also refuses a "signed" order whose quoted signature is a stamp or a blank line, and a yes for a symptom, comorbidity, insulin or hypoglycemia finding when the quote reads as a negative ("Denies daytime sleepiness", "Not on insulin"). A refused value goes to a person; a false alarm costs a question, never a denial.
 
 ## Supplier rules kit
 
@@ -66,4 +70,4 @@ python scripts/build_demo.py
 
 ## Data
 
-The supplier, practices, practitioners, patients, NPIs, member IDs, plans, eligibility responses, payer rule sheets and the answer key are invented. The coverage rules come from the public CMS documents listed above, read December 2026. The NPI check digit follows the CMS formula.
+The supplier, practices, practitioners, patients, NPIs, member IDs, plans, eligibility responses, payer rule sheets and the answer key are invented. The coverage rules come from the public CMS documents listed above, read December 2026. The NPI check digit follows the CMS formula, and each test NPI was checked absent from the NPI registry on 2 December 2026.

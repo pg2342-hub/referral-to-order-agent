@@ -87,10 +87,32 @@ def test_cgm_visit_window():
     assert criteria.cgm({**base, "diabetes_visit_date": "2026-03-20"}) == ["cgm_visit_stale"]
 
 
+def test_guard_refuses_a_stamp_or_a_negative_quote_from_any_reader():
+    by_id = {c["id"]: c for c in CASES}
+    pap08 = template_reader(by_id["PAP-08"]["input"])  # the template calls a signature stamp "signed"
+    assert pap08["outcome"] == "request_docs" and "swo_unsigned" in pap08["requests"]
+    cgm06 = template_reader(by_id["CGM-06"]["input"])  # the template reads "No insulin" as insulin
+    assert cgm06["outcome"] == "clinical_review"
+
+
 def test_template_reader_misses_the_traps():
     by_id = {c["id"]: c for c in CASES}
-    assert template_reader(by_id["PAP-08"]["input"])["outcome"] == "ready"  # takes a signature stamp as a signature
-    assert template_reader(by_id["CGM-06"]["input"])["outcome"] == "ready"  # "No insulin" read as insulin
+    assert template_reader(by_id["O2-03"]["input"])["outcome"] == "ready"  # discharge date is not in a labeled box
+    assert template_reader(by_id["PAP-11"]["input"])["outcome"] == "request_docs"  # never opens the second fax
+
+
+def test_oxygen_test_on_oxygen_and_inpatient_timing():
+    base = {"o2_test_date": "2026-11-10", "spo2_rest": 87, "o2_room_air": True}
+    assert criteria.oxygen(base) == []
+    assert criteria.oxygen({**base, "o2_room_air": False}) == ["o2_on_oxygen"]
+    assert criteria.oxygen({**base, "o2_room_air": False, "spo2_rest": 92}) == ["o2_room_air"]
+    assert criteria.oxygen({**base, "o2_test_inpatient": True}) == ["o2_discharge_date"]
+
+
+def test_short_recording_needs_ten_events_with_comorbidity():
+    f = {"osa_visit_date": "2026-10-01", "sleep_test_date": "2026-10-10", "ahi_rdi": 11, "osa_comorbidity": True,
+         "recording_hours": 1.5, "total_events": 12}
+    assert criteria.pap(f) == []
 
 
 def test_office_request_lists_each_item():

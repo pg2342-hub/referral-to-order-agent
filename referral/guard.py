@@ -1,7 +1,8 @@
 """Code decides what stands, and where the referral goes.
 
 The model proposes each field with the page and exact words it read it from. A value stands only if those
-words are on that page of that fax, the value matches them, and the page belongs to this patient. A page
+words are on that page of that fax, numbers, dates and codes match them, a yes is not quoted from a negative
+sentence, a signature is not a stamp or a blank line, and the page belongs to this patient. A page
 with another patient's name on it is set aside and never used. Then the coverage rules, the eligibility
 response and the supplier's payer rules decide the outcome. The model never decides coverage.
 """
@@ -39,6 +40,19 @@ def _date_ok(value: str, quotes: list[str]) -> bool:
     return any(p in norm(q) for q in quotes for p in pats)
 
 
+# Findings that notes often state in the negative ("Denies daytime sleepiness", "Not on insulin"). A yes whose
+# quote reads as a negative is refused and goes to a person; a false alarm costs a question, never a denial.
+NEGATABLE = {"osa_symptoms", "osa_comorbidity", "o2_group2_condition", "insulin_treated", "hypo_level3", "hypo_level2_recurrent"}
+NEGATION = re.compile(r"\b(denies|denied|no|not|without|negative for|never)\b", re.I)
+
+
+def _unsigned_quote(q: str) -> bool:
+    if "stamp" in q.lower():
+        return True
+    tail = q.split(":", 1)[1] if ":" in q else q
+    return not tail.strip(" _.-")
+
+
 def check_field(name: str, prop: dict, ref: Referral, patient) -> tuple[object, str]:
     status, value, ev = prop.get("status"), prop.get("value"), prop.get("evidence") or []
     if status != "found":
@@ -63,10 +77,16 @@ def check_field(name: str, prop: dict, ref: Referral, patient) -> tuple[object, 
     if name in DATES:
         return (value, "") if _date_ok(value, quotes) else (UNVERIFIED, f"{name}: {value} does not match the quoted text")
     if name in BOOLEANS:
-        return (value, "") if isinstance(value, bool) else (UNVERIFIED, f"{name}: not true or false ({value})")
+        if not isinstance(value, bool):
+            return UNVERIFIED, f"{name}: not true or false ({value})"
+        if value and name in NEGATABLE and any(NEGATION.search(q) for q in quotes):
+            return UNVERIFIED, f"{name}: true, but the quote reads as a negative"
+        return value, ""
     if name in ENUMS:
         if value not in ENUMS[name]:
             return UNVERIFIED, f"{name}: {value} is not one of {ENUMS[name]}"
+        if name == "order_signature" and value == "signed" and any(_unsigned_quote(q) for q in quotes):
+            return UNVERIFIED, "order_signature: signed, but the quote shows a stamp or a blank line"
         if name == "hcpcs" and value.lower() not in " ".join(norm(q) for q in quotes):
             return UNVERIFIED, f"hcpcs: {value} is not in the quoted text"
         return value, ""

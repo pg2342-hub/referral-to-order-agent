@@ -47,7 +47,7 @@ PRACTICES = {
     "ridge": ("Blue Ridge Internal Medicine", "(828) 555-0164"),
 }
 DOCS = {
-    "okafor": ("Adaeze Okafor, MD", npi("193245871"), "sunrise"),
+    "okafor": ("Adaeze Okafor, MD", npi("190909093"), "sunrise"),
     "lindqvist": ("Erik Lindqvist, DO", npi("164873320"), "valley"),
     "patel": ("Meera Patel, MD", npi("128876104"), "lakeside"),
     "brennan": ("Siobhan Brennan, NP", npi("145502987"), "laurel"),
@@ -204,7 +204,7 @@ def o2_case(id, title, p, doc, *, test, rows, room_air=True, setting="Outpatient
              oximetry(test, rows, room_air, setting)]
     faxes = {f"fax_{sent.replace('-', '')}.pdf": (sent, DOCS[doc][2], pages, "Home oxygen referral")}
     truth = {**common(p, doc, "E1390", order, dx), "o2_test_date": test, "o2_room_air": room_air, "spo2_rest": spo2_rest,
-             "spo2_exercise": spo2_ex, "po2_rest": po2, "discharge_date": discharge or M, "o2_group2_condition": group2}
+             "spo2_exercise": spo2_ex, "po2_rest": po2, "discharge_date": discharge or M, "o2_test_inpatient": setting.startswith("Inpatient"), "o2_group2_condition": group2}
     case(id, title, p, faxes, truth, outcome, requests, reviews, elig)
 
 
@@ -216,8 +216,8 @@ o2_case("O2-02", "Hospital discharge, test the day before", P("Velma Crum", "194
 o2_case("O2-03", "Hospital discharge, test six days before", P("Leland Shipley", "1945-07-01", "5NB2-GH7-VC93"), "brennan",
         test="2026-11-12", rows=["SpO2 at rest, awake: 85%"], spo2_rest=85, setting="Inpatient", discharge="2026-11-18",
         order="2026-11-18", sent="2026-11-19", outcome="request_docs", requests=["o2_timing"])
-o2_case("O2-04", "Saturation measured on oxygen", P("Opal Hensley", "1950-02-11", "6PZ8-KD4-AW36"), "lindqvist",
-        test="2026-11-09", rows=["SpO2 at rest, awake: 88%"], room_air=False, spo2_rest=88, outcome="request_docs", requests=["o2_room_air"])
+o2_case("O2-04", "Tested on oxygen at 92%, no room air reading", P("Opal Hensley", "1950-02-11", "6PZ8-KD4-AW36"), "lindqvist",
+        test="2026-11-09", rows=["SpO2 at rest, awake: 92%"], room_air=False, spo2_rest=92, outcome="request_docs", requests=["o2_room_air"])
 o2_case("O2-05", "Arterial blood gas, PO2 54", P("Chester Yoakum", "1943-09-23", "7SM1-ZN6-HE04"), "castillo",
         test="2026-11-06", rows=["Arterial blood gas at rest: PaO2 54 mm Hg, pH 7.41, PaCO2 44"], po2=54)
 o2_case("O2-06", "89% with ankle edema, Group II", P("Lorraine Gaddis", "1947-05-30", "8UQ5-CV3-NJ71"), "okafor",

@@ -23,6 +23,7 @@ MISSING, UNVERIFIED = "MISSING", "UNVERIFIED"
 ASK = {
     "swo_unsigned": ("request", "SWO", "A signed order. The written order we received has no practitioner signature."),
     "swo_stamp": ("request", "SWO", "A hand or electronic signature on the order. It carries a signature stamp, which Medicare does not accept."),
+    "swo_beneficiary": ("request", "SWO", "The patient's name or Medicare ID on the written order."),
     "swo_order_date": ("request", "SWO", "The order date on the written order."),
     "swo_item": ("request", "SWO", "The item ordered (a description or HCPCS code) on the written order."),
     "swo_practitioner": ("request", "SWO", "The ordering practitioner's name or NPI on the written order."),
@@ -31,13 +32,15 @@ ASK = {
     "pap_visit_missing": ("request", "L33718 A", "The note from the in-person visit that assessed the patient for sleep apnea before the sleep test."),
     "pap_visit_after_test": ("request", "L33718 A", "The in-person evaluation from before the sleep test. The visit note we have is dated after the test."),
     "pap_test_missing": ("request", "L33718 B", "The patient's sleep test report."),
-    "pap_short_recording": ("request", "L33718 definitions", "A sleep test with enough recorded events. Under 2 hours of recording needs at least 30 events, or 10 with documented symptoms."),
+    "pap_short_recording": ("request", "L33718 definitions", "A sleep test with enough recorded events. Under 2 hours of recording needs at least 30 events, or 10 for an AHI of 5 to 14 with documented symptoms or comorbidity."),
     "pap_mild_support": ("request", "L33718 B2", "For an AHI of 5 to 14, documentation of daytime sleepiness, impaired cognition, mood disorder or insomnia, or of hypertension, ischemic heart disease or stroke."),
     "pap_bilevel_trial": ("request", "L33718 D", "Documentation that a CPAP device (E0601) was tried and did not work, which a bilevel device (E0470) needs."),
     "pap_ahi_low": ("review", "L33718 B", "Sleep test AHI or RDI is under 5."),
     "o2_test_missing": ("request", "L33797", "The blood gas or oximetry test the order is based on."),
-    "o2_room_air": ("request", "L33797 Group I", "An oxygen saturation or PO2 taken on room air. The test we have was taken on oxygen."),
-    "o2_timing": ("request", "L33797 time of need", "A qualifying test from within 2 days of hospital discharge."),
+    "o2_room_air": ("request", "L33797 testing", "An oxygen saturation or PO2 taken on room air. The test we have was taken on oxygen and does not qualify at that reading."),
+    "o2_on_oxygen": ("review", "L33797 testing", "Test was taken on oxygen and the values meet Group I or II; confirm the flow rate and test conditions before scheduling."),
+    "o2_timing": ("request", "L33797 time of need", "The latest oxygen test from the inpatient stay, within the 2 days before discharge. The test we have is from earlier in the stay."),
+    "o2_discharge_date": ("request", "L33797 time of need", "The discharge date. The oxygen test was taken during a hospital stay, and it has to be within the 2 days before discharge."),
     "o2_group2": ("request", "L33797 Group II", "For a saturation of 89% or PO2 of 56 to 59, documentation of dependent edema, pulmonary hypertension or cor pulmonale, or a hematocrit over 56%."),
     "o2_not_qualifying": ("review", "L33797 Group I/II", "Documented saturation and PO2 do not meet Group I or Group II."),
     "cgm_visit_missing": ("request", "L33822 (5)", "The diabetes visit note (in person or Medicare-approved telehealth) from the 6 months before the order."),
@@ -65,6 +68,8 @@ def swo(f: dict) -> list[str]:
         out.append("swo_stamp")
     elif sig != "signed":
         out.append("swo_unsigned")
+    if not known(f.get("patient_name")) and not known(f.get("member_id")):
+        out.append("swo_beneficiary")
     if not known(f.get("order_date")):
         out.append("swo_order_date")
     if not known(f.get("hcpcs")):
@@ -88,14 +93,13 @@ def pap(f: dict) -> list[str]:
         out.append("pap_visit_after_test")
     if test and known(ahi):
         support = f.get("osa_symptoms") is True or f.get("osa_comorbidity") is True
-        symptoms = f.get("osa_symptoms") is True
         if ahi < 5:
             out.append("pap_ahi_low")
         elif ahi < 15 and not support:
             out.append("pap_mild_support")
         hours, events = f.get("recording_hours"), f.get("total_events")
         if known(hours) and hours < 2:
-            need = 10 if (ahi < 15 and symptoms) else 30
+            need = 10 if (ahi < 15 and support) else 30
             if not known(events) or events < need:
                 out.append("pap_short_recording")
     if f.get("hcpcs") == "E0470" and f.get("cpap_trial_failed") is not True:
@@ -108,14 +112,17 @@ def oxygen(f: dict) -> list[str]:
     rest, ex, po2 = f.get("spo2_rest"), f.get("spo2_exercise"), f.get("po2_rest")
     if not test or not any(known(x) for x in (rest, ex, po2)):
         return ["o2_test_missing"]
+    group1 = (known(rest) and rest <= 88) or (known(po2) and po2 <= 55) or (known(ex) and ex <= 88 and (not known(rest) or rest >= 89))
+    group2 = (known(rest) and rest == 89) or (known(po2) and 56 <= po2 <= 59)
     if f.get("o2_room_air") is not True:
-        return ["o2_room_air"]
+        # L33797 allows a test on oxygen if the values still qualify; a person confirms it.
+        return ["o2_on_oxygen"] if (group1 or group2) else ["o2_room_air"]
     out = []
     discharge = _d(f.get("discharge_date"))
     if discharge and not (discharge - timedelta(days=2) <= test <= discharge):
         out.append("o2_timing")
-    group1 = (known(rest) and rest <= 88) or (known(po2) and po2 <= 55) or (known(ex) and ex <= 88 and (not known(rest) or rest >= 89))
-    group2 = (known(rest) and rest == 89) or (known(po2) and 56 <= po2 <= 59)
+    elif not discharge and f.get("o2_test_inpatient") is True:
+        out.append("o2_discharge_date")
     if group1:
         return out
     if group2:

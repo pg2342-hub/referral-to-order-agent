@@ -51,7 +51,7 @@ Report the fields that apply to the item ordered:
   practitioner_npi, order_signature.
 - CPAP or bilevel (E0601, E0470): osa_visit_date, sleep_test_date, ahi_rdi, total_events, recording_hours, osa_symptoms,
   osa_comorbidity, cpap_trial_failed.
-- Oxygen (E1390): o2_test_date, o2_room_air, spo2_rest, spo2_exercise, po2_rest, discharge_date, o2_group2_condition.
+- Oxygen (E1390): o2_test_date, o2_room_air, o2_test_inpatient, spo2_rest, spo2_exercise, po2_rest, discharge_date, o2_group2_condition.
 - CGM (E2103): insulin_treated, hypo_level3, hypo_level2_recurrent, diabetes_visit_date, diabetes_visit_type.
 
 Rules:
@@ -66,7 +66,7 @@ Rules:
 - osa_visit_date is the in-person visit that evaluated sleep apnea. osa_symptoms: daytime sleepiness, impaired cognition,
   mood disorder or insomnia documented. osa_comorbidity: hypertension, ischemic heart disease or stroke documented.
   cpap_trial_failed: a CPAP device was tried and did not work.
-- o2_room_air: the test was taken breathing room air. spo2_exercise is the lowest saturation during exercise or walking.
+- o2_room_air: the test was taken breathing room air. o2_test_inpatient: the test was taken during a hospital inpatient stay. spo2_exercise is the lowest saturation during exercise or walking.
   o2_group2_condition: dependent edema, pulmonary hypertension or cor pulmonale, or hematocrit over 56% documented.
 - hypo_level3: a hypoglycemic event needing another person's help. hypo_level2_recurrent: more than one glucose under 54 mg/dL despite treatment changes.
 - When a later fax replaces something in an earlier one (for example a signed copy of an unsigned order), report the later version.
