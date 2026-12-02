@@ -16,7 +16,7 @@ RESULTS_PLACEHOLDER
 
 | Source | What the code checks |
 |---|---|
-| A55426, Standard Documentation Requirements | Written order has the beneficiary, order date, item, practitioner name or NPI, and a real signature (stamps are not accepted); NPI passes the CMS check digit |
+| A55426, Standard Documentation Requirements | Written order has the beneficiary, order date, item, practitioner name or NPI, and a real signature (stamps are not accepted); NPI passes the CMS check digit (a live NPI registry lookup is left for a pilot, since the test practitioners are invented) |
 | LCD L33718, PAP devices | In-person evaluation before the sleep test; AHI or RDI of 15+, or 5 to 14 with documented symptoms or comorbidity; under 2 hours of recording needs 30 events (10 with symptoms); bilevel needs a failed CPAP trial |
 | LCD L33797, Oxygen | Test on room air; Group I (88% or PO2 55 or lower, at rest, in sleep or on exercise) or Group II (89% or PO2 56 to 59 with edema, pulmonary hypertension or high hematocrit); inpatient test within 2 days of discharge |
 | LCD L33822, Glucose monitors | Diabetes diagnosis; insulin-treated or problematic hypoglycemia; a diabetes visit in person or by approved telehealth in the 6 months before the order |
