@@ -12,10 +12,10 @@ A doctor's office faxes a referral for a CPAP, home oxygen or a glucose monitor:
 
 | Reader | Runs passing | Critical failures | Gate |
 |---|---|---|---|
-| Template form reader (labeled boxes on the first fax, keyword checks) | 20 of 30 on each run | 5 on each run (AHI 9 with nothing else documented, a signature stamp, an oxygen test six days before discharge, 89% with no Group II condition, CGM on metformin only) | No-go |
+| Template form reader (labeled boxes on the first fax, keyword checks) | 13 of 30 on each run | 1 on each run (an oxygen test six days before discharge, with the discharge date only in the note) | No-go |
 | Claude (claude-opus-5-5) under the same guardrails | 30 of 30 on each run | 0 | Go |
 
-Mean cost $0.066 and median 11 seconds per referral over 90 recorded reads. Reports: `reports/claude/report.md`, `reports/template/report.md`. Recorded runs replay in CI without an API key (`runs/claude/`).
+Mean cost $0.067 and median 11 seconds per referral over 90 recorded reads. Reports: `reports/claude/report.md`, `reports/template/report.md`. Recorded runs replay in CI without an API key (`runs/claude/`).
 
 ## Coverage rules, as code
 

@@ -273,7 +273,7 @@ def main():
 {verdict(results)}
 <div class="layout"><div class="content">
 <h2 id="why">Why it matters</h2>
-<p class="point">A referral that ships with paperwork the payer will reject is worse than a slow one: <b>the supplier delivers the equipment and the claim comes back denied</b>. So the model reads and code decides. A value stands only if the quote it cites is on the page it names, the value matches it, and the page belongs to this patient. Then the Medicare coverage rules, the eligibility response and the supplier's own payer sheet pick the next step. The template reader takes a signature stamp for a signature and reads "no insulin" as insulin, so it moves referrals that would be denied.</p>
+<p class="point">A referral that ships with paperwork the payer will reject is worse than a slow one: <b>the supplier delivers the equipment and the claim comes back denied</b>. That is why the model reads and code decides. A value stands only if the quote it cites is on the page it names, the value matches it, and the page belongs to this patient. Then the Medicare coverage rules, the eligibility response and the supplier's own payer sheet pick the next step. The template reader takes a signature stamp for a signature and reads "no insulin" as insulin, so it moves referrals that would be denied.</p>
 {stats}
 <h2 id="how">How it works</h2>
 <ol class="note"><li>Read: Claude reads every page of every fax for the referral in one call and reports each field with the fax, page and exact words it read it from, plus any page that belongs to another patient.</li>
